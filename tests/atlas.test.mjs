@@ -81,6 +81,7 @@ test('tap selects a region, double tap the country, press and hold all land of t
   const now=async want=>{await page.waitForFunction(w=>!document.querySelector('#sheet').hidden&&document.querySelector('.levels [aria-pressed=true]')?.textContent===w,want,{timeout:4000});await page.click('#x');await page.waitForTimeout(400)};
   await page.touchscreen.tap(x,y);await now('RegionAleppo');
   await page.touchscreen.tap(x,y);await page.waitForTimeout(90);await page.touchscreen.tap(x,y);await now('CountrySyria');
+  await page.touchscreen.tap(250,430);await page.waitForTimeout(600);assert.ok(await page.isVisible('#sheet'));await page.touchscreen.tap(250,430);await page.waitForFunction(()=>document.querySelector('.levels [aria-pressed=true] small')?.textContent==='Country');await page.click('#x');await page.waitForTimeout(400);
   await touch('touchStart',x,y);await page.waitForTimeout(600);await touch('touchEnd');await now('HolderOttoman Empire');
   await touch('touchStart',x,y);await page.waitForTimeout(60);await touch('touchMove',x+50,y+10);await page.waitForTimeout(600);await touch('touchEnd');await page.waitForTimeout(500);assert.ok(await page.isHidden('#sheet'));
   assert.deepEqual(errors,[]);await context.close();

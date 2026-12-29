@@ -34,6 +34,7 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - Every historical claim needs a source and a confidence level. Never invent a date, place, casualty figure or holder. If it is unknown, record it as unknown.
 - Carl approves each conflict before it goes live: new ones start as `"status": "draft"`. Work on a branch, not on `main`.
 - Keep neutral. Show disputed names, borders and claims as disputed. No party emblems.
+- Panels have no box: a strong vignette darkens the map behind them, like the legend. Buttons are frosted glass (`--glass`, `--glass-on` in `app/atlas.css`).
 - Year by year map: tap selects a region, double tap the country, press and hold all land of the same holder. The panel offers the same three levels as buttons.
 - Year by year map: land shows the flag of whoever holds it (state, colonial power, faction or militia) at 25% opacity. One flag covers each connected stretch of land with the same holder. A second copy appears only where the holder's land does not touch. A fainter flag is a protectorate, stripes mean contested, a plain colour means no flag is known. Never invent a flag. The Lebanon map still leaves own land uncoloured.
 - Flags are for land only. Icons use plain basic colours taken from the flags: half and half for two sides, the victims' colour for massacres, genocides and assassinations, the land's colour for more than two sides. Two sides never get the same colour.

@@ -1,7 +1,7 @@
 // Only in the private preview: Approve and Reject buttons for draft conflicts. Answers are kept in the preview's own storage
 (async()=>{
-const css=document.createElement('style');css.textContent=`.rv{margin-top:14px;padding-top:12px;border-top:1px solid #2b2b2f}.rv p{margin:0 0 8px!important;font-size:14px;color:#adadaa}.rv div{display:flex;gap:8px;flex-wrap:wrap}
-.rv{position:sticky;bottom:-16px;background:#141416;padding-bottom:16px;margin-bottom:-16px}h2+.rv{position:static;margin-bottom:0}.rv button{flex:1;min-width:90px;border:1px solid #56565a;border-radius:10px;font-weight:600}.rv button.yes{background:#ececea;border-color:#ececea;color:#111}.rv button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.rv button:disabled{opacity:.5}`;document.head.append(css);
+const css=document.createElement('style');css.textContent=`.rv{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff24}.rv p{margin:0 0 8px!important;font-size:14px;color:#adadaa}.rv div{display:flex;gap:8px;flex-wrap:wrap}
+.rv{position:sticky;bottom:-16px;background:linear-gradient(#0a0a0be6,#0a0a0b 20px);padding-bottom:18px;margin-bottom:-16px}h2+.rv{position:static;background:none;margin-bottom:0}.rv button{flex:1;min-width:90px;background:var(--glass);border:1px solid #ffffff3d;box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);border-radius:12px;font-weight:600}.rv button.yes{background:var(--glass-on);border-color:#ffffff9e}.rv button[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.rv button:disabled{opacity:.5}`;document.head.append(css);
 const done=new Map();let db=null,panel=null,state='Connecting…',sure=false;
 const list=()=>window.atlas.conflicts.filter(c=>c.status==='draft'),left=()=>list().filter(c=>!done.has(c.id));
 const next=id=>{const l=list(),i=l.findIndex(c=>c.id===id);return[...l.slice(i+1),...l.slice(0,i+1)].find(c=>!done.has(c.id)&&c.id!==id)};

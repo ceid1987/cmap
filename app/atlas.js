@@ -143,19 +143,21 @@ function labels(icons){
 const zoom=d3.zoom().scaleExtent([.8,40]).on('zoom',e=>{T=e.transform;symbols();later()});
 svg.call(zoom).on('dblclick.zoom',null);
 // Tap: the region. Double tap: the country. Press and hold: everything the same side holds.
-// The panel of a tap waits a moment, because on a phone it slides up where the second tap would land
+// The panel of a tap waits a moment, because on a phone it slides up where the second tap would land.
+// A slower second tap still counts: until TWICE has passed, taps go through the panel to the map
 const cellAt=e=>{const b=svg.node().getBoundingClientRect(),p=proj.invert(T.invert([e.clientX-b.left,e.clientY-b.top]));return feats.findIndex(f=>d3.geoContains(f,p))};
-const WAIT=300,HOLD=450;let tap=null,press=0,held=false,fingers=new Set();
-const still=()=>{clearTimeout(press);press=0};
+const WAIT=420,TWICE=800,HOLD=450;let tap=null,press=0,held=false,fingers=new Set();
+const still=()=>{clearTimeout(press);press=0},again=e=>tap?.last&&e.timeStamp-tap.last.at<TWICE&&Math.hypot(e.clientX-tap.last.x,e.clientY-tap.last.y)<40;
 function choose(kind,i){spot=i;const s=at(i,year)[1];if(kind==='faction'&&s==='none')kind='area';show(kind,kind==='area'?i:kind==='country'?geoms[i].properties.c:s)}
 svg.on('pointerdown.pick',e=>{fingers.add(e.pointerId);still();held=false;if(e.button||fingers.size>1||e.target.closest('.s'))return;
+  if(again(e))clearTimeout(tap.t);
   tap={...tap,x:e.clientX,y:e.clientY};press=setTimeout(()=>{press=0;const i=cellAt(e);if(i<0)return;held=true;clearTimeout(tap.t);navigator.vibrate?.(12);choose('faction',i)},HOLD)})
  .on('pointermove.pick',e=>{if(press&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>9)still()}).on('contextmenu.pick',e=>e.preventDefault())
  .on('click.pick',e=>{still();if(held){held=false;return}
-  const i=cellAt(e),l=tap?.last,twice=l&&e.timeStamp-l.at<WAIT+50&&Math.hypot(e.clientX-l.x,e.clientY-l.y)<30;clearTimeout(tap?.t);
+  const i=cellAt(e),twice=again(e);clearTimeout(tap?.t);
   if(i<0){tap=null;return hide()}
   if(twice){tap=null;return choose('country',i)}
-  sel=[i];later();tap={...tap,last:{at:e.timeStamp,x:e.clientX,y:e.clientY},t:setTimeout(()=>choose('area',i),WAIT)}});
+  sel=[i];later();tap={...tap,last:{at:e.timeStamp,x:e.clientX,y:e.clientY},t:setTimeout(()=>{choose('area',i);const s=$('sheet').style;s.pointerEvents='none';setTimeout(()=>{s.pointerEvents=''},TWICE-WAIT)},WAIT)}});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{fingers.delete(e.pointerId);still()},true);
 function size(){
   const w=innerWidth,h=innerHeight;if(!w||!h)return;const first=!base,mid0=first?null:proj.invert(T.invert([w/2,h/2]));
