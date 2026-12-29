@@ -9,7 +9,8 @@ def marks(text):
         l=l.strip()
         if l.startswith('--'): continue
         for m in re.findall(r'\{([^{}]*\blat\b[^{}]*)\}',l):
-            g=lambda k:(re.search(r'\b'+k+r'\s*=\s*"([^"]*)"',m) or ('',''))[1]
+            def g(k):
+                h=re.search(r'\b'+k+r'''\s*=\s*(?:"([^"]*)"|'((?:[^'\\]|\\.)*)'|([-\d.]+))''',m);return next((x for x in h.groups() if x),'') if h else ''
             try: out.append((float(g('long')),float(g('lat')),g('mark').replace('_',' '),re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]',r'\1',g('label')),g('link')))
             except ValueError: pass
     return out

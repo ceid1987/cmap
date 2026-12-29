@@ -13,7 +13,7 @@ for p in [q for q in [*raw.iterdir(),*(raw/'drawn').glob('*.png')] if q.suffix i
     im=Image.open(p).convert('RGBA');bg=Image.new('RGBA',im.size,'#ffffff');bg.alpha_composite(im);im=bg.convert('RGB')
     if im.width>800: im=im.resize((800,round(800*im.height/im.width)),Image.LANCZOS)
     im.save(A/(p.stem+'.webp'),quality=86,method=6)
-DRAWN=('al-qaeda','armenia-1918','de-empire','eg-kingdom','hamas','hatay','iq-1959','iq-1963','iq-kingdom','ly-1969','sd-1956','sdf')
+DRAWN=('al-qaeda','armenia-1918','de-empire','eg-kingdom','hamas','hatay','iq-1959','iq-1963','iq-kingdom','ly-1969','sd-1956','sdf','sla')
 link=lambda c:f'<a href="{esc(c["licence_url"])}">{esc(c["licence"])}</a>' if c.get('licence_url') else esc(c['licence'])
 def basic(r,g,b):
     h,l,s=colorsys.rgb_to_hls(r/255,g/255,b/255);h*=360;c=(max(r,g,b)-min(r,g,b))/255

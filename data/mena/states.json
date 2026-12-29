@@ -84,7 +84,7 @@
   "germany": {"name": "German Empire", "seat": [13.4, 52.5], "flags": [["de-empire", "1900-01-01"]]},
   "fln": {"name": "Algerian FLN", "base": "DZA", "flags": [["dz", "1954-11-01"]], "seat": [4.5, 35.9]},
   "lebanese-forces": {"name": "Lebanese Forces and Phalangists", "base": "LBN", "colours": ["blue", "green"], "flags": [["lebanese-forces", "1975-01-01"]], "seat": [35.65, 34.15], "short": "Lebanese Forces", "about": "Mostly Maronite Christian militias, led by the Phalange and united under Bachir Gemayel. Allied with Israel for much of the war. Samir Geagea led them from 1986."},
-  "sla": {"name": "South Lebanon Army", "base": "LBN", "seat": [35.55, 33.3], "colours": ["light blue"], "short": "South Lebanon Army", "about": "An Israeli-backed militia, led by Saad Haddad and then by Antoine Lahad from 1984."},
+  "sla": {"name": "South Lebanon Army", "base": "LBN", "flags": [["sla", "1976-01-01"]], "seat": [35.55, 33.3], "colours": ["light blue"], "short": "South Lebanon Army", "about": "An Israeli-backed militia, led by Saad Haddad and then by Antoine Lahad from 1984."},
   "amal": {"name": "Amal Movement", "base": "LBN", "flags": [["amal", "1974-01-01"]], "seat": [35.3, 33.3], "short": "Amal", "about": "Shia movement founded by Musa al-Sadr and led by Nabih Berri from 1980. Backed by Syria."},
   "pij": {"name": "Palestinian Islamic Jihad", "base": "PSX", "colours": ["yellow"], "seat": [34.35, 31.3]},
   "pmf": {"name": "Iran-aligned Iraqi militias (PMF)", "base": "IRQ", "flags": [["pmf", "2014-06-15"]], "seat": [45.2, 32.5]},

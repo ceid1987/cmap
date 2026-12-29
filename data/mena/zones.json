@@ -7,8 +7,11 @@
   {"pages": {"Israeli-Palestinian conflict detailed map": {"2023": {"blue": "israel", "lime": "hamas", "bright-green": "hamas", "green": "hamas"}}}, "source": "Gaza war", "years": [2023, 2100], "across": true}]},
 {"id": "south-syria", "provinces": ["SYR/Quneitra", "SYR/UNDOF", "SYR/Dar`a", "SYR/Rif Dimashq"], "spacing": 0.5, "least_km2": 10, "reach": 12, "hold_km": {"2024": 3}, "from": [
   {"pages": {"Israeli-Palestinian conflict detailed map": {"2024": {"blue": "israel", "dark red": "own", "red": "own"}}}, "source": "Israeli invasion of Syria (2024–present)", "years": [2024, 2100]}]},
-{"id": "sudan", "provinces": ["SDN"], "spacing": 6, "least_km2": 1500, "reach": 150, "from": [
+{"id": "sudan", "provinces": ["SDN"], "spacing": 2, "least_km2": 1500, "reach": 150, "from": [
   {"pages": {"2023 Sudanese Clashes detailed map": {"2023": {"red": "own", "blue": "rsf", "yellow": "splm-n", "orange": "splm-n", "purple": "darfur-rebels"}}}, "source": "Sudanese civil war (2023–present)", "years": [2023, 2100]}]},
-{"id": "yemen", "provinces": ["YEM"], "spacing": 3, "least_km2": 250, "reach": 60, "local": ["al-qaeda"], "local_km": 10, "from": [
-  {"pages": {"Yemeni Civil War detailed map": {"2015": {"red": "own", "lime": "houthi", "green": "houthi", "grey": "own+al-qaeda", "black": "own+al-qaeda", "yellow": "stc"}}}, "source": "Yemeni civil war (2014–present)", "years": [2015, 2100]}]}
+{"id": "yemen", "provinces": ["YEM"], "spacing": 1.5, "least_km2": 450, "reach": 60, "local": ["al-qaeda"], "local_km": 10, "from": [
+  {"pages": {"Yemeni Civil War detailed map": {"2015": {"red": "own", "lime": "houthi", "green": "houthi", "grey": "own+al-qaeda", "black": "own+al-qaeda", "yellow": "stc"}}}, "source": "Yemeni civil war (2014–present)", "years": [2015, 2100]}]},
+{"id": "libya", "provinces": ["LBY"], "spacing": 2, "least_km2": 300, "reach": 200, "local": ["is"], "local_km": 25, "from": [
+  {"pages": {"Libyan Civil War detailed map": {"2014": {"red": "haftar", "lime": "own", "green": "own", "black": "is", "grey": "is"}}}, "source": "Libyan civil war (2014–2020)", "years": [2014, 2019]},
+  {"pages": {"Libyan Civil War detailed map": {"2020": {"red": "haftar", "lime": "own", "green": "own"}}}, "source": "Libyan crisis (2011–present)", "years": [2020, 2100]}]}
 ]

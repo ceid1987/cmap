@@ -177,6 +177,12 @@
    "green",
    "white"
   ],
+  "sla.svg": [
+   "red",
+   "green",
+   "yellow",
+   "white"
+  ],
   "ss.svg": [
    "light blue",
    "green",
