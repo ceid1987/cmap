@@ -25,7 +25,6 @@ button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:
 .mv .hit{pointer-events:stroke}.mv .head,.mv .unit{pointer-events:none}
 @keyframes march{to{stroke-dashoffset:-24}}@keyframes march2{to{stroke-dashoffset:var(--dash,-17)}}@keyframes burn{0%,100%{stroke-opacity:.95}50%{stroke-opacity:.35}}
 .linked .fr,.linked .ar{opacity:.25}
-#more{grid-area:m;justify-self:center;margin-bottom:6px;padding:0 18px;min-height:44px;border-radius:22px;border:1px solid #ffffff3d;background:var(--glass-on);box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);font-weight:600;font-size:14px}#more[hidden]{display:none}
 .s{cursor:pointer}.s:focus{outline:none}.s:focus-visible .hit{stroke:#fff;stroke-width:2}
 .ring{fill:none;stroke-width:2;animation:ring 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes ring{from{transform:scale(.8);opacity:.8}to{transform:scale(1.55);opacity:0}}

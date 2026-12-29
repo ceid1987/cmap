@@ -1,18 +1,18 @@
 {
- "al-qaeda": {
-  "file": "Flag of al-Qaeda.svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jihad.svg",
-  "author": "Unknown authorUnknown author",
-  "licence": "Public domain",
-  "licence_url": "",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Flag_of_Jihad.svg"
- },
  "amal": {
   "file": "Flag of the Amal Movement.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Amal_Movement.svg",
   "author": "Lexicon",
   "licence": "Public domain",
   "licence_url": ""
+ },
+ "arab-federation": {
+  "file": "Flag of Syria (1972–1980).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Syria_(1972%E2%80%931980).svg",
+  "author": "Flag_of_Egypt_1972.svg: Current vector version by Editor at Large derivative wor",
+  "licence": "Public domain",
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Flag_of_Syria_%281972%E2%80%931980%29.svg"
  },
  "asir": {
   "file": "Flag of the Emirate of Asir.svg",
@@ -266,14 +266,6 @@
   "author": "СССР",
   "licence": "Public domain",
   "licence_url": ""
- },
- "spla": {
-  "file": "Flag of the SPLA (until 2011).svg",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_SPLA_(until_2011).svg",
-  "author": "MrPenguin20",
-  "licence": "CC BY-SA 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
-  "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Flag_of_the_SPLA_%28until_2011%29.svg"
  },
  "sy-independence": {
   "file": "Flag of Syria (1930–1958, 1961–1963).svg",

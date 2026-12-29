@@ -39,12 +39,12 @@ test('steps go through every date of the detail map, two in one year included',a
   assert.deepEqual(errors,[]);await page.close();
 });
 test('outside its dates a detail map shows the holders of the region, and offers its own years',async()=>{
-  const{page,errors}=await open('2026');await page.evaluate(()=>window.atlas.zoomTo([35.85,33.9],30));await page.waitForSelector('#more:not([hidden])');assert.equal((await state(page)).date,null);assert.match(await page.textContent('#more'),/1975 to 1990/);
-  await page.click('#more');assert.equal(await page.textContent('#when'),'1990');assert.equal((await state(page)).date,C.snapshots.at(-1).date);assert.ok(await page.isHidden('#more'));assert.deepEqual(errors,[]);await page.close();
+  const{page,errors}=await open('2026');await page.evaluate(()=>window.atlas.zoomTo([35.85,33.9],30));await page.waitForFunction(()=>atlas.detail());assert.equal((await state(page)).date,null);
+  await page.evaluate(()=>{location.hash='1990'});await page.waitForFunction(()=>document.querySelector('#when').textContent==='1990');assert.equal((await state(page)).date,C.snapshots.at(-1).date);assert.deepEqual(errors,[]);await page.close();
 });
 test('sides show their own flag, once per connected area',async()=>{
   const{page}=await detail(C.snapshots.find(s=>s.date==='1986-06')),flags=Object.fromEntries((await state(page)).groups.map(g=>[g.state,g.flag]));
-  for(const s of['syria','lebanese-forces','amal','lebanon'])assert.ok(flags[s],s);assert.notEqual(flags.syria,flags.amal);
+  for(const s of['syria-assad','lebanese-forces','amal','lebanon'])assert.ok(flags[s],s);assert.notEqual(flags['syria-assad'],flags.amal);
   const n=(await state(page)).groups.reduce((a,g)=>a+g.towns,0);assert.equal(n,(await readFile(new URL('data/lebanon-1975-1990/control.csv',root),'utf8')).trim().split('\n').length-1);await page.close();
 });
 test('colours flow when land changes hands, both ways and on both levels, and not with reduced motion',async()=>{

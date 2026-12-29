@@ -37,6 +37,7 @@ for(const[k,s]of Object.entries(states)){
   if(s.flags){s.flags=s.flags.filter(f=>f[0]);if(!s.flags.length){delete s.flags;s.colours??=['grey']}}}
 if(missing.length)console.warn(`Not in app/flags yet, shown in a plain colour: ${missing.join(', ')}`);
 
+for(const[k,c]of Object.entries(countries))for(const s of c.keepsFlag??[])need(states[s],`country ${k}: unknown state ${s} in keepsFlag`);
 // Which cells an area name covers: a country code, or a list of "CODE", "CODE/Province" and "CODE/*ending"
 const cover=a=>{
   const list=countries[a]?[a]:areas[a];if(!list)return null;
@@ -89,15 +90,26 @@ if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 
 // The situation on 31 December of each year. Later lines in control.csv win over earlier ones
 for(const n of Object.keys(meta.names??{}))need(cells.some(c=>c.n===n),`region.json names: no province "${n}"`);
+// Zones cut out of provinces (extents.json, written by pipeline/mena/extents.py) come first in the years they cover
+const extents=await read('extents.json').catch(()=>[]),zone=new Map();
+for(const x of extents){const rec=new Map(),about=(s,k,y)=>{const at=x.at[y]??[],key=[s,k,at.map(a=>a.at(-1)).join(),x.source[y]].join();
+    if(!rec.has(key)){const live=at.filter(a=>a.length>2);need(states[s],`extents ${x.id}: unknown side ${s}`);rec.set(key,control.length);
+      control.push({area:x.id,state:s,kind:k,from:`${y}-12-31`,to:'',confidence:'medium',source:x.source[y],note:'',cells:[],zone:x.id,at:at.map(a=>live.length?{page:a[0],id:a[1],date:a[2]}:{detail:a[0],date:a[1]})})}return rec.get(key)};
+  for(const[key,h]of Object.entries(x.held))zone.set(key,y=>{if(!x.years.includes(y))return null;const q=h.findLast(q=>q[0]<=y);return q?.[1]?[q[1],q[2],about(q[1],q[2],y)]:null})}
+const zoneOf=c=>zone.get(`${c.c}/${c.n}/${c.z??''}`)??(()=>null);
+for(const c of cells)need(c.z==null||zone.has(`${c.c}/${c.n}/${c.z}`),`extents.json has no piece ${c.c}/${c.n}/${c.z}, run pipeline/mena/build_cells.sh`);
 const own=(code,d)=>countries[code].own.findLast(([,from])=>from<=d)[0],[first,last]=meta.years;
 const runs=cells.map((c,i)=>{const mine=control.map((r,j)=>[r,j]).filter(([r])=>r.cells.includes(i)),list=[];
-  for(let y=first;y<=last;y++){const d=`${y}-12-31`,hit=mine.findLast(([r])=>r.from<=d&&(!r.to||r.to>d)),v=hit?[hit[0].state,hit[0].kind,hit[1]]:[own(c.c,d),'own',-1];
+  for(let y=first;y<=last;y++){const d=`${y}-12-31`,hit=mine.findLast(([r])=>r.from<=d&&(!r.to||r.to>d)),v=zoneOf(c)(y)??(hit?[hit[0].state,hit[0].kind,hit[1]]:[own(c.c,d),'own',-1]);
     if(!list.length||String(list.at(-1).slice(1))!==String(v))list.push([y,...v])}
   return list});
 // Conflicts between two sides are links too, so that a war never has to be entered twice
 const links=[...relations.map(r=>({a:r.side,b:r.other,kind:r.relation,from:+r.from,to:r.to?+r.to:null,confidence:r.confidence,source:r.source,...(r.note&&{note:r.note})})),
   ...conflicts.filter(c=>c.between?.every(linkable)).map(c=>({a:c.between[0],b:c.between[1],kind:'opponent',from:+c.from.slice(0,4),to:c.to?+c.to.slice(0,4):null,conflict:c.id}))];
+// Works behind each record (collect_sources.py), in a file of their own that loads with the first panel
+const proof=await read('sources.json').catch(()=>({})),brief=l=>l.map(w=>[w.by,w.title,w.year,w.url]);
+if(!arg('out'))await writeFile(path.join(out,'sources.json'),JSON.stringify(Object.fromEntries(Object.entries(proof).map(([k,o])=>[k,Object.fromEntries(Object.entries(o).filter(([,l])=>l.length).map(([q,l])=>[q,brief(l)]))]))));
 const file=arg('out')??path.join(out,'atlas.json');
-await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),details,runs,control:control.map(({cells,...r})=>r),conflicts,links}));
+await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),keepsFlag:Object.fromEntries(Object.entries(countries).filter(([,v])=>v.keepsFlag).map(([k,v])=>[k,v.keepsFlag])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),details,runs,control:control.map(({cells,...r})=>r),conflicts,links}));
 console.log(`${region}: ${cells.length} cells, ${control.length} control records, ${links.length} links, ${conflicts.length} conflicts, ${details.length} detail map${details.length===1?'':'s'}`);
 }

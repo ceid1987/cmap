@@ -16,6 +16,8 @@ let sub=null,dsel=null,town=null; // sub: {id, i}, a date inside the year on a d
 
 // ---- Facts by year
 const at=(i,y)=>{const l=A.runs[i];let r=l[0];for(const q of l)if(q[0]<=y)r=q;else break;return r}; // [from, state, kind, record]
+// Land that keeps its own flag, with stripes, while certain others hold it ("keepsFlag" in the data)
+const keeps=(r,c)=>r[1]!=='none'&&!!A.keepsFlag?.[c]?.includes(r[1]),face=(r,c,y)=>keeps(r,c)?[r[0],A.own[c].findLast(o=>o[1]<=y+'-12-31')[0],'kept',r[3]]:r,look=(i,y)=>face(at(i,y),geoms[i].properties.c,y);
 const home=(s,c)=>S[s]?.home?.includes(c);
 const isOwn=(r,c)=>home(r[1],c)&&r[2]!=='contested';
 const flagOf=(s,y)=>S[s]?.flags?.findLast(f=>f[1]<=y+'-12-31')?.[0];
@@ -35,9 +37,9 @@ const holds=(r,c)=>isOwn(r,c)?`${S[r[1]].name}, own government`:r[1]==='none'?(r
 // ---- Shapes, one set per date and layer, kept once built. A layer is the region map or a detail map:
 // {topo, obj, geoms, near, at(i, date): [from, side, kind], sets, kept}
 const layerOf=(topo,name,at)=>({topo,obj:topo.objects[name],geoms:topo.objects[name].geometries,near:topojson.neighbors(topo.objects[name].geometries),at,sets:new Map(),kept:new Map()});
-const M0=layerOf(topo,'cells',at);let M1=null,asked=false; // M1: the region with sharper lines, for when the map is zoomed in
+const M0=layerOf(topo,'cells',look);let M1=null,asked=false; // M1: the region with sharper lines, for when the map is zoomed in
 const reg=()=>M1&&T.k>FINE?M1:M0,flags={},DET=A.details??[],detOf=c=>DET.findIndex(d=>d.country===c);
-const kindOf=r=>r[2]==='contested'?'contested':r[2]==='protectorate'?'pale':'full',Pa=o=>new Path2D(path(o)||'');
+const kindOf=r=>r[2]==='contested'||r[2]==='kept'?r[2]:r[2]==='protectorate'?'pale':'full',Pa=o=>new Path2D(path(o)||'');
 function shapes(y,L=M0){
   let s=L.sets.get(y);if(s)return s;
   const now=L.geoms.map((g,i)=>L.at(i,y)),seen=new Set(),groups=[],same=(a,b)=>now[a][1]===now[b][1]&&kindOf(now[a])===kindOf(now[b]);
@@ -87,12 +89,14 @@ function fetchDetail(k){
     const L=layerOf(D.towns,'towns',(i,s)=>{if(s<0){const r=at(D.cell[i],-s);return[s,r[1],isOwn(r,D.country)?'own':r[2]]}const h=D.codes[D.held[i][s]];return[s,h,h==='none'?'contested':home(h,D.country)?'own':'occupied']});L.geoms.forEach((g,i)=>{g.i=i});
     Object.assign(L,D,{k,feats:topojson.feature(D.towns,L.obj).features,roads:new Set(D.road)});loaded.set(d.id,L);shapeDetail(L);setTimeout(()=>flow1(L),500);zoomed(true);head();legend();later()}).catch(()=>loaded.delete(d.id));
 }
+// A province can be cut in pieces where a line between two sides runs through it
+const sameName=(a,b)=>a.properties.n===b.properties.n&&a.properties.c===b.properties.c,province=i=>geoms[i].all??=geoms.filter(g=>sameName(g,geoms[i])).map(g=>g.i),main=i=>geoms[i].main??=province(i)[d3.maxIndex(province(i),j=>d3.geoArea(feats[j]))],areaOf=i=>geoms[i].km2??=d3.geoArea(feats[i])*6371**2;
 function shapeRegion(L){
   const of=n=>topojson.feature(L.topo,L.topo.objects[n]);L.sets.clear();L.kept.clear();L.flow=null;L.geoms.forEach((g,i)=>{g.i=i});L.feats??=topojson.feature(L.topo,L.obj).features;
   L.xy=L.feats.map(f=>path.centroid(f));L.box2=L.feats.map(f=>path.bounds(f));
-  L.base={around:Pa(of('around')),land:Pa(topojson.merge(L.topo,L.geoms)),cells:Pa(topojson.mesh(L.topo,L.obj,(x,y)=>x!==y)),lakes:Pa(of('lakes')),rivers:Pa(of('rivers')),cover:DET.map(d=>Pa(topojson.merge(L.topo,L.geoms.filter(g=>g.properties.c===d.country))))};
+  L.base={around:Pa(of('around')),land:Pa(topojson.merge(L.topo,L.geoms)),cells:Pa(topojson.mesh(L.topo,L.obj,(x,y)=>x!==y&&!sameName(x,y))),lakes:Pa(of('lakes')),rivers:Pa(of('rivers')),cover:DET.map(d=>Pa(topojson.merge(L.topo,L.geoms.filter(g=>g.properties.c===d.country))))};
 }
-function fetchFine(){if(asked)return;asked=true;load(DIR+'cells-fine.json').then(q=>{const L=layerOf(q,'cells',at);shapeRegion(L);M1=L;later()}).catch(()=>{asked=false})}
+function fetchFine(){if(asked)return;asked=true;load(DIR+'cells-fine.json').then(q=>{const L=layerOf(q,'cells',look);shapeRegion(L);M1=L;later()}).catch(()=>{asked=false})}
 function shapeDetail(L){
   L.sets.clear();L.kept.clear();L.flow=null;const m=f=>Pa(topojson.mesh(L.topo,L.obj,f)),g=o=>Pa(o);
   L.xy=L.feats.map(f=>path.centroid(f));L.box2=L.feats.map(f=>path.bounds(f));L.W=proj(DET[L.k].box[1])[0]-proj(DET[L.k].box[0])[0];
@@ -130,7 +134,7 @@ function territory(c,s,y,soft0=1){
       if(g.state!=='none'){const soft=(q.kind==='pale'?.6:1)*soft0;
         if(f){const spotted=g.at[name]??=place(g,f);c.save();c.clip(q.p);c.globalAlpha=FLAG*soft;c.drawImage(f.c,...spotted);c.restore()}
         else if(!name){c.globalAlpha=FLAG*1.6*soft;c.fillStyle=colour(g.state,y);c.fill(q.p)}}
-      if(q.kind==='contested'){const p=c.createPattern(stripes(g.state==='none'?'#77777c':'#101012'),'repeat');p.setTransform(new DOMMatrix().scale(.62/k));c.globalAlpha=(g.state==='none'?.6:.85)*soft0;c.fillStyle=p;c.fill(q.p)}
+      if(q.kind==='contested'||q.kind==='kept'){const p=c.createPattern(stripes(g.state==='none'?'#77777c':'#101012'),'repeat');p.setTransform(new DOMMatrix().scale(.62/k));c.globalAlpha=(g.state==='none'?.6:q.kind==='kept'?.38:.85)*soft0;c.fillStyle=p;c.fill(q.p)}
       c.globalAlpha=1}}
 }
 function render(c,m,thin=1,dots){
@@ -275,11 +279,11 @@ function labels(icons){
     city(1);
     if(n>=0){const top=new Map();for(const g of shapes(n,L).groups){const a=(g.box[1][0]-g.box[0][0])*(g.box[1][1]-g.box[0][1]);if(g.state!=='none'&&a>(top.get(g.state)?.[1]??0))top.set(g.state,[g,a])}
       for(const[s,[g]]of[...top].sort((a,b)=>b[1][1]-a[1][1])){const t=S[s].short??S[s].name;if(Math.sqrt((g.box[1][0]-g.box[0][0])*(g.box[1][1]-g.box[0][1]))*T.k<t.length*5.4)continue;
-        const c=g.mid??=(()=>{const m=[d3.mean(g.gs,i=>L.xy[i][0]),d3.mean(g.gs,i=>L.xy[i][1])];return L.xy[g.gs[d3.minIndex(g.gs,i=>Math.hypot(L.xy[i][0]-m[0],L.xy[i][1]-m[1]))]]})();put('z'+s,t,T.apply(c),14,'zone',[[0,5,'middle'],[0,30,'middle'],[0,-20,'middle'],[0,50,'middle'],[0,-42,'middle']])}}
+        const c=g.mid??=(()=>{const m=[d3.mean(g.gs,i=>L.xy[i][0]),d3.mean(g.gs,i=>L.xy[i][1])];return L.xy[g.gs[d3.minIndex(g.gs,i=>Math.hypot(L.xy[i][0]-m[0],L.xy[i][1]-m[1]))]]})();const p=T.apply(c),y0=T.applyY(g.box[0][1]),y1=T.applyY(g.box[1][1]);put('z'+s,t,p,14,'zone',[5,30,-20,50,-42].filter(d=>p[1]+d-5>=y0-4&&p[1]+d-5<=y1+4).map(d=>[0,d,'middle']))}}
     if(zoomIn>1.2)city(2);if(zoomIn>3)city(3);
     if(zoomIn>5)names(L.feats.keys(),L.xy,L.box2,i=>L.feats[i].properties.n,'v','town');
   }
-  if(T.k>2.5)names(geoms.keys(),M0.xy,M0.box2,i=>L&&geoms[i].properties.c===L.country?'\u00a0'.repeat(400):regionName(i),'p','town');
+  if(T.k>2.5)names(geoms.keys(),M0.xy,M0.box2,i=>main(i)!==i||L&&geoms[i].properties.c===L.country?'\u00a0'.repeat(400):regionName(i),'p','town');
   LAB.selectAll('g').data(d,s=>s.id).join(e=>{const g=e.append('g');g.append('circle').attr('r',2.6);g.append('text');return g}).attr('transform',s=>`translate(${s.x},${s.y})`).attr('class',s=>s.cls)
     .each(function(s){const c=this.firstChild,x=this.lastChild;c.setAttribute('display',s.dot?'inline':'none');if(s.dot){c.setAttribute('cx',s.dot[0]);c.setAttribute('cy',s.dot[1])}x.setAttribute('font-size',s.z);if(x.textContent!==s.t)x.textContent=s.t});
 }
@@ -401,7 +405,6 @@ addEventListener('keydown',e=>{
 function step(n){const L=foc(),d=L&&DET[L.k];if(d&&snap(L)>=0){const l=dates(d,year),i=l.indexOf(snap(L));if(i>=0&&l[i+n]!=null)return go(year,false,{id:d.id,i:l[i+n]})}
   const y=year+n,l=d?dates(d,y):[];go(y,false,n>0&&l.length>1?{id:d.id,i:l[0]}:null)}
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
-$('more').onclick=()=>{const L=foc(),d=L&&DET[L.k];if(d)go(year<d.years[0]?d.years[0]:d.years[1])};
 let last=0,hashT;
 function go(y,scrolling,to=null){
   y=Math.max(Y0,Math.min(Y1,y));if(to&&DET.some(d=>d.id===to.id&&to.i===dates(d,y).at(-1)))to=null;if(y===year&&to?.i===sub?.i)return;
@@ -418,7 +421,6 @@ function goDetail(id,i){const k=DET.findIndex(d=>d.id===id),d=DET[k];if(!d)retur
 function head(){
   const n=active(year).length,L=foc(),s=snap(L),d=L&&DET[L.k];$('when').textContent=year;
   $('what').textContent=s>=0?yr(d.stops[s][0])===year?`${d.stops[s][1]}: ${L.snapshots[s].title}`:`Situation of ${d.stops[s][1]}`:n?`${n} conflict${n>1?'s':''} under way`:'No conflict listed';
-  $('more').hidden=!(L&&s<0);if(L&&s<0)$('more').textContent=`Town by town: ${d.years[0]} to ${d.years[1]}`;
   ruler.setAttribute('aria-valuenow',year);ruler.setAttribute('aria-valuetext',`${year}, ${$('what').textContent}`);
   document.querySelector('#years .on')?.classList.remove('on');ticks[year-Y0].classList.add('on');$('prev').disabled=year===Y0&&!sub;$('next').disabled=year===Y1&&!sub;
 }
@@ -428,18 +430,18 @@ function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(+h)ret
 addEventListener('hashchange',fromHash);
 
 // ---- Panel
-const swatch=(r,c,y=year)=>{const f=flagOf(r[1],y),k=r[2]==='contested'?'hatch':r[2]==='protectorate'?'soft':'';return f?`<i class="flag ${k}" style="background-image:${k==='hatch'?'repeating-linear-gradient(135deg,#101012 0 2.5px,#0000 2.5px 5px),':''}url('flags/${f}')"></i>`:`<i class="${k}" style="--c:${colour(r[1],y)}${k==='hatch'?'':`;background:${colour(r[1],y)}`}"></i>`};
+const swatch=(r0,c,y=year)=>{const r=c?face(r0,c,y):r0,f=flagOf(r[1],y),k=r[2]==='contested'||r[2]==='kept'?'hatch':r[2]==='protectorate'?'soft':'';return f?`<i class="flag ${k}" style="background-image:${k==='hatch'?'repeating-linear-gradient(135deg,#101012 0 2.5px,#0000 2.5px 5px),':''}url('flags/${f}')"></i>`:`<i class="${k}" style="--c:${colour(r[1],y)}${k==='hatch'?'':`;background:${colour(r[1],y)}`}"></i>`};
 const cRow=c=>`<button class="row" data-c="${c.id}">${icon(c.type,fills(c),30,'class="mi"')}<span>${esc(c.name)}<span>${span(yr(c.from),c.to&&yr(c.to))}</span></span>${GO}</button>`;
 const checked=r=>({high:'High confidence',medium:'Medium confidence',low:'Low confidence'})[r]??'Not checked yet';
 // What changed hands during the year, grouped so that one event is one line
 function changes(y){
   const m=new Map();if(y===Y0)return[];
   geoms.forEach(g=>{const c=g.properties.c,a=at(g.i,y-1),b=at(g.i,y);if(a[0]===b[0]||String(a.slice(1,3))===String(b.slice(1,3)))return;
-    const rec=A.control[b[3]]??A.control[a[3]],area=A.countries[rec?.area]??rec?.area??A.countries[c],k=area+b[1]+b[2];
+    const rec=A.control[b[3]]??A.control[a[3]],area=rec?.zone?`Parts of ${A.countries[c]}`:A.countries[rec?.area]??rec?.area??A.countries[c],k=area+b[1]+b[2];
     if(!m.has(k))m.set(k,{area,b,c,a,when:b[3]>=0?A.control[b[3]].from:A.control[a[3]]?.to})});
   return[...m.values()].sort((p,q)=>String(p.when).localeCompare(q.when)).map(({area,b,c,a})=>`<li><b>${esc(area)}:</b> ${isOwn(b,c)?`${S[b[1]].name===A.countries[c]?'own government':esc(S[b[1]].name)}${a[2]==='contested'?', no longer contested':isOwn(a,c)?'':', no longer under '+esc(S[a[1]].name)}`:esc(holds(b,c).replace(/^./,x=>x.toLowerCase()))}</li>`);
 }
-const METHOD=()=>`<details><summary>Method and sources${GO}</summary><p class="dim">Tap the map to select a region, tap twice for the country, or press and hold for all land with the same holder.</p><p class="dim">The map shows the situation on 31 December of each year${year===Y1?`, and for ${Y1} on ${day(A.asOf)}`:''}. Control is recorded by modern province, so front lines and old borders are approximate. Zoom in where a detail map exists to see it town by town. Moving colours show the direction of a change, not its real pace or route. Short occupations inside a year do not show. The flag on a piece of land is that of whoever held it. A paler flag is a protectorate, and stripes mean contested. Flags use the design of the period where it is known, and a plain colour means no flag is known.</p><p class="dim">Icons show the two sides of a conflict by colour, taken from their flags. If both would be the same, one side uses the next colour of its flag. For massacres and similar events the colour is that of the victims. With more than two sides, the icon takes the colour of the land it is on.</p><p class="dim">Select a side to see its links. A green arc is an ally or a supporter, and the dots move from the side that gives support to the side that gets it. A red arc is an opponent. Links are recorded by year. Each one names its source, and says so when the evidence is less certain.</p><p class="dim">Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Dates: the Wikipedia article named with each entry. Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) and <a href="flags/credits.html">Wikimedia Commons</a>. Symbols adapted from <a href="https://pictogrammers.com/library/mdi/">Pictogrammers</a> (Apache 2.0), <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0), <a href="https://game-icons.net/">Game-icons.net</a> by Cathelineau, Darkzaitzev, Delapouite, Lorc, Quoting, Sbed and Skoll (CC BY 3.0), and UN OCHA (CC0). <a href="https://github.com/ceid1987/cmap/blob/main/icons/README.md">Credits for each symbol</a></p></details><button class="refresh" data-refresh>Refresh app</button>`;
+const METHOD=()=>`<details><summary>Method and sources${GO}</summary><p class="dim">Tap the map to select a region, tap twice for the country, or press and hold for all land with the same holder.</p><p class="dim">The map shows the situation on 31 December of each year${year===Y1?`, and for ${Y1} on ${day(A.asOf)}`:''}. Control is recorded by modern province. Where town by town maps exist, as for Lebanon since 1975 and for recent wars, provinces are cut along the line between the two sides, and the line is halfway between neighbouring towns. Elsewhere front lines and old borders are approximate. Zoom in where a detail map exists to see it town by town. Moving colours show the direction of a change, not its real pace or route. Short occupations inside a year do not show. The flag on a piece of land is that of whoever held it. A paler flag is a protectorate, and stripes mean contested.${Object.entries(A.keepsFlag??{}).map(([c,l])=>` ${A.countries[c]} held by ${l.map(s=>S[s].name).join(' or ')}: their own flag, with stripes.`).join('')} Flags use the design of the period where it is known, and a plain colour means no flag is known.</p><p class="dim">Icons show the two sides of a conflict by colour, taken from their flags. If both would be the same, one side uses the next colour of its flag. For massacres and similar events the colour is that of the victims. With more than two sides, the icon takes the colour of the land it is on.</p><p class="dim">Select a side to see its links. A green arc is an ally or a supporter, and the dots move from the side that gives support to the side that gets it. A red arc is an opponent. Links are recorded by year. Each one names its source, and says so when the evidence is less certain.</p><p class="dim">Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Each entry names the works it rests on, as cited in the Wikipedia article given with it. Town by town control: the maps kept by Wikipedia editors, at the end of each year. Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) and <a href="flags/credits.html">Wikimedia Commons</a>. Symbols adapted from <a href="https://pictogrammers.com/library/mdi/">Pictogrammers</a> (Apache 2.0), <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0), <a href="https://game-icons.net/">Game-icons.net</a> by Cathelineau, Darkzaitzev, Delapouite, Lorc, Quoting, Sbed and Skoll (CC BY 3.0), and UN OCHA (CC0). <a href="https://github.com/ceid1987/cmap/blob/main/icons/README.md">Credits for each symbol</a></p></details><button class="refresh" data-refresh>Refresh app</button>`;
 const regionName=i=>(A.names?.[geoms[i].properties.n]??geoms[i].properties.n).replaceAll('`',"'").replace(/ \([^)]*\)$/,'');
 // Region, country or everything held by the same side: the same three steps as tap, double tap and hold
 function levels(kind){const L=shown();if(town!=null&&L){const s=heldBy(town);return`<div class="levels" role="group" aria-label="Select">${[['town','Town',L.feats[town].properties.n],['country','Country',A.countries[L.country]],...(S[s].group?[]:[['faction','Holder',S[s].short??S[s].name]])].map(([k,t,n])=>`<button data-k="${k}" aria-pressed="${k===kind}"><small>${t}</small>${esc(n)}</button>`).join('')}</div>`}
@@ -448,7 +450,17 @@ function levels(kind){const L=shown();if(town!=null&&L){const s=heldBy(town);ret
 const cellOf=c=>c.cell??=feats.findIndex(f=>d3.geoContains(f,c.at));
 const fights=l=>l.length?`<h3>Conflicts under way</h3>${l.map(cRow).join('')}`:'';
 // Rows of holders or places, each with how much of it
-const some=(l,n)=>l.length===n?'All of it':l.length>6?`${l.length} of ${n} regions`:l.map(i=>esc(regionName(i))).join(', ');
+const some=(l,n)=>{const m=[...new Set(l.map(main))];return l.length===n?'All of it':m.length>6?`Parts of ${m.length} regions, ${share(l,PICK.country(geoms[l[0]].properties.c))} of the country`:m.map(i=>esc(regionName(i))+(province(i).every(j=>l.includes(j))?'':` (${share(province(i).filter(j=>l.includes(j)),province(i))})`)).join(', ')};
+const share=(l,all)=>{const p=100*d3.sum(l,areaOf)/d3.sum(all,areaOf);return p<1?'under 1%':`${Math.round(p)}%`};
+// Who holds the parts of a province, when it is split
+const split=i=>{const m=d3.rollups(province(i),l=>[at(l[0],year),l],j=>at(j,year).slice(1,3).join()).map(q=>q[1]);return m.length<2?'':`<h3>Split between</h3>${m.sort((a,b)=>d3.sum(b[1],areaOf)-d3.sum(a[1],areaOf)).map(([r,l])=>`<p class="key2">${swatch(r,geoms[i].properties.c)}${esc(holds(r,geoms[i].properties.c))}: ${share(l,province(i))}, about ${many(+d3.sum(l,areaOf).toPrecision(2))} km²</p>`).join('')}`};
+// The works behind a record. They load with the first panel that needs them
+let proof=null;
+function sources(kind,key,article,rec){
+  const own=`<a href="${wiki(article)}">Wikipedia: ${esc(article)}</a>`,maps=(rec?.at??[]).map(a=>a.detail?`town by town map of ${a.date}`:`<a href="https://en.wikipedia.org/w/index.php?title=${encodeURIComponent(a.page.replaceAll(' ','_'))}${a.id?'&oldid='+a.id:''}">town by town map, ${day(a.date)}</a>`);
+  if(!proof){proof={};load(DIR+'sources.json').then(p=>{proof=p;for(const e of document.querySelectorAll('.src'))e.innerHTML=sources(e.dataset.k,e.dataset.q,e.dataset.a,e.rec??JSON.parse(e.dataset.r||'null')).replace(/^<span[^>]*>|<\/span>$/g,'')}).catch(()=>{proof=null})}
+  const l=(proof?.[kind]?.[key]??[]).map(([by,title,y,url])=>{const t=esc(by)+(y?` ${y}`:'');return url?`<a href="${esc(url)}" title="${esc(title)}">${t}</a>`:`<cite title="${esc(title)}">${t}</cite>`});
+  return`<span class="src" data-k="${kind}" data-q="${esc(key)}" data-a="${esc(article)}" data-r="${esc(rec?.at?JSON.stringify({at:rec.at}):'')}">Sources: ${[...l,...maps,own].join('; ')}</span>`}
 // The links of a side in the chosen year, and all of them over time
 const verb={gets:'Supported by',gives:'Supports',ally:'Allies',opponent:'Opponents'},said={gets:'Gives support',gives:'Gets support',ally:'Allied',opponent:'Opposed'};
 const flagIcon=(s,y=year)=>{const f=image(s,y);return f?`<i class="flag" style="background-image:url('flags/${f}')"></i>`:`<i style="background:${colour(s,y)}"></i>`};
@@ -456,7 +468,7 @@ const factionButton=s=>S[s].group||!seat(s)?`<span>${esc(S[s].name)}</span>`:`<b
 function tied(s){const l=linksIn(s,year).sort((p,q)=>p.from-q.from);
   if(!l.length)return`<p class="dim">No allies or opponents are recorded for ${year}.</p>`;
   return Object.entries(verb).map(([k,t])=>{const m=l.filter(q=>q.role===k);return m.length?`<h3 class="key ${k==='opponent'?'foe':'ally'}">${t}</h3>${m.map(q=>{const c=q.conflict&&A.conflicts.find(c=>c.id===q.conflict),src=c?c.source:q.source;
-    return`<div class="ln">${factionButton(q.who)}<p>${said[k]} ${q.to==null||q.to>=Y1?`since ${q.from}`:q.from===q.to?`in ${q.from}`:`${q.from} to ${q.to}`}. ${q.note?esc(q.note)+'. ':''}${c?`<button class="txt" data-c="${c.id}">${esc(c.name)}</button>. `:''}${q.confidence&&q.confidence!=='high'?checked(q.confidence)+'. ':''}Source: <a href="${wiki(src)}">${esc(src)}</a></p></div>`}).join('')}`:''}).join('')}
+    return`<div class="ln">${factionButton(q.who)}<p>${said[k]} ${q.to==null||q.to>=Y1?`since ${q.from}`:q.from===q.to?`in ${q.from}`:`${q.from} to ${q.to}`}. ${q.note?esc(q.note)+'. ':''}${c?`<button class="txt" data-c="${c.id}">${esc(c.name)}</button>. `:''}${q.confidence&&q.confidence!=='high'?checked(q.confidence)+'. ':''}${c?sources('conflicts',c.id,src):sources('relations',[q.a,q.kind,q.b,q.from].join('|'),src)}</p></div>`}).join('')}`:''}).join('')}
 function pastLinks(s){const[a,b]=spanOf(s),n=b-a+1,m=d3.groups(linksOf(s),q=>q.who).map(([w,l])=>[w,l,d3.min(l,q=>q.from)]).sort((p,q)=>p[2]-q[2]);if(!m.length)return'';
   const bar=(q,o)=>{const x=Math.max(a,q.from)-a,w=Math.min(b,q.to??Y1)-Math.max(a,q.from)+1;return`<i class="${o}" style="left:${x/n*100}%;width:${w/n*100}%"></i>`};
   return`<h3>All links, ${a} to ${b}</h3><div class="hist" style="--at:${(Math.max(a,Math.min(b,year))-a+.5)/n}">${m.map(([w,l])=>`<button data-s="${w}"><span>${esc(S[w].name)}</span><span class="bars" aria-hidden="true">${l.filter(q=>!foe(q)).map(q=>bar(q,'ally')).join('')}${l.filter(foe).map(q=>bar(q,'foe')).join('')}</span><span class="sr">${l.map(q=>`${foe(q)?'opponent':'ally'} ${span(q.from,q.to)}`).join(', ')}</span></button>`).join('')}</div>`}
@@ -496,12 +508,12 @@ const VIEW={...DVIEW,
   year(){const cs=active(year),ch=changes(year);return`<h2 id="shT">${year}</h2>${ch.length?`<h3>What changed hands</h3><ul>${ch.join('')}</ul>`:''}${cs.length?`<h3>Conflicts under way</h3>${cs.map(cRow).join('')}`:'<p class="dim">No conflict is listed for this year.</p>'}${METHOD()}`},
   area(i){const g=geoms[i],c=g.properties.c,r=at(i,year),rec=A.control[r[3]],runs=[];
     for(const q of A.runs[i]){const l=runs.at(-1);if(l&&String(l.slice(1,3))===String(q.slice(1,3)))continue;runs.push(q)}
-    return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. Source: <a href="${wiki(rec.source)}">${esc(rec.source)}</a></p>`:''}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
+    return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. ${rec.zone?sources('zones',rec.source,rec.source,rec):sources('control',[rec.area,rec.state,rec.from].join('|'),rec.source)}</p>`:''}${split(i)}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
   conflict(id){const c=A.conflicts.find(c=>c.id===id),who=c.victims??c.between??[];
-    return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p><p><b>${esc(c.sides)}</b></p>${sidesOf(who,fills(c),!!c.victims)}<p>${esc(c.summary)}</p>${c.detail?`<button class="go2" data-z="${esc(c.detail)}">Zoom in to the detailed map</button>`:''}<p class="dim">${c.confidence==='high'?'Dates checked':c.confidence?'Dates checked, but the exact days are uncertain':'Dates not checked yet'}. Source: <a href="${wiki(c.source)}">${esc(c.source)}</a></p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}`}
+    return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p><p><b>${esc(c.sides)}</b></p>${sidesOf(who,fills(c),!!c.victims)}<p>${esc(c.summary)}</p>${c.detail?`<button class="go2" data-z="${esc(c.detail)}">Zoom in to the detailed map</button>`:''}<p class="dim">${c.confidence==='high'?'Dates checked':c.confidence?'Dates checked, but the exact days are uncertain':'Dates not checked yet'}. ${sources('conflicts',c.id,c.source)}</p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}`}
 };
 // The cells that belong to what the panel is about
-const PICK={area:i=>[i],country:c=>geoms.filter(g=>g.properties.c===c).map(g=>g.i),faction:s=>{const L=shown();return geoms.filter(g=>at(g.i,year)[1]===s&&g.properties.c!==L?.country).map(g=>g.i)}};
+const PICK={area:i=>province(i).filter(j=>at(j,year)[1]===at(i,year)[1]),country:c=>geoms.filter(g=>g.properties.c===c).map(g=>g.i),faction:s=>{const L=shown();return geoms.filter(g=>at(g.i,year)[1]===s&&g.properties.c!==L?.country).map(g=>g.i)}};
 // The same on a detail map
 const DPICK={town:i=>[i],country:c=>shown()?.country===c?'all':null,faction:s=>{const L=shown();return L?d3.range(L.feats.length).filter(i=>heldBy(i)===s):null}};
 function show(kind,id,keep){
@@ -517,7 +529,7 @@ $('shBody').onclick=e=>{const b=e.target.closest('button[data-k],button[data-s],
 
 // Opens a conflict from anywhere, moving to a year in which it was under way
 function openConflict(id){const c=A.conflicts.find(c=>c.id===id),a=yr(c.from),b=c.to?yr(c.to):Y1;if(year<a||year>b)go(a);show('conflict',id);fly(c.at)}
-window.atlas={detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
+window.atlas={held:(i,y)=>i<0?null:at(i,y).slice(1,3),detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
 
 // ---- Legend: only what is on the map this year
 let leg=false;
@@ -526,9 +538,9 @@ function legend(){
   const L=shown(),words=t=>t[0].toUpperCase()+t.replaceAll('-',' ').slice(1);
   if(L){const s=L.snapshots[snap(L)],arrow=t=>{const q=L.movements[t];return`<svg class="mi" viewBox="-17 -17 34 34" width="24" height="24" aria-hidden="true"><path d="M-16 0H4" stroke="${PALE}" stroke-width="${Math.min(6,q.width)}"${q.dash?' stroke-dasharray="6 4"':''}/><g transform="translate(3)"><use href="#head-${q.head}" x="-16" y="-16" width="34" height="32" style="color:${PALE}"/></g></svg>`};
     l.innerHTML=tally(L,snap(L)).map(([,[r]])=>`<div>${esc(r[1]==='none'?'Contested':S[r[1]].short??S[r[1]].name)}${swatch(r,L.country)}</div>`).join('')+'<hr>'+[...new Set([...s.battles,...s.deployments].map(b=>b.type))].map(t=>`<div>${words(t)}${icon(t,[PALE],24)}</div>`).join('')+(s.fronts.length?'<div>Active front<svg class="mi" viewBox="-17 -17 34 34" width="24" height="24" aria-hidden="true"><path d="M-15 0H15" stroke="#ff6a3d" stroke-width="5" stroke-dasharray="8 3.5"/></svg></div>':'')+[...new Set(s.movements.map(m=>m.type))].map(t=>`<div>${esc(L.movements[t].name)}${arrow(t)}</div>`).join('');return}
-  const m=new Map();geoms.forEach(g=>{const r=at(g.i,year),c=g.properties.c;if(isOwn(r,c)||(r[1]==='none'&&r[2]!=='contested'))return;const k=r[1]+(r[2]==='contested'?'~':r[2]==='protectorate'?'-':'');m.has(k)||m.set(k,r)});
+  const m=new Map();geoms.forEach(g=>{const r=at(g.i,year),c=g.properties.c;if(isOwn(r,c)||(r[1]==='none'&&r[2]!=='contested'))return;const k=(keeps(r,c)?c:'')+r[1]+(r[2]==='contested'?'~':r[2]==='protectorate'?'-':'');m.has(k)||m.set(k,[r,c])});
   const types=[...new Set(active(year).map(c=>c.type))];
-  l.innerHTML=[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([,r])=>`<div>${r[1]==='none'?'Contested':esc(S[r[1]].name)+(r[2]==='contested'?', contested':r[2]==='protectorate'?', protectorate':'')}${swatch(r,'')}</div>`).join('')+(types.length?'<hr>'+types.map(t=>`<div>${words(t)}${icon(t,[PALE],24)}</div>`).join(''):'');
+  l.innerHTML=[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([,[r,c]])=>`<div>${keeps(r,c)?`${esc(A.countries[c])}, ${r[2]==='contested'?'partly ':''}held by `:''}${r[1]==='none'?'Contested':esc(S[r[1]].name)+(keeps(r,c)?'':r[2]==='contested'?', contested':r[2]==='protectorate'?', protectorate':'')}${swatch(r,keeps(r,c)?c:'')}</div>`).join('')+(types.length?'<hr>'+types.map(t=>`<div>${words(t)}${icon(t,[PALE],24)}</div>`).join(''):'');
 }
 $('info').onclick=()=>{leg=!leg;$('info').setAttribute('aria-expanded',leg);$('info').setAttribute('aria-label',leg?'Hide legend':'Show legend');legend()};
 

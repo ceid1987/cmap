@@ -1,4 +1,12 @@
 {
+ "hezbollah": "Flag of Hezbollah (thumbnail placeholder).svg",
+ "psp": "Flag of the Progressive Socialist Party.svg",
+ "lebanese-army": "Flag of the Lebanese Armed Forces (Front).svg",
+ "pmf": "Flag of the Popular Mobilization Forces.svg",
+ "mek": "Flag of the People's Mujahedin of Iran.svg",
+ "darfur-rebels": "Flag of Darfur.svg",
+ "arab-federation": "Flag of Syria (1972–1980).svg",
+ "marada": "Marada-flag.png",
  "iq-1991": "Flag of Iraq (1991–2004).svg",
  "ir-1907": "State flag of Persia (1907–1933).svg",
  "ly-green": "Flag of Libya (1977–2011).svg",
@@ -29,17 +37,8 @@
  "rsf": "Flag of the Rapid Support Forces (Sudan).png",
  "dhofar-front": "Flag of the Dhofar Liberation Front.svg",
  "pflo": "Flag of the Popular Front for the Liberation of Oman.svg",
- "hezbollah": "Flag of Hezbollah (thumbnail placeholder).svg",
  "pkk": "Flag of Kurdistan Workers' Party.svg",
  "amal": "Flag of the Amal Movement.svg",
  "lebanese-forces": "Flag of the Lebanese Forces.svg",
- "pmf": "Flag of the Popular Mobilization Forces.svg",
- "mek": "Flag of the People's Mujahedin of Iran.svg",
- "al-qaeda": "Flag of al-Qaeda.svg",
- "spla": "Flag of the SPLA (until 2011).svg",
- "senussi": "Flag of the Senussi Dynasty.svg",
- "darfur-rebels": "Flag of Darfur.svg",
- "psp": "Flag of the Progressive Socialist Party.svg",
- "marada": "Marada-flag.png",
- "lebanese-army": "Flag of the Lebanese Armed Forces (Front).svg"
+ "senussi": "Flag of the Senussi Dynasty.svg"
 }

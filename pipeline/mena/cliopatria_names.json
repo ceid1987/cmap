@@ -71,7 +71,9 @@
 ],
 "United Arab Republic": [
 "egypt",
-"syria"
+"syria",
+"syria-assad",
+"syria-new"
 ],
 "Morocco": [
 "morocco"
@@ -126,13 +128,19 @@
 "italy"
 ],
 "Syrian Arab Republic": [
-"syria"
+"syria",
+"syria-assad",
+"syria-new"
 ],
 "Second Syrian Republic": [
-"syria"
+"syria",
+"syria-assad",
+"syria-new"
 ],
 "Republic of Syria": [
-"syria"
+"syria",
+"syria-assad",
+"syria-new"
 ],
 "Syrian Mujahideen": [
 "opposition"

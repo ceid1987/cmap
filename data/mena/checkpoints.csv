@@ -1,0 +1,19 @@
+place,lon,lat,year,side,source
+Sidon,35.372,33.558,2026,lebanon,https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(2026)
+Jezzine,35.585,33.541,2026,lebanon,https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(2026)
+Tyre,35.204,33.271,2026,lebanon,https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(2026)
+Nabatieh,35.483,33.379,2026,lebanon,https://english.aawsat.com/arab-world/5277854-israel-tests-nabatieh-defenses-seeks-isolate-city-south-lebanon
+Khiam,35.612,33.328,2026,israel,https://www.jns.org/news/israel-news/idf-shares-updated-map-of-lebanon-security-zone
+Bint Jbeil,35.433,33.120,2026,israel,https://www.jns.org/news/israel-news/idf-shares-updated-map-of-lebanon-security-zone
+Beaufort Castle,35.532,33.324,2026,israel,https://www.aljazeera.com/news/2026/5/31/israel-issues-more-displacement-orders-in-lebanon-seizes-strategic-castle
+Khiam,35.612,33.328,2025,lebanon,https://www.aljazeera.com/news/2025/2/18/israel-refuses-to-fully-withdraw-from-lebanon-heres-what-to-know
+Jezzine,35.585,33.541,1995,israel,https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(1982–2000)
+Sidon,35.372,33.558,1995,lebanon,https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(1982–2000)
+Khartoum,32.53,15.58,2026,sudan,https://en.wikipedia.org/wiki/Battle_of_Khartoum_(2023–2025)
+Port Sudan,37.216,19.616,2024,sudan,https://en.wikipedia.org/wiki/Port_Sudan
+El Fasher,25.35,13.63,2026,rsf,https://en.wikipedia.org/wiki/Siege_of_El_Fasher
+Nyala,24.88,12.05,2024,rsf,https://en.wikipedia.org/wiki/Battle_of_Nyala
+Sanaa,44.207,15.355,2017,houthi,https://en.wikipedia.org/wiki/Houthi_takeover_in_Yemen
+Marib,45.326,15.462,2017,yemen,https://en.wikipedia.org/wiki/Battle_of_Marib
+Saada,43.763,16.940,2016,houthi,https://en.wikipedia.org/wiki/Houthi_takeover_in_Yemen
+Rafah,34.247,31.287,2026,israel,https://en.wikipedia.org/wiki/Yellow_Line_(Gaza)

@@ -48,6 +48,18 @@ test('icons use two different colours for two sides, one for victims or many sid
 test('control is right in years that are not in doubt',()=>{
   for(const[c,n,y,want]of[['EGY','Al Qahirah',1910,'britain,protectorate'],['EGY','Al Qahirah',1922,'egypt,own'],['LBY','Benghazi',1951,'libya,own'],['SDS','Central Equatoria',2010,'sudan,rule'],['SDS','Central Equatoria',2011,'south-sudan,own'],['PSX','West Bank',1960,'jordan,occupied'],['PSX','West Bank',1967,'israel,occupied'],["EGY","Janub Sina'",1981,'israel,occupied'],["EGY","Janub Sina'",1982,'egypt,own'],['KWT','Kuwait',1990,'iraq,occupied'],['KWT','Kuwait',1991,'kuwait,own'],['IRQ','Ninawa',2015,'is,occupied'],['CYP','Northern Cyprus',1974,'turkey,occupied'],['TUR','Hatay',1938,'hatay,rule'],['TUR','Hatay',1939,'turkey,own'],['TUR','Izmir',1921,'greece,occupied']])assert.equal(holder(c,n,y),want,`${n} ${y}`);
 });
+test('zones have their real extent: known towns are on the right side of the line',async()=>{
+  const rows=(await readFile(new URL('data/mena/checkpoints.csv',root),'utf8')).trim().split('\n').slice(1).map(l=>l.split(','));const{page}=await open('#2026');
+  const got=await page.evaluate(async rows=>{const t=await fetch('data/mena/cells-fine.json').then(r=>r.json()),f=topojson.feature(t,t.objects.cells).features;return rows.map(r=>atlas.held(f.findIndex(f=>d3.geoContains(f,[+r[1],+r[2]])),+r[3])?.[0])},rows);
+  assert.deepEqual(rows.map((r,i)=>`${r[0]} ${r[3]} ${got[i]}`),rows.map(r=>`${r[0]} ${r[3]} ${r[4]}`));await page.close();
+});
+test('records rest on several sources, and a panel lists them',async()=>{
+  const P=JSON.parse(await readFile(new URL('data/mena/sources.json',root)));
+  for(const c of A.conflicts)assert.ok(P.conflicts[c.id],c.id);
+  for(const r of A.control)assert.ok(r.zone?P.zones[r.source]:P.control[[r.area,r.state,r.from].join('|')],r.area+' '+r.source);
+  const all=Object.values(P).flatMap(o=>Object.values(o)),two=all.filter(l=>l.length>1).length;assert.ok(two/all.length>.9,`${two} of ${all.length} have two or more`);
+  const{page}=await open('#2026');await page.click('#date');await page.click('#sheet button.row');await page.waitForFunction(()=>document.querySelectorAll('#sheet .src a').length>2);await page.close();
+});
 test('text in the data has no em dashes, and every conflict has a source',()=>{
   for(const c of A.conflicts){assert.ok(c.source);assert.doesNotMatch(c.name+c.sides+c.summary+(c.note??''),/—/,c.id)}
   for(const r of A.control)assert.doesNotMatch(r.note??'',/—/);
@@ -56,9 +68,12 @@ test('old links to the Lebanon map still work',async()=>{const page=await browse
 test('no sideways overflow on phone or desktop',async()=>{for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('#1980',size);await page.click('#date');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}});
 
 // Holders shown in a plain colour because no flag is known, and the last year of that
-const PLAIN={none:2026,allies:1922,darfur:1915,'north-yemen':1926,'northern-cyprus':1983,qatar:1915};
+const PLAIN={none:2026,allies:1922,darfur:1915,'north-yemen':1926,'northern-cyprus':1983,qatar:1915,sla:2000};
 test('one flag covers each connected stretch of land with the same holder, and only listed holders have none',async()=>{
   const{page,errors}=await open('#1910');
+  // Flags that are listed for download but have not arrived yet (pipeline/mena/fetch_flags.py)
+  const there=(await readdir(new URL('app/flags/',root))).map(f=>f.split('.')[0]),listed=JSON.parse(await readFile(new URL('pipeline/mena/flag_files.json',root)));
+  const wait=new Set(Object.entries(JSON.parse(await readFile(new URL('data/mena/states.json',root))).states).filter(([,s])=>s.flags?.some(f=>listed[f[0]]&&!there.includes(f[0]))).map(([k])=>k));
   const all=await page.evaluate(()=>Object.fromEntries(Array.from({length:127},(_,i)=>[1900+i,window.atlas.areas(1900+i)])));
   const touch=await page.evaluate(async()=>{const t=await fetch('data/mena/cells.json').then(r=>r.json());return topojson.neighbors(t.objects.cells.geometries)});
   assert.equal(all[1910].filter(a=>a.state==='ottoman').length,2,'the empire is one piece plus Libya');
@@ -66,8 +81,14 @@ test('one flag covers each connected stretch of land with the same holder, and o
     assert.equal(areas.flatMap(a=>a.cells).length,cells.length);
     const area=[];areas.forEach((a,n)=>a.cells.forEach(i=>area[i]=n));
     touch.forEach((l,i)=>l.forEach(j=>assert.ok(area[i]===area[j]||areas[area[i]].state!==areas[area[j]].state,`${y}: ${areas[area[i]].state} has two flags on touching land`)));
-    for(const a of areas)assert.ok(a.flag||y<=(PLAIN[a.state]??0),`${y}: ${a.state} has no flag`)}
+    for(const a of areas)assert.ok(a.flag||wait.has(a.state)||y<=(PLAIN[a.state]??0),`${y}: ${a.state} has no flag`)}
   assert.deepEqual(errors,[]);await page.close();
+});
+test('occupied land that keeps its own flag never shows that of the holder',async()=>{
+  const S=JSON.parse(await readFile(new URL('data/mena/states.json',root))).countries;const{page}=await open('#2026');
+  for(const y of[1957,1968,1995,2024,2026]){const a=await page.evaluate(y=>atlas.areas(y),y);
+    for(const g of a)for(const i of g.cells)assert.ok(!S[cells[i].c].keepsFlag?.includes(g.state),`${y} ${cells[i].n}`)}
+  assert.match(holder('PSX','West Bank',2026),/israel/);await page.close();
 });
 test('every flag from Wikimedia is credited',async()=>{
   const page=await browser.newPage(),bad=[];page.on('response',r=>r.status()>=400&&bad.push(r.url()));await page.goto(base+'flags/credits.html');

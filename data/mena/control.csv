@@ -54,11 +54,7 @@ JOR,britain,protectorate,1920-08-25,1946-05-25,medium,Emirate of Transjordan,
 LBN,ottoman,rule,1861-06-09,1918-10-08,high,Mount Lebanon Mutasarrifate,
 LBN,france,occupied,1918-10-08,1920-09-01,high,Occupied Enemy Territory Administration,
 LBN,france,rule,1920-09-01,1943-11-22,high,Greater Lebanon,
-LBN,none,contested,1975-04-13,1990-10-13,high,Lebanese Civil War,The detailed Lebanon map shows who held what
-Eastern and northern Lebanon,syria,occupied,1976-06-01,2005-04-26,medium,Syrian occupation of Lebanon,
-Southern Lebanon,israel,occupied,1982-06-06,1985-06-10,high,1982 Lebanon War,
-Nabatieh,israel,occupied,1985-06-10,2000-05-24,medium,Israeli occupation of Southern Lebanon (1982–2000),The zone was a strip along the border
-Southern Lebanon,israel,contested,2026-03-16,,medium,2026 Lebanon war,Israel holds a zone inside the border
+Eastern and northern Lebanon,syria-assad,occupied,1976-06-01,2005-04-26,medium,Syrian occupation of Lebanon,
 SYR,ottoman,rule,1840-01-01,1918-10-26,medium,Ottoman Syria,
 Syrian interior,arab-kingdom,occupied,1918-10-01,1920-07-25,high,Arab Kingdom of Syria,
 Syrian coast,france,occupied,1918-10-08,1920-07-25,medium,Occupied Enemy Territory Administration,

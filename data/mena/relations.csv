@@ -75,7 +75,9 @@ turkey,ally,iraq,1955,1958,high,Central Treaty Organization,Baghdad Pact
 usa,opponent,iran,1979,,high,Iran–United States relations,
 egypt,opponent,israel,1948,1978,high,Egypt–Israel relations,Peace treaty in 1979
 jordan,opponent,israel,1948,1994,high,Israel–Jordan relations,Peace treaty in 1994
-syria,opponent,israel,1948,,high,Israel–Syria relations,
+syria,opponent,israel,1948,1970,high,Israel–Syria relations,
+syria-assad,opponent,israel,1971,2024,high,Israel–Syria relations,
+syria-new,opponent,israel,2025,,high,Israel–Syria relations,
 iraq,opponent,israel,1948,2003,high,Iraq–Israel relations,
 lebanon,opponent,israel,1948,,medium,Israel–Lebanon relations,"Formally at war, long periods without fighting"
 iran,ally,israel,1950,1978,high,Iran–Israel relations,
@@ -89,7 +91,8 @@ israel,ally,morocco,2020,,high,Israel–Morocco relations,
 israel,ally,uae,2020,,high,Abraham Accords,
 israel,ally,bahrain,2020,,high,Abraham Accords,
 egypt,ally,syria,1958,1961,high,United Arab Republic,One state until Syria left in 1961
-egypt,ally,syria,1967,1973,medium,Egypt–Syria relations,Fought together in 1967 and 1973
+egypt,ally,syria,1967,1970,medium,Egypt–Syria relations,Fought together in 1967 and 1973
+egypt,ally,syria-assad,1971,1973,medium,Egypt–Syria relations,Fought together in 1967 and 1973
 egypt,ally,jordan,1967,1967,high,Six-Day War,
 egypt,backs,fln,1954,1962,high,Algerian War,
 morocco,backs,fln,1956,1962,medium,Algerian War,
@@ -101,7 +104,8 @@ saudi,opponent,north-yemen,1962,1970,high,North Yemen civil war,Saudi Arabia bac
 egypt,opponent,saudi,1962,1967,high,North Yemen civil war,
 soviet,backs,egypt,1955,1975,high,Egypt–Russia relations,
 egypt,ally,usa,1979,,high,Egypt–United States relations,
-soviet,backs,syria,1956,1991,high,Russia–Syria relations,
+soviet,backs,syria,1956,1970,high,Russia–Syria relations,
+soviet,backs,syria-assad,1971,1991,high,Russia–Syria relations,
 soviet,backs,iraq,1959,1990,medium,Iraq–Russia relations,
 soviet,backs,algeria,1963,1989,high,Algeria–Russia relations,
 soviet,backs,libya,1974,1991,medium,Foreign relations of Libya under Muammar Gaddafi,
@@ -116,14 +120,16 @@ soviet,backs,fatah,1972,1991,medium,Palestine Liberation Organization,
 soviet,opponent,israel,1967,1990,medium,Israel–Russia relations,Relations were cut in 1967
 fatah,opponent,israel,1965,1993,high,Palestine Liberation Organization,Oslo Accords in 1993
 egypt,backs,fatah,1964,1977,medium,Palestine Liberation Organization,
-syria,backs,fatah,1965,1975,medium,Fatah,
-syria,opponent,fatah,1976,1976,high,Syrian intervention in the Lebanese Civil War,
-syria,opponent,fatah,1983,1988,high,War of the Camps,
+syria,backs,fatah,1965,1970,medium,Fatah,
+syria-assad,backs,fatah,1971,1975,medium,Fatah,
+syria-assad,opponent,fatah,1976,1976,high,Syrian intervention in the Lebanese Civil War,
+syria-assad,opponent,fatah,1983,1988,high,War of the Camps,
 syria,backs,jordan,1948,1948,medium,1948 Arab–Israeli War,Fought on the same side
-syria,opponent,jordan,1970,1971,high,Black September,Syrian tanks crossed the border in 1970
+syria,opponent,jordan,1970,1970,high,Black September,Syrian tanks crossed the border in 1970
+syria-assad,opponent,jordan,1971,1971,high,Black September,Syrian tanks crossed the border in 1970
 libya,backs,fatah,1970,1979,medium,Foreign relations of Libya under Muammar Gaddafi,
-syria,backs,lebanese-forces,1976,1977,medium,Syrian intervention in the Lebanese Civil War,
-syria,opponent,lebanese-forces,1978,1990,high,Hundred Days' War,
+syria-assad,backs,lebanese-forces,1976,1977,medium,Syrian intervention in the Lebanese Civil War,
+syria-assad,opponent,lebanese-forces,1978,1990,high,Hundred Days' War,
 israel,backs,lebanese-forces,1976,1985,high,Lebanese Forces (militia),
 iraq,backs,lebanese-forces,1988,1990,medium,Lebanese Forces (militia),
 fatah,opponent,lebanese-forces,1975,1982,high,Lebanese Civil War,
@@ -131,17 +137,17 @@ israel,backs,sla,1977,2000,high,South Lebanon Army,"Israel paid, armed and train
 hezbollah,opponent,sla,1985,2000,high,South Lebanon Army,
 amal,opponent,sla,1985,2000,medium,South Lebanon Army,
 amal,opponent,israel,1982,2000,medium,Amal Movement,
-syria,backs,amal,1978,2024,high,Amal Movement,
+syria-assad,backs,amal,1978,2024,high,Amal Movement,
 amal,opponent,fatah,1985,1988,high,War of the Camps,
 amal,opponent,hezbollah,1988,1990,high,War of Brothers,Rival Shia movements fought for Beirut and the south
 amal,ally,hezbollah,1991,,high,Amal Movement,
 iran,backs,hezbollah,1982,,high,Hezbollah,Founded with help from Iran's Revolutionary Guards. Iran is its main source of money and arms
 hezbollah,opponent,israel,1982,,high,Hezbollah,
 hezbollah,opponent,usa,1983,,high,Hezbollah,
-syria,opponent,hezbollah,1985,1988,medium,Hezbollah,During the War of the Camps
-syria,backs,hezbollah,1990,2011,high,Hezbollah,Let Iranian arms through to Lebanon
-hezbollah,backs,syria,2012,2024,high,Hezbollah involvement in the Syrian civil war,Fought for the Assad government
-hezbollah,opponent,syria,2025,,medium,Hezbollah,The new government fought it on the border in 2025
+syria-assad,opponent,hezbollah,1985,1988,medium,Hezbollah,During the War of the Camps
+syria-assad,backs,hezbollah,1990,2011,high,Hezbollah,Let Iranian arms through to Lebanon
+hezbollah,backs,syria-assad,2012,2024,high,Hezbollah involvement in the Syrian civil war,Fought for the Assad government
+hezbollah,opponent,syria-new,2025,,medium,Hezbollah,The new government fought it on the border in 2025
 hezbollah,backs,hamas,1993,2011,medium,Hezbollah,Training and support
 hezbollah,backs,hamas,2017,,medium,Hezbollah,Opened a second front in October 2023
 hezbollah,opponent,opposition,2012,2024,high,Hezbollah involvement in the Syrian civil war,
@@ -154,9 +160,9 @@ hezbollah,opponent,saudi,2016,2022,medium,Iran–Saudi Arabia proxy conflict,
 iran,backs,hamas,1991,2011,medium,Iranian support for Hamas,"Money, arms and training since the early 1990s"
 iran,backs,hamas,2017,,medium,Hamas,Restored after the split over the war in Syria
 hamas,opponent,israel,1988,,high,Hamas,
-syria,backs,hamas,1999,2011,high,Hamas,Its leaders lived in Damascus
-syria,opponent,hamas,2012,2021,medium,Hamas,Hamas sided with the uprising and left Damascus
-syria,ally,hamas,2022,2024,medium,Hamas,Relations restored in October 2022
+syria-assad,backs,hamas,1999,2011,high,Hamas,Its leaders lived in Damascus
+syria-assad,opponent,hamas,2012,2021,medium,Hamas,Hamas sided with the uprising and left Damascus
+syria-assad,ally,hamas,2022,2024,medium,Hamas,Relations restored in October 2022
 qatar,backs,hamas,2012,,high,Qatari support for Hamas,Money for Gaza and an office in Doha
 turkey,backs,hamas,2011,,medium,Hamas,
 egypt,ally,hamas,2012,2013,medium,Hamas,Under President Morsi
@@ -166,12 +172,12 @@ hamas,opponent,usa,1997,,high,Hamas,Listed as a terrorist organisation in 1997
 hamas,ally,pij,2018,,medium,Palestinian Islamic Jihad,Joint operations room in Gaza
 iran,backs,pij,1987,,high,Palestinian Islamic Jihad,
 pij,opponent,israel,1987,,high,Palestinian Islamic Jihad,
-syria,backs,pij,1990,2024,medium,Palestinian Islamic Jihad,
+syria-assad,backs,pij,1990,2024,medium,Palestinian Islamic Jihad,
 fatah,ally,palestine,1994,,high,Palestinian Authority,Fatah leads the Palestinian Authority
 fatah,opponent,israel,2000,2005,high,Second Intifada,
 palestine,opponent,israel,2000,2005,high,Second Intifada,
-iran,ally,syria,1980,2024,high,Iran–Syria relations,
-syria,opponent,iran,2025,,medium,Iran–Syria relations,After the fall of Assad
+iran,ally,syria-assad,1980,2024,high,Iran–Syria relations,
+syria-new,opponent,iran,2025,,medium,Iran–Syria relations,After the fall of Assad
 iran,opponent,iraq,1969,1974,medium,Iran–Iraq relations,Over the Shatt al-Arab. Settled in 1975
 iran,opponent,iraq,1980,2002,high,Iran–Iraq relations,War until 1988
 iran,ally,iraq,2005,,medium,Iran–Iraq relations,
@@ -193,7 +199,7 @@ iran,ally,sudan,1990,2014,medium,Iran–Sudan relations,
 iran,backs,sudan,2023,,medium,Iran–Sudan relations,Drones for the army
 iran,ally,libya,1980,1988,medium,Iran–Libya relations,
 russia,ally,iran,2015,,high,Iran–Russia relations,
-russia,backs,syria,2015,2024,high,Russian intervention in the Syrian civil war,
+russia,backs,syria-assad,2015,2024,high,Russian intervention in the Syrian civil war,
 russia,opponent,is,2015,2019,high,Russian intervention in the Syrian civil war,
 russia,opponent,opposition,2015,2024,high,Russian intervention in the Syrian civil war,
 russia,backs,haftar,2018,,high,Khalifa Haftar,"Mercenaries, aircraft and arms"
@@ -210,9 +216,9 @@ france,backs,iraq,1975,1990,medium,France–Iraq relations,
 iraq,opponent,kuwait,1961,1961,high,Operation Vantage,Iraq claimed Kuwait at independence
 iraq,opponent,kuwait,1990,2002,medium,Iraq–Kuwait relations,
 iraq,opponent,saudi,1990,2003,high,Iraq–Saudi Arabia relations,
-iraq,opponent,syria,1979,1996,high,Iraq–Syria relations,Rival branches of the Baath party
+iraq,opponent,syria-assad,1979,1996,high,Iraq–Syria relations,Rival branches of the Baath party
 egypt,opponent,iraq,1990,1991,high,Gulf War,
-syria,opponent,iraq,1990,1991,high,Gulf War,
+syria-assad,opponent,iraq,1990,1991,high,Gulf War,
 coalition,ally,kuwait,1990,1991,high,Gulf War,
 usa,ally,coalition,1990,2011,high,Gulf War,The United States led it
 usa,ally,kuwait,1991,,medium,Kuwait–United States relations,
@@ -229,7 +235,7 @@ france,opponent,libya,2011,2011,high,2011 military intervention in Libya,
 britain,opponent,libya,2011,2011,high,2011 military intervention in Libya,
 qatar,opponent,libya,2011,2011,high,2011 military intervention in Libya,
 uae,opponent,libya,2011,2011,high,2011 military intervention in Libya,
-usa,opponent,syria,2003,2024,medium,Syria–United States relations,
+usa,opponent,syria-assad,2003,2024,medium,Syria–United States relations,
 usa,opponent,sudan,1993,2020,medium,Sudan–United States relations,On its terrorism list
 usa,opponent,al-qaeda,1998,,high,Al-Qaeda,
 usa,opponent,is,2014,,high,War against the Islamic State,
@@ -281,26 +287,27 @@ turkey,backs,northern-cyprus,1983,,high,Northern Cyprus,
 cyprus,opponent,northern-cyprus,1983,,high,Cyprus problem,
 greece,ally,cyprus,1974,,medium,Cyprus–Greece relations,
 greece,ally,turkey,1930,1954,medium,Greece–Turkey relations,
-syria,backs,pkk,1984,1998,high,Kurdistan Workers' Party,Expelled its leader in 1998
-syria,opponent,turkey,2011,2024,high,Syria–Turkey relations,
-turkey,backs,syria,2025,,high,Syria–Turkey relations,The new government
+syria-assad,backs,pkk,1984,1998,high,Kurdistan Workers' Party,Expelled its leader in 1998
+syria-assad,opponent,turkey,2011,2024,high,Syria–Turkey relations,
+turkey,backs,syria-new,2025,,high,Syria–Turkey relations,The new government
 turkey,backs,opposition,2011,2024,high,Turkish involvement in the Syrian civil war,
 qatar,backs,opposition,2012,2017,high,Foreign involvement in the Syrian civil war,
 saudi,backs,opposition,2012,2017,high,Foreign involvement in the Syrian civil war,
-opposition,opponent,syria,2011,2024,high,Syrian civil war,
+opposition,opponent,syria-assad,2011,2024,high,Syrian civil war,
 opposition,opponent,is,2014,2019,high,Syrian civil war,
 opposition,opponent,iran,2012,2024,high,Iranian intervention in the Syrian civil war,
 opposition,opponent,pmf,2013,2024,medium,Iranian intervention in the Syrian civil war,
 opposition,opponent,sdf,2016,2024,high,Syrian Democratic Forces,
 opposition,opponent,al-qaeda,2017,2024,low,Tahrir al-Sham,After the break of its main group with al-Qaeda
-saudi,ally,syria,2025,,high,Saudi Arabia–Syria relations,
-qatar,ally,syria,2025,,high,Qatar–Syria relations,
-saudi,opponent,syria,2012,2022,medium,Saudi Arabia–Syria relations,
+saudi,ally,syria-new,2025,,high,Saudi Arabia–Syria relations,
+qatar,ally,syria-new,2025,,high,Qatar–Syria relations,
+saudi,opponent,syria-assad,2012,2022,medium,Saudi Arabia–Syria relations,
 sdf,ally,pkk,2015,2025,medium,Syrian Democratic Forces,"Its core force, the YPG, is linked to the PKK"
 sdf,opponent,turkey,2016,2026,high,Syrian Democratic Forces,
 sdf,opponent,is,2015,2026,high,Syrian Democratic Forces,
 pkk,opponent,is,2014,2017,high,Kurdistan Workers' Party,
-is,opponent,syria,2013,,high,Islamic State,
+is,opponent,syria-assad,2013,2024,high,Islamic State,
+is,opponent,syria-new,2025,,high,Islamic State,
 is,opponent,turkey,2015,,high,Turkey–Islamic State conflict,
 is,opponent,iran,2014,,high,Iranian intervention in Iraq (2014–present),
 is,opponent,pmf,2014,2017,high,Popular Mobilization Forces,
@@ -311,7 +318,7 @@ is,opponent,al-qaeda,2014,,high,Al-Qaeda–Islamic State conflict,Split in Febru
 is,opponent,iraq,2013,,high,Islamic State,
 iran,backs,pmf,2014,,high,Popular Mobilization Forces,Many of its groups are older
 pmf,ally,iraq,2014,,high,Popular Mobilization Forces,Officially part of the state since 2016
-pmf,backs,syria,2013,2024,medium,Iranian intervention in the Syrian civil war,
+pmf,backs,syria-assad,2013,2024,medium,Iranian intervention in the Syrian civil war,
 pmf,opponent,israel,2023,,medium,Axis of Resistance,
 al-qaeda,opponent,saudi,2003,2006,high,Terrorism in Saudi Arabia,
 al-qaeda,opponent,iraq,2004,2013,high,Al-Qaeda in Iraq,
@@ -347,12 +354,12 @@ saudi,opponent,ottoman,1913,1913,high,Unification of Saudi Arabia,Ibn Saud took 
 south-yemen,opponent,north-yemen,1979,1979,high,Yemenite War of 1979,
 psp,opponent,lebanese-forces,1982,1984,high,Mountain War (Lebanon),
 psp,opponent,lebanon,1983,1984,high,Mountain War (Lebanon),Fought the army of President Gemayel's government
-syria,backs,psp,1983,1984,high,Mountain War (Lebanon),
+syria-assad,backs,psp,1983,1984,high,Mountain War (Lebanon),
 psp,ally,amal,1983,1984,medium,Mountain War (Lebanon),
 psp,opponent,amal,1985,1987,medium,War of the Camps,
 psp,opponent,aoun,1989,1990,medium,War of Liberation (1989–1990),
 marada,opponent,lebanese-forces,1978,1990,medium,Marada Movement,Split after the Ehden killings of June 1978
-syria,backs,marada,1978,2005,medium,Marada Movement,
-aoun,opponent,syria,1989,1990,high,War of Liberation (1989–1990),
+syria-assad,backs,marada,1978,2005,medium,Marada Movement,
+aoun,opponent,syria-assad,1989,1990,high,War of Liberation (1989–1990),
 aoun,opponent,lebanese-forces,1990,1990,high,Lebanese Civil War,
 iraq,backs,aoun,1988,1990,medium,Lebanese Civil War,

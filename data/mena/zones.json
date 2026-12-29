@@ -1,0 +1,14 @@
+[
+{"id": "lebanon", "provinces": ["LBN"], "spacing": 0.3, "least_km2": 6, "reach": 15, "hold_km": {"2023": 2.5, "2026": 5.5}, "from": [
+  {"detail": "lebanon-1975-1990", "source": "Lebanese Civil War", "years": [1975, 1990]},
+  {"detail": "lebanon-1975-1990", "source": "Israeli occupation of Southern Lebanon (1982–2000)", "years": [1991, 1999], "sides": ["sla"], "as": {"sla": "israel"}},
+  {"pages": {"Israeli-Palestinian conflict detailed map": {"2023": {"blue": "israel", "red": "own", "grey": "own", "purple": "ring"}}, "Lebanese insurgency detailed map": {"2023": {"blue": "own", "red": "own", "grey": "own"}, "2026": {"red": "own", "grey": "own"}}}, "source": "Israeli occupation of Southern Lebanon (2026)", "years": [2023, 2100], "before": 2023}]},
+{"id": "gaza", "provinces": ["PSX/Gaza Strip"], "spacing": 0.3, "least_km2": 1.2, "reach": 8, "least": 6, "from": [
+  {"pages": {"Israeli-Palestinian conflict detailed map": {"2023": {"blue": "israel", "lime": "hamas", "bright-green": "hamas", "green": "hamas"}}}, "source": "Gaza war", "years": [2023, 2100], "across": true}]},
+{"id": "south-syria", "provinces": ["SYR/Quneitra", "SYR/UNDOF", "SYR/Dar`a", "SYR/Rif Dimashq"], "spacing": 0.5, "least_km2": 10, "reach": 12, "hold_km": {"2024": 3}, "from": [
+  {"pages": {"Israeli-Palestinian conflict detailed map": {"2024": {"blue": "israel", "dark red": "own", "red": "own"}}}, "source": "Israeli invasion of Syria (2024–present)", "years": [2024, 2100]}]},
+{"id": "sudan", "provinces": ["SDN"], "spacing": 6, "least_km2": 1500, "reach": 150, "from": [
+  {"pages": {"2023 Sudanese Clashes detailed map": {"2023": {"red": "own", "blue": "rsf", "yellow": "splm-n", "orange": "splm-n", "purple": "darfur-rebels"}}}, "source": "Sudanese civil war (2023–present)", "years": [2023, 2100]}]},
+{"id": "yemen", "provinces": ["YEM"], "spacing": 3, "least_km2": 250, "reach": 60, "local": ["al-qaeda"], "local_km": 10, "from": [
+  {"pages": {"Yemeni Civil War detailed map": {"2015": {"red": "own", "lime": "houthi", "green": "houthi", "grey": "own+al-qaeda", "black": "own+al-qaeda", "yellow": "stc"}}}, "source": "Yemeni civil war (2014–present)", "years": [2015, 2100]}]}
+]

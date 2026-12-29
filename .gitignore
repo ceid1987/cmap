@@ -13,3 +13,4 @@ __pycache__/
 # Kept local until their licences are checked (this repo is public). See docs/HANDOFF.md
 data/*/reference-maps/
 docs/style-reference.jpg
+app/data/*/sources.json

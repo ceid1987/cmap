@@ -38,7 +38,7 @@ NAMES={'QAT':'Qatar','BHR':'Bahrain','KWT':'Kuwait'}
 for c,gs in whole.items(): add(c,NAMES[c],unary_union(gs))
 used=unary_union([shape(c['geometry']).buffer(.01) for c in cells])
 def out(name,fs): json.dump({'type':'FeatureCollection','features':fs},open(raw/f'{name}.geojson','w'))
-out('cells',cells)
+out('cells-whole',cells)
 out('around',[{'type':'Feature','properties':{'n':f['properties']['NAME']},'geometry':mapping(g)} for f in load('ne_50m_admin_0_countries')
     if f['properties']['ADM0_A3'] not in COUNTRIES and not (g:=shape(f['geometry']).buffer(0).intersection(world).difference(used)).is_empty])
 out('lakes',[{'type':'Feature','properties':{},'geometry':mapping(g)} for f in load('ne_50m_lakes') if not (g:=shape(f['geometry']).buffer(0).intersection(world)).is_empty and g.area>.05 and g.intersects(box(-20,0,70,46))])

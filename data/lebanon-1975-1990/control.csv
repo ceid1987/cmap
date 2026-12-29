@@ -1,24 +1,24 @@
 pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,1988-12,1990-06,1990-10
-0,Disputed strip near Jenta,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-10110,Ain el-Mreisseh,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10150,Ras Beyrouth,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10210,Moussaytbeh,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10250,Minet el-Hosn,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10310,Mazraa,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10350,Bachoura,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
-10410,Zoukak el-Blatt,Beirut,lebanon,syria,syria,fatah,lebanon,amal,none,syria,syria,syria
+0,Disputed strip near Jenta,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+10110,Ain el-Mreisseh,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10150,Ras Beyrouth,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10210,Moussaytbeh,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10250,Minet el-Hosn,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10310,Mazraa,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10350,Bachoura,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
+10410,Zoukak el-Blatt,Beirut,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,none,syria-assad,syria-assad,syria-assad
 10450,Marfaa,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 10510,Saifeh,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 10550,Remeil,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 10610,Medawar,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 10650,Achrafieh,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 10999,Beirut Central District,Beirut,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-21111,Chiyah,Baabda,lebanon,syria,syria,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
+21111,Chiyah,Baabda,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
 21133,Furn Ech-Chebbak,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
-21144,Haret Hreik,Baabda,lebanon,syria,syria,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
-21166,Laylakeh,Baabda,lebanon,syria,syria,israel,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
-21177,Bourj El-Brajneh,Baabda,lebanon,syria,syria,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
-21188,Tahouitat El Ghadir,Baabda,lebanon,syria,syria,israel,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
+21144,Haret Hreik,Baabda,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
+21166,Laylakeh,Baabda,lebanon,syria-assad,syria-assad,israel,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
+21177,Bourj El-Brajneh,Baabda,lebanon,syria-assad,syria-assad,fatah,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
+21188,Tahouitat El Ghadir,Baabda,lebanon,syria-assad,syria-assad,israel,lebanon,amal,amal,hezbollah,hezbollah,hezbollah
 21211,Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
 21219,Hadath Beyrouth,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
 21227,Boutchay,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
@@ -29,24 +29,24 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 21267,Ouadi Chahrour El Aaoulia,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
 21275,Haret Es-Sit,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
 21283,Bsaba Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
-21311,Baalchmay,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-21314,Aain Mouaffaq,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+21311,Baalchmay,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+21314,Aain Mouaffaq,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 21317,Rouayssrt El-Ballout,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,psp,psp,psp,psp
-21321,Mzairaa Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+21321,Mzairaa Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 21324,Hlaliyeh Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,psp,psp,psp,psp
-21327,Haret Hamzeh,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-21331,Qtaleh Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21334,Ras El-Href,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-21337,Deir Khouna,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-21341,Aabadiyeh,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,syria,syria,syria,syria
-21344,Qrayet Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-21347,Chmeisset Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
+21327,Haret Hamzeh,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+21331,Qtaleh Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21334,Ras El-Href,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+21337,Deir Khouna,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+21341,Aabadiyeh,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21344,Qrayet Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+21347,Chmeisset Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
 21351,Ras El Matn,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,lebanese-forces,lebanese-forces,aoun,lebanon
 21354,Chouit,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,israel,psp,lebanese-forces,lebanese-forces,aoun,lebanon
-21357,Qobbayaa,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
+21357,Qobbayaa,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
 21361,Qordata,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 21364,Qsaibeh Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-21367,Deir El-harf,Baabda,lebanon,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+21367,Deir El-harf,Baabda,lebanon,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 21371,Aaraiya,Baabda,lebanon,lebanese-forces,lebanese-forces,israel,lebanon,lebanon,lebanon,lebanon,aoun,lebanon
 21374,Zandouqa,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 21377,Kneisset Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
@@ -54,26 +54,26 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 21391,Dlaybeh,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 21394,Salima Baabda,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 21397,Hasbaiya El-Matn,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-21411,Hammana,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21416,Qalaat Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21421,Khalouat Baabda,Baabda,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-21426,Chbaniyeh,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21431,Khreibet Baabda,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21436,Bmaryam,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21441,Btekhnay,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21446,Falougha,Baabda,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-21451,Btibyat,Baabda,lebanon,syria,syria,israel,israel,psp,syria,syria,syria,syria
-21456,Qornayel,Baabda,lebanon,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-21461,Jouar El-Haouz,Baabda,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-21466,Bzebdine,Baabda,lebanon,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
+21411,Hammana,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21416,Qalaat Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21421,Khalouat Baabda,Baabda,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+21426,Chbaniyeh,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21431,Khreibet Baabda,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21436,Bmaryam,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21441,Btekhnay,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21446,Falougha,Baabda,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+21451,Btibyat,Baabda,lebanon,syria-assad,syria-assad,israel,israel,psp,syria-assad,syria-assad,syria-assad,syria-assad
+21456,Qornayel,Baabda,lebanon,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+21461,Jouar El-Haouz,Baabda,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+21466,Bzebdine,Baabda,lebanon,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 21471,Arsoun,Baabda,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-21476,Kfar Selouane,Baabda,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-21481,Tarchich,Baabda,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-21487,Jouret Arsoun,Baabda,lebanon,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+21476,Kfar Selouane,Baabda,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+21481,Tarchich,Baabda,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+21487,Jouret Arsoun,Baabda,lebanon,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 22001,Disputed strip near Zaraaoun,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-22002,Disputed strip near Aintoura El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+22002,Disputed strip near Aintoura El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 22111,Bourj Hammoud,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-22155,Sinn El-Fil,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria
+22155,Sinn El-Fil,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 22211,Jdaidet El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22228,Baouchriyeh,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22245,Deir mar Roukoz,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
@@ -143,7 +143,7 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 22675,Dahr Es-Souane El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22683,Qannebet Salima,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22691,Bsifrine,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-22711,Mtain,El Meten,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,aoun,lebanon
+22711,Mtain,El Meten,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,aoun,lebanon
 22714,Aain Ez-Zeitouneh,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22717,Mchikha,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22722,Khillet El-Mtain,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
@@ -156,14 +156,14 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 22741,Zaraaoun,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22744,Qaaqour,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22747,Khinchara,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-22751,Aintoura El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,syria,syria,syria,syria
+22751,Aintoura El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
 22754,Choueir,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22757,Bteghrine,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22761,Douar El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22764,Chouaya El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22767,Aayroun,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22771,Zighrine El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-22774,Majdel tarchich,El Meten,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,syria,syria,syria,syria
+22774,Majdel tarchich,El Meten,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
 22777,Aain El-Qabu,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22781,Kfar Aaqab,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22784,Mar Moussa Ed-Douar,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
@@ -172,7 +172,7 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 22794,Zabbougha,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22797,Baskinta,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 22799,Kfar Tay El-Matn,El Meten,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
-23001,Disputed strip near Bmahray,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+23001,Disputed strip near Bmahray,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 23002,Disputed strip near Ouarhaniyeh,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23003,Disputed strip near Jisr El Qadi,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23004,Disputed strip near Mristi,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
@@ -249,7 +249,7 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 23461,Moughayret Ech-Chouf,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23463,Ouarhaniyeh,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23467,Fraudis Ech-Chouf,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-23469,Aain Zhalta,Chouf,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+23469,Aain Zhalta,Chouf,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 23511,Baaqline,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23522,Deir Dourit,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23533,Aainbal,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
@@ -262,7 +262,7 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 23615,Botmeh,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23619,Aain Qania,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23623,Jdeidet Ech-Chouf,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-23625,Niha El-Chouf,Chouf,lebanon,syria,syria,israel,israel,psp,sla,sla,sla,sla
+23625,Niha El-Chouf,Chouf,lebanon,syria-assad,syria-assad,israel,israel,psp,sla,sla,sla,sla
 23627,Aain Ouzain,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23631,Baadarane,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 23635,Khereibet Ech-Chouf,Chouf,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
@@ -336,32 +336,32 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 24373,Jisr El Qadi,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24375,Aabey,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24377,Kfar Matta,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24411,Bhamdoun El-Mhatta,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-24414,Bhamdoun Ed-Dayaa,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-24417,Chanay,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+24411,Bhamdoun El-Mhatta,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+24414,Bhamdoun Ed-Dayaa,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+24417,Chanay,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 24421,Btalloun,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24424,Majdel Baana,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-24427,Saoufar,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+24424,Majdel Baana,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+24427,Saoufar,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 24431,Aain El Halazoun,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24434,Bedghan Oua Ouadi Bedghan,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24437,Homs Oua Hama,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24441,Mansouriyet Bhamdoun,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24443,Mchekhti,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-24444,Charoun,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+24443,Mchekhti,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+24444,Charoun,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 24447,Btater,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24451,Ighmid,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-24454,Aazouniyeh,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+24451,Ighmid,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+24454,Aazouniyeh,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 24457,Mcherfeh,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24461,Habramoun,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24464,Bserrine,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24467,Ramlieh,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24471,Maasrati,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
 24474,Mazraat En-Nahr Aaley,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24477,Aain Dara,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+24477,Aain Dara,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 24481,Mrayjat Aaley,Aley,lebanon,fatah,fatah,israel,israel,psp,psp,psp,psp,psp
-24484,Bmahray,Aley,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
-25001,Disputed strip near Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-25002,Disputed strip near Mchaa Faraya,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+24484,Bmahray,Aley,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
+25001,Disputed strip near Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+25002,Disputed strip near Mchaa Faraya,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 25003,Disputed strip near Bzoummar,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 25111,Jounieh Sarba,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
 25116,Zouk Mkayel,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,aoun,lebanon
@@ -438,17 +438,17 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 25471,Hrajel,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 25475,Faraya,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 25479,Chouane,Kesrwane,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-25482,Mchaa Kfar Dibiane,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-25485,Mchaa Faraya,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-25488,Mchaa El Ftouh,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+25482,Mchaa Kfar Dibiane,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+25485,Mchaa Faraya,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+25488,Mchaa El Ftouh,Kesrwane,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26001,Disputed strip near Kfar Baal,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26002,Disputed strip near Aain Ed-Delbeh Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26003,Disputed strip near Aain El-Ghouaybeh,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26004,Disputed strip near Janneh,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26005,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26006,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26007,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26008,Disputed strip near Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+26005,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26006,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26007,Disputed strip near Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26008,Disputed strip near Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26009,Disputed strip near Lassa,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26111,Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26117,Mastita,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
@@ -524,91 +524,91 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 26298,Fghal,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26299,Bayzoun,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26311,Qartaba,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26314,Mar Sarkis,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26317,Aain El-Ghouaybeh,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+26314,Mar Sarkis,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+26317,Aain El-Ghouaybeh,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26321,Mazraat Es Siyad,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26324,Hdeine,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+26324,Hdeine,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26327,Janneh,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26331,Lassa,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26334,Seraaiita,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26337,Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26341,Mghayreh Jbeil,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26344,Tadmor,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26347,Yanouh Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+26334,Seraaiita,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26337,Ghabat,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26341,Mghayreh Jbeil,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26344,Tadmor,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26347,Yanouh Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26351,Qorqraiya,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26354,Boulhos,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26357,Majdel El-Aqoura,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26361,Laqlouq,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26364,Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+26357,Majdel El-Aqoura,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26361,Laqlouq,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+26364,Afqa Jbayl,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26367,Qahmez,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26371,Aaqoura,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-26374,Aarab El-Lahib,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+26371,Aaqoura,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+26374,Aarab El-Lahib,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 26377,Saqi Richmaya,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26381,Jaj,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26384,Tartij,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26388,Hema Mar Maroun Aannaya,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 26390,Hema Er-Rehban,Jbeil,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-26392,Aarasta,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-31111,Trablous Ez-Zeitoun,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31116,"Trablous El-Haddadine, El-Hadid, El-Mharta",Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31121,Trablous Et-Tell,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31126,Trablous En-Nouri,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31131,Trablous El Mhatra,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31136,Trablous Er-Remmaneh,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31141,Trablous Es-Souayqa,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31146,Trablous El Hadid,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31151,Trablous El-Qobbe,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31156,Trablous Ez-Zahrieh,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31161,Trablous et Tabbaneh,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31166,Trablous jardins,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31171,Mina N:1,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31176,Mina N:2,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31181,Mina N:3,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31186,Mina Jardin,Tripoli,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-31221,Qalamoun,Tripoli,lebanon,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32111,Amioun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32113,Kfar Aaqqa,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32115,Kfar Saroun El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32117,Bechmizzine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32119,Bterram,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32121,Bziza,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32123,Kfar Hazir,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32125,Bsarma,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32127,Aafsdiq,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32129,Dar Chmizzine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32131,Dar Baaechtar,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32133,Bhabbouch El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32135,Ain Aakrine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32137,Kousba,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32139,Rechdibbine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32141,Bnehran,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32143,Aaba,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32145,Bdebba,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32147,Fiaa,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32149,Majdel el-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-32151,Kaftoun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32153,Btaaboura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32155,Kfar Hata El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32157,Ijdaabrine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32159,Batroumine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32161,Badbhoun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32163,Barghoun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32165,Bednayel El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32167,Kfar Kahel,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32169,Btouratij,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32171,Qalhat,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32173,Deir El-Balamand,El Koura,lebanon,fatah,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32175,Zakroun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32177,Kafraya El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32179,Deddeh,El Koura,lebanon,fatah,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32181,Enfeh,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32183,Hraiche,El Koura,lebanon,fatah,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32185,Ras Masqa,El Koura,lebanon,fatah,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32187,Barsa,El Koura,lebanon,fatah,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32189,Bkeftine,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32191,Nakhleh,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32193,Bqaiaa El-Koura,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-32195,Zgharta El-Mtaouile,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+26392,Aarasta,Jbeil,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+31111,Trablous Ez-Zeitoun,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31116,"Trablous El-Haddadine, El-Hadid, El-Mharta",Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31121,Trablous Et-Tell,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31126,Trablous En-Nouri,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31131,Trablous El Mhatra,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31136,Trablous Er-Remmaneh,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31141,Trablous Es-Souayqa,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31146,Trablous El Hadid,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31151,Trablous El-Qobbe,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31156,Trablous Ez-Zahrieh,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31161,Trablous et Tabbaneh,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31166,Trablous jardins,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31171,Mina N:1,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31176,Mina N:2,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31181,Mina N:3,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31186,Mina Jardin,Tripoli,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+31221,Qalamoun,Tripoli,lebanon,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32111,Amioun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32113,Kfar Aaqqa,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32115,Kfar Saroun El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32117,Bechmizzine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32119,Bterram,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32121,Bziza,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32123,Kfar Hazir,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32125,Bsarma,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32127,Aafsdiq,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32129,Dar Chmizzine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32131,Dar Baaechtar,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32133,Bhabbouch El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32135,Ain Aakrine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32137,Kousba,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32139,Rechdibbine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32141,Bnehran,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32143,Aaba,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32145,Bdebba,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32147,Fiaa,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32149,Majdel el-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+32151,Kaftoun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32153,Btaaboura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32155,Kfar Hata El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32157,Ijdaabrine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32159,Batroumine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32161,Badbhoun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32163,Barghoun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32165,Bednayel El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32167,Kfar Kahel,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32169,Btouratij,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32171,Qalhat,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32173,Deir El-Balamand,El Koura,lebanon,fatah,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32175,Zakroun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32177,Kafraya El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32179,Deddeh,El Koura,lebanon,fatah,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32181,Enfeh,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32183,Hraiche,El Koura,lebanon,fatah,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32185,Ras Masqa,El Koura,lebanon,fatah,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32187,Barsa,El Koura,lebanon,fatah,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32189,Bkeftine,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32191,Nakhleh,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32193,Bqaiaa El-Koura,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+32195,Zgharta El-Mtaouile,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 33111,Zgharta,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
 33113,Aardat,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
 33115,Kfardlaqous,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
@@ -659,18 +659,18 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 33275,Hailan,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
 33279,Boussit,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
 33283,Mzraat Kefraya,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
-33287,Hraiqis,Zgharta,lebanon,syria,marada,marada,marada,marada,marada,marada,marada,marada
+33287,Hraiqis,Zgharta,lebanon,syria-assad,marada,marada,marada,marada,marada,marada,marada,marada
 33291,Ijbaa,Zgharta,lebanon,lebanese-forces,marada,marada,marada,marada,marada,marada,marada,marada
-34001,Disputed strip near Kaftoun,El Koura,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+34001,Disputed strip near Kaftoun,El Koura,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 34002,Disputed strip near Harbouna,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34111,Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34122,Rachana,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34133,Thoum,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34144,Kfar Aabida,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34155,Koubba,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34166,Selaata,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34177,Heri,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34188,Chikka,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+34155,Koubba,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34166,Selaata,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34177,Heri,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34188,Chikka,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 34211,Dahr Abi Yaghi,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34212,Toula El-Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34214,Masrah,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
@@ -707,18 +707,18 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 34264,Bijdarfil,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34266,Ijdabra,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34267,Helta,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34269,Aabrine,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34271,Kfar Hay,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+34269,Aabrine,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34271,Kfar Hay,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 34273,Nahleh El-Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34274,Jebla,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34276,Rachkida,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+34276,Rachkida,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 34277,Boqsmaiya,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34279,Daael,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34281,Kfar Khollos,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34283,Qatnaaoun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34284,Ras Nahhach,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34286,Ouajh El-Hajjar,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-34287,Hamat,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
+34281,Kfar Khollos,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34283,Qatnaaoun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34284,Ras Nahhach,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34286,Ouajh El-Hajjar,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+34287,Hamat,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
 34311,Douma,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34316,Bcheaali,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34321,Beit Chlala,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
@@ -728,512 +728,512 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 34341,Kfour El-Aarbi,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34346,Ram El-Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34351,Hadtoun,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34356,Tannourine Et-Tahta,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
+34356,Tannourine Et-Tahta,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
 34361,Hardine,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34366,Chatine,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34371,Beit Kassab,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
 34374,Deir Billa,El Batroun,lebanon,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-34376,Niha El-Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-34381,Ouata Houb,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-34386,Tannourine El-Faouqa,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-35001,Disputed strip near Aabboudiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35002,Disputed strip near Fnaydeq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35003,Disputed strip near Aakkar El-Aatiqa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35111,Halba,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35113,Cheikh Mohammad,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35115,Nfisseh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35117,Idbil,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35119,Kroum El-Aarab,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35121,Cheikh Taba Es-Sahl,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35123,Cheikh Taba,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35125,Jdidet Ej-Joumeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35126,Daouret Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35127,Zouarib,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35128,Majdel Akkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35129,Minyara,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35131,Hakour,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35133,Karm Aasfour,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35134,Mazraat Beit Ghattas,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35135,Qantarat Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35137,Machha,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35139,Hayzouq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35141,Aarqa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35143,Souaisset Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35145,Ilat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35147,Bqerzla,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35149,Deir Dalloum,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35151,Zouq El Hosniyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35153,Zouq El-Hbalsa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35155,Dahr Laissine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35157,Kfar Harra,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35158,Balde WaMazraatBaldeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35159,Zouq El-Hadara,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35161,Zouq El-Moqachrine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35163,Jebrayel,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35167,Mar Touma,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35169,Hedd,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35171,Tikrit,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35173,Tallet Chattaha,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35174,Beit Mellat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35175,Beino,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35177,Aayoun Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35179,Qboula,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35181,Chaqdouf,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35183,Borj Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35185,Aaiyat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35187,Aain Yaaqoub,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35189,Bezbina,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35191,Aakkar El-Aatiqa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35211,Tall Aabbas El-Gharbi,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35213,Tall Aabbas Ech-Charqi,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35215,Koueikhat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35216,Khreibet Ej-Jindi,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35217,Saadine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35219,Haouchab,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35221,Hayssa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35223,Hokr Etti,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35224,Chir Hmairine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35225,Darine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35227,Sammouniyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35229,Massaaoudiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35231,Tall Meaayan Tall Kiri,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35233,Qaabrine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35234,Kfar Melki Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35235,Tall Bireh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35237,Tall Hmayra,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35239,Hokr Jouret Srar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35241,Barcha,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35243,Qleiaat Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35245,Kneisset Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35247,Tall Sebaal,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35249,Aabboudiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35251,Mighraq Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35253,Hokr Ed-Dahri,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35255,Marlaya Melhem,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35257,Kharnoubet Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35259,Semmaqli,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35261,Mqaiteaa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35263,Janine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35265,Aamaret Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35267,Cheikh Zennad,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35269,Qoubber Chamra,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35271,Sammaqiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35273,AAridet Cheikh Zennad,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35275,Bebnine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35277,Mhammaret,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35281,Rmoul,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35311,Sayssouq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35314,Berqayel,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35316,Bzal,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35317,Qloud El-Baqieh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35318,Dinbou,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35320,Chane,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35321,Beit Younes,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35322,Houaich,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35324,Sfaynet El-Qaitaa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35325,Qabaait,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35326,Habchit,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35327,Sadaqa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35328,Hrar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35330,Khreibet Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35331,Hmaireh Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35334,Qraiyat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35337,Beit Ayoub,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35341,Qardaf,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35344,Jdeidet El-Qaitaa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35347,Aayoun El-Ghizlane,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35351,Michmich Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35352,Qornet Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35353,Fnaydeq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35354,Majdala,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35356,Tshea,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35357,Rahbeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35364,Ouadi El-Jamous,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35367,Beit El-Haouch,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35371,Menneaa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35402,Cheikhlar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35404,Rmah,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35406,Kfar Noun,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35408,Bardeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35410,Khirbet Er Remmane,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35411,Sindianet Zeidane,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35412,Fraydes Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35414,Mounjez,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35415,Qsair Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35416,Biret Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35417,Khirbet Daoud Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35419,Daghleh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35420,Aaouaainat Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35421,Aamriyet Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35423,Kafr,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35425,Bsatine Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35427,Aain Ez-Zeit,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35429,Kouachra,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35430,Khalsa,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35431,Khirbet Char,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35432,Dibbabiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35433,Berbara Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35435,Aain Tinta,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35437,Machta Hammoud,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35439,Baghdadi,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35441,Deir Jannine,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35443,Douair Aadouiyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35445,Noura Et-Tahta,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35447,Sfinet Ed-Draib,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35449,Aamaret El-Baykat,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35451,Msalla,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35453,Qachlaq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35455,Ouadi El-Haour,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35457,Charbila,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35459,Tleil,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35461,Mzeihmeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35463,Haytla,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35465,Knisseh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35467,Rihaniyet Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35469,Saidnaya,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35470,Hmaiss Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35471,Srar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35475,Ghazayleh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35484,Aarmeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35486,Mazraat En-Nahriyeh,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35487,Qbaiyat Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35498,Aandqet,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35511,Dayret Nahr El-Kabir,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35512,Aamayer,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35514,Hnaider,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35515,Kneisset Hnaider,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35516,Mazareaa Jabal Akroum,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-35518,Qarha Aakkar,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-36110,Mchaa Ej-Jibbé,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36111,Bcharreh,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36114,Qnayouer,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36117,Billa,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36121,Aabdine,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36124,Tourza,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36127,Qnat,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36131,Hadath Ej-Jebbeh,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36134,Mazraat Bani Saab,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36137,Berhalioun,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36141,Ouadi Qannoubine,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36144,Mazraat Aassaf,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36147,Bane,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36151,Blaouza,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36154,Moghr El-Ahoual,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,syria,syria,syria,syria
-36157,Breissat,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36161,Dimane,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36164,Metrit,Bcharre,lebanon,lebanese-forces,syria,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
-36171,Hasroun,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36177,Hadchit,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36181,Bazaaoun,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36184,Bqerqacha,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-36187,Beit Menzer,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-36191,Bqaa Kafra,Bcharre,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37001,Disputed strip near Sfireh,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37002,Disputed strip near Mimrine,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37003,Disputed strip near Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37004,Disputed strip near Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37005,Disputed strip near Behouaita,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37006,Disputed strip near Karm El-Mohr,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37231,Beddaoui,El Minieh-Dennie,lebanon,fatah,syria,syria,syria,syria,syria,syria,syria,syria
-37241,Deir Aammar,El Minieh-Dennie,lebanon,fatah,syria,syria,syria,syria,syria,syria,syria,syria
-37251,Borj El-Yahoudiyeh,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37261,Nabi Youcheaa,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37271,Minie,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37281,Rihaniyet-Miniyeh,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37291,Zouq Bhannine,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37311,Sir Ed-Danniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37313,Aassoun,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37314,Mazraat Ketrane,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37315,Qattineh-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37317,Bqaa Sefrine,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37319,Bqarsouna,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37321,Hazmiyet-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37323,Tarane,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37325,Mimrine,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37327,Haql el Aazimeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37329,Beit El-Faqs,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37331,Mrah Es-Sfire,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37333,Aain Et-Tineh-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37335,Kharroub-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37337,Sfireh,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37339,Qarsaita,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37341,Izal,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37343,Btermaz,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37344,Qemmamine,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37345,Harf Es-Sayad,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37347,Karm El-Mohr,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37349,Beit Zoud,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37351,Mrah Es-Srayj,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37353,Qraine,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37355,Haouaret-Miniyeh,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37356,Debaael,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37357,Beit Haouik,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37358,Jayroun,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37359,Bechnnata,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37360,Qarhaiya,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37361,Aazqai,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37362,Aasaymout,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37363,Kfar Chellane,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37365,Kfar Habou,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37367,Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37369,Zaghartaghrine,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37371,Behouaita,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37373,Kahf El-Malloul,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37375,Jarjour,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37377,Deir Nbouh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37379,Bechehhara,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37381,Merkebta,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37382,Raouda-Aadoua,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37383,Qarne,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37385,Mrebbine,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-37387,Terbol-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37389,Mazraat El-Kreme,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37391,Bakhaaoun,El Minieh-Dennie,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-37395,Kfar Bibnine,El Minieh-Dennie,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51001,Disputed strip near Mzaraat Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51111,Zahleh El-Midane,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51113,Zahleh Haouch Ez-Zaraane,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51115,Zahlé Mar Gerges,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51117,Zahleh Er-Rassiyeh,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51119,Zahleh El-Berbara,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51121,Zahleh El-Maallaqa,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51123,Zahlé Mar Antonios,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51125,Zahleh Maallaqa Aradi,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51127,Zahlé Haouch El-Oumara Aradi,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51129,Zahlé Saydet En-Najat,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51131,Zahleh Haouch El-Oumara,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51133,Zahleh Aradi,Zahle,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,syria,syria,syria,syria
-51135,Zahlé Mar Elias,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51139,Fourzol,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51145,Touaite Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51151,Nabi Ayla,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51157,Hazerta,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51163,Ablah,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51173,Qaa Er-Rim,Zahle,lebanon,lebanese-forces,lebanese-forces,syria,syria,syria,syria,syria,syria,syria
-51177,Niha Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51184,Ksara,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51185,Mazraat Er-Remtaniyeh,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51189,Ouadi El-Aarayech,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51211,Chtaura,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51214,Zebdoul,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51217,Makseh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51221,Taalbaya,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51224,Jdita,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51227,Taanayel,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51231,Saadnayel,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51234,Qabb Elias,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51237,Haouch Mandara,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51241,Mrayjat Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51244,Bouarej,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51247,Chebrqiyet Tabet,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51251,Haouch Es-Siyadeh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51257,Ouadi Ed-Delm,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51261,Tcheflik Qiqano,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51264,Haouch Qayssar,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51267,Barr Elias,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51271,Mzaraat Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51274,Tcheflik Eddé Haouch,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51277,Tell El-Akhdar,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51281,Aanjar (Haouch Moussa),Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51284,Majdel Aanjar,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-51287,Nasriyet Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51311,Riyaq,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51317,Haouch Hala,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51323,Aali En-Nahri,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51329,Haouch El-Ghanam,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51335,Haouch El-Aamara,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51341,Hoshmosh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51347,Deir El-Ghazal,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51353,Qoussaya,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51354,Nasriyet Rizk,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51359,Raait,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51365,Terbol Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51371,Massa,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51377,Aain Kfar Zabad,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51383,Dalhamiyet Zahleh,Zahle,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-51389,Kfarzabad,Zahle,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52001,Disputed strip near Aammiq BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-52002,Disputed strip near Barouk,Chouf,lebanon,syria,syria,israel,israel,psp,psp,psp,psp,psp
+34376,Niha El-Batroun,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+34381,Ouata Houb,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+34386,Tannourine El-Faouqa,El Batroun,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+35001,Disputed strip near Aabboudiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35002,Disputed strip near Fnaydeq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35003,Disputed strip near Aakkar El-Aatiqa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35111,Halba,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35113,Cheikh Mohammad,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35115,Nfisseh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35117,Idbil,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35119,Kroum El-Aarab,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35121,Cheikh Taba Es-Sahl,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35123,Cheikh Taba,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35125,Jdidet Ej-Joumeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35126,Daouret Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35127,Zouarib,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35128,Majdel Akkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35129,Minyara,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35131,Hakour,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35133,Karm Aasfour,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35134,Mazraat Beit Ghattas,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35135,Qantarat Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35137,Machha,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35139,Hayzouq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35141,Aarqa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35143,Souaisset Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35145,Ilat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35147,Bqerzla,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35149,Deir Dalloum,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35151,Zouq El Hosniyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35153,Zouq El-Hbalsa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35155,Dahr Laissine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35157,Kfar Harra,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35158,Balde WaMazraatBaldeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35159,Zouq El-Hadara,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35161,Zouq El-Moqachrine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35163,Jebrayel,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35167,Mar Touma,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35169,Hedd,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35171,Tikrit,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35173,Tallet Chattaha,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35174,Beit Mellat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35175,Beino,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35177,Aayoun Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35179,Qboula,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35181,Chaqdouf,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35183,Borj Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35185,Aaiyat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35187,Aain Yaaqoub,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35189,Bezbina,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35191,Aakkar El-Aatiqa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35211,Tall Aabbas El-Gharbi,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35213,Tall Aabbas Ech-Charqi,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35215,Koueikhat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35216,Khreibet Ej-Jindi,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35217,Saadine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35219,Haouchab,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35221,Hayssa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35223,Hokr Etti,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35224,Chir Hmairine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35225,Darine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35227,Sammouniyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35229,Massaaoudiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35231,Tall Meaayan Tall Kiri,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35233,Qaabrine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35234,Kfar Melki Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35235,Tall Bireh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35237,Tall Hmayra,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35239,Hokr Jouret Srar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35241,Barcha,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35243,Qleiaat Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35245,Kneisset Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35247,Tall Sebaal,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35249,Aabboudiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35251,Mighraq Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35253,Hokr Ed-Dahri,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35255,Marlaya Melhem,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35257,Kharnoubet Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35259,Semmaqli,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35261,Mqaiteaa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35263,Janine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35265,Aamaret Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35267,Cheikh Zennad,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35269,Qoubber Chamra,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35271,Sammaqiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35273,AAridet Cheikh Zennad,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35275,Bebnine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35277,Mhammaret,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35281,Rmoul,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35311,Sayssouq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35314,Berqayel,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35316,Bzal,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35317,Qloud El-Baqieh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35318,Dinbou,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35320,Chane,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35321,Beit Younes,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35322,Houaich,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35324,Sfaynet El-Qaitaa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35325,Qabaait,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35326,Habchit,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35327,Sadaqa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35328,Hrar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35330,Khreibet Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35331,Hmaireh Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35334,Qraiyat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35337,Beit Ayoub,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35341,Qardaf,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35344,Jdeidet El-Qaitaa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35347,Aayoun El-Ghizlane,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35351,Michmich Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35352,Qornet Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35353,Fnaydeq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35354,Majdala,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35356,Tshea,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35357,Rahbeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35364,Ouadi El-Jamous,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35367,Beit El-Haouch,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35371,Menneaa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35402,Cheikhlar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35404,Rmah,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35406,Kfar Noun,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35408,Bardeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35410,Khirbet Er Remmane,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35411,Sindianet Zeidane,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35412,Fraydes Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35414,Mounjez,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35415,Qsair Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35416,Biret Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35417,Khirbet Daoud Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35419,Daghleh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35420,Aaouaainat Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35421,Aamriyet Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35423,Kafr,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35425,Bsatine Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35427,Aain Ez-Zeit,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35429,Kouachra,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35430,Khalsa,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35431,Khirbet Char,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35432,Dibbabiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35433,Berbara Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35435,Aain Tinta,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35437,Machta Hammoud,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35439,Baghdadi,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35441,Deir Jannine,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35443,Douair Aadouiyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35445,Noura Et-Tahta,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35447,Sfinet Ed-Draib,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35449,Aamaret El-Baykat,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35451,Msalla,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35453,Qachlaq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35455,Ouadi El-Haour,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35457,Charbila,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35459,Tleil,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35461,Mzeihmeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35463,Haytla,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35465,Knisseh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35467,Rihaniyet Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35469,Saidnaya,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35470,Hmaiss Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35471,Srar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35475,Ghazayleh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35484,Aarmeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35486,Mazraat En-Nahriyeh,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35487,Qbaiyat Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35498,Aandqet,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35511,Dayret Nahr El-Kabir,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35512,Aamayer,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35514,Hnaider,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35515,Kneisset Hnaider,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35516,Mazareaa Jabal Akroum,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+35518,Qarha Aakkar,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36110,Mchaa Ej-Jibbé,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36111,Bcharreh,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36114,Qnayouer,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36117,Billa,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36121,Aabdine,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36124,Tourza,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36127,Qnat,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36131,Hadath Ej-Jebbeh,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36134,Mazraat Bani Saab,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36137,Berhalioun,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36141,Ouadi Qannoubine,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36144,Mazraat Aassaf,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36147,Bane,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36151,Blaouza,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36154,Moghr El-Ahoual,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad
+36157,Breissat,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36161,Dimane,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36164,Metrit,Bcharre,lebanon,lebanese-forces,syria-assad,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces,lebanese-forces
+36171,Hasroun,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36177,Hadchit,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36181,Bazaaoun,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36184,Bqerqacha,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+36187,Beit Menzer,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+36191,Bqaa Kafra,Bcharre,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37001,Disputed strip near Sfireh,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37002,Disputed strip near Mimrine,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37003,Disputed strip near Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37004,Disputed strip near Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37005,Disputed strip near Behouaita,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37006,Disputed strip near Karm El-Mohr,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37231,Beddaoui,El Minieh-Dennie,lebanon,fatah,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37241,Deir Aammar,El Minieh-Dennie,lebanon,fatah,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37251,Borj El-Yahoudiyeh,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37261,Nabi Youcheaa,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37271,Minie,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37281,Rihaniyet-Miniyeh,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37291,Zouq Bhannine,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37311,Sir Ed-Danniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37313,Aassoun,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37314,Mazraat Ketrane,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37315,Qattineh-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37317,Bqaa Sefrine,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37319,Bqarsouna,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37321,Hazmiyet-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37323,Tarane,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37325,Mimrine,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37327,Haql el Aazimeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37329,Beit El-Faqs,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37331,Mrah Es-Sfire,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37333,Aain Et-Tineh-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37335,Kharroub-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37337,Sfireh,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37339,Qarsaita,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37341,Izal,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37343,Btermaz,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37344,Qemmamine,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37345,Harf Es-Sayad,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37347,Karm El-Mohr,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37349,Beit Zoud,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37351,Mrah Es-Srayj,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37353,Qraine,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37355,Haouaret-Miniyeh,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37356,Debaael,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37357,Beit Haouik,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37358,Jayroun,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37359,Bechnnata,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37360,Qarhaiya,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37361,Aazqai,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37362,Aasaymout,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37363,Kfar Chellane,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37365,Kfar Habou,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37367,Aaymar,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37369,Zaghartaghrine,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37371,Behouaita,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37373,Kahf El-Malloul,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37375,Jarjour,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37377,Deir Nbouh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37379,Bechehhara,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37381,Merkebta,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37382,Raouda-Aadoua,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37383,Qarne,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37385,Mrebbine,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37387,Terbol-Miniyeh,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37389,Mazraat El-Kreme,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37391,Bakhaaoun,El Minieh-Dennie,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+37395,Kfar Bibnine,El Minieh-Dennie,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51001,Disputed strip near Mzaraat Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51111,Zahleh El-Midane,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51113,Zahleh Haouch Ez-Zaraane,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51115,Zahlé Mar Gerges,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51117,Zahleh Er-Rassiyeh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51119,Zahleh El-Berbara,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51121,Zahleh El-Maallaqa,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51123,Zahlé Mar Antonios,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51125,Zahleh Maallaqa Aradi,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51127,Zahlé Haouch El-Oumara Aradi,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51129,Zahlé Saydet En-Najat,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51131,Zahleh Haouch El-Oumara,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51133,Zahleh Aradi,Zahle,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51135,Zahlé Mar Elias,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51139,Fourzol,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51145,Touaite Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51151,Nabi Ayla,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51157,Hazerta,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51163,Ablah,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51173,Qaa Er-Rim,Zahle,lebanon,lebanese-forces,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51177,Niha Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51184,Ksara,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51185,Mazraat Er-Remtaniyeh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51189,Ouadi El-Aarayech,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51211,Chtaura,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51214,Zebdoul,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51217,Makseh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51221,Taalbaya,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51224,Jdita,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51227,Taanayel,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51231,Saadnayel,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51234,Qabb Elias,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51237,Haouch Mandara,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51241,Mrayjat Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51244,Bouarej,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51247,Chebrqiyet Tabet,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51251,Haouch Es-Siyadeh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51257,Ouadi Ed-Delm,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51261,Tcheflik Qiqano,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51264,Haouch Qayssar,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51267,Barr Elias,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51271,Mzaraat Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51274,Tcheflik Eddé Haouch,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51277,Tell El-Akhdar,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51281,Aanjar (Haouch Moussa),Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51284,Majdel Aanjar,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+51287,Nasriyet Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51311,Riyaq,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51317,Haouch Hala,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51323,Aali En-Nahri,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51329,Haouch El-Ghanam,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51335,Haouch El-Aamara,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51341,Hoshmosh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51347,Deir El-Ghazal,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51353,Qoussaya,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51354,Nasriyet Rizk,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51359,Raait,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51365,Terbol Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51371,Massa,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51377,Aain Kfar Zabad,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51383,Dalhamiyet Zahleh,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+51389,Kfarzabad,Zahle,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52001,Disputed strip near Aammiq BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+52002,Disputed strip near Barouk,Chouf,lebanon,syria-assad,syria-assad,israel,israel,psp,psp,psp,psp,psp
 52003,Disputed strip near Aain Zebdeh,West Bekaa,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
-52111,Machghara,West Bekaa,lebanon,syria,syria,israel,israel,israel,sla,sla,sla,sla
-52116,Aain Et-Tineh BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,sla,sla,sla,sla
-52121,Aaytanit,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52126,Bab Mareaa,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52131,Deir Aain Ej-Jaouzeh,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52136,Saghbine,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
+52111,Machghara,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,sla,sla,sla,sla
+52116,Aain Et-Tineh BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,sla,sla,sla,sla
+52121,Aaytanit,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52126,Bab Mareaa,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52131,Deir Aain Ej-Jaouzeh,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52136,Saghbine,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
 52141,Loussa,West Bekaa,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
-52146,Aain Zebdeh,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52151,Khirbet Qanafar,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52156,Kafraiya BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52161,Aana,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52166,Deir Tahniche,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52171,Mansoura BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52176,Aammiq BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-52181,Chebrqiyet Aammiq,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52211,Joubb Jannine,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52214,Lala,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52217,Kamed El-Laouz,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52221,Tall Znoub,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52224,Baaloul BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52227,Ghazzeh,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52231,Soultan Yaacoub Faouqa,West Bekaa,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-52234,Khiara,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52237,Qaraaoun,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52241,Soltan Yacoub el Aradi,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52244,Manara (Hammara) BG,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52247,Khiara El-Aatiqa,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52251,Dakoueh,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52254,Haouch El-Harime,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52257,Jazira BG,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52261,Ouaqf BG,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52264,Souairi,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52267,Sohmor,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52271,Harimeh Es-Soughra,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-52274,Libbaya BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52277,Marj BG,West Bekaa,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-52281,Yohmor BG,West Bekaa,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-52284,Zilaya,West Bekaa,lebanon,syria,syria,israel,israel,israel,sla,sla,sla,sla
+52146,Aain Zebdeh,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52151,Khirbet Qanafar,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52156,Kafraiya BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52161,Aana,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52166,Deir Tahniche,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52171,Mansoura BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52176,Aammiq BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+52181,Chebrqiyet Aammiq,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52211,Joubb Jannine,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52214,Lala,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52217,Kamed El-Laouz,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52221,Tall Znoub,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52224,Baaloul BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52227,Ghazzeh,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52231,Soultan Yaacoub Faouqa,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+52234,Khiara,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52237,Qaraaoun,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52241,Soltan Yacoub el Aradi,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52244,Manara (Hammara) BG,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52247,Khiara El-Aatiqa,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52251,Dakoueh,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52254,Haouch El-Harime,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52257,Jazira BG,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52261,Ouaqf BG,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52264,Souairi,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52267,Sohmor,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52271,Harimeh Es-Soughra,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+52274,Libbaya BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52277,Marj BG,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+52281,Yohmor BG,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+52284,Zilaya,West Bekaa,lebanon,syria-assad,syria-assad,israel,israel,israel,sla,sla,sla,sla
 52287,Maydoun,West Bekaa,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
 52291,Qelaya,West Bekaa,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
-52295,Raouda (Istabel),West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53001,Disputed strip near Qaa Baayoun,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53002,Disputed strip near Ras Baalbek Ech-Charqi,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53003,Disputed strip near Aain El-Barnaya,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53111,Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53115,Aain Bourday,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53119,Douris,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53123,Iaat,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53127,Aadous,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53131,Aamchki,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53135,Haouch Tall Safiyeh,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53139,Taibet Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53143,Nahleh baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53147,Majdaloun,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53151,Haouche Barada,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53155,Maqneh,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53159,Haouch El-Dehab,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53163,Aain Es-Siyaa Chadoura,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53167,Saaideh,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53171,Jebaa,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53179,Kfar Dane,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53183,Hadath Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53211,Ras Baalbek Es-Sahel,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53214,Fekehe,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53217,Aain Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53221,Bajjaje,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53224,Nabi Osmane,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53227,Ras Baalbek Ech-Charqi,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53231,Aarsal,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53234,Laboueh,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53237,Zabboud,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53241,Qaa Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53244,Deir Mar Maroun Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53247,Halbata,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53251,Moqraq,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53254,Qaa Ouadi El-Khanzir,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53257,Qaa Baayoun,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53261,Sbouba,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53264,Harabta,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53267,Qaa Jouar Maqiyé,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53271,Nabha Ed-Damdoum,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53274,Chaat,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53277,Qarha Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53281,Ram Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53284,Youmine,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53311,Deir El-Ahmar,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53322,Kneisset Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53333,Bechouat,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53344,Barqa,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53355,Riha,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53366,Dar El-Ouassaa,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53375,Btedaai,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53377,Aaynata Baalbek,Baalbek,lebanon,lebanese-forces,syria,syria,syria,syria,syria,syria,syria,syria
-53388,Yammouneh,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53411,Bednayel Baalbak,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53413,Qsarnaba,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53415,Temnine El-Faouqa,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53417,Beit Chama,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53419,Haouch Er-Rafqa,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53421,Mousrayeh,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53423,Slouqi,Baalbek,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-53425,Temnine Et-Tahta,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53427,Kfar Dabach,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53429,Chmistar,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53431,Haouch En-Nabi,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53433,Haouch Snaid,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53435,Taraiya,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53437,Serraaine Et-Tahta,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53439,Talia,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53441,Hizzine,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53443,Khodr Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53445,Nabi Chit,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53447,Jenta,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53449,Yahfoufa,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53451,Haour Taala,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53453,Brital,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53455,Khreibet Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53457,Mazraat beit Mchaik,Baalbek,lebanon,lebanese-forces,syria,syria,syria,syria,lebanese-forces,lebanese-forces,syria,syria
-53459,Bouday,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53461,Maaraboun,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53463,Ham,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53465,Aain El-Barnaya,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53467,Chlifa,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53469,Chaaibeh,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53471,Nabi Chbay,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-53473,Aain Ej-Jaouz Baalbek,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-53475,Tfail,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54001,Disputed strip near Qaa Jouar Maqiyé,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54002,Disputed strip near Fnaydeq,Akkar,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54003,Disputed strip near Qaa Jouar Maqiyé,Baalbek,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54111,Hermel,El Hermel,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54114,Michaa Mrajhineh,El Hermel,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54119,Zighrine,El Hermel,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54127,Charbine El-Hermel,El Hermel,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-54135,Ras Baalbek El Gharbi,El Hermel,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54143,Ras Baalbek Ouadi Faara,El Hermel,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54151,Ouadi Faara,El Hermel,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54159,Hermel Jbab,El Hermel,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54167,Maaysra El-Hermel,El Hermel,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54175,Kharayeb El-Hermel,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-54183,Ouadi El-Aaoss,Baalbek,lebanon,syria,syria,syria,syria,syria,hezbollah,hezbollah,hezbollah,hezbollah
-55001,Disputed strip near Souairi,West Bekaa,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-55002,Disputed strip near Deir El-Aachayer,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55003,Disputed strip near Mhaiydseh Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55004,Disputed strip near Kaoukaba Bou Arab,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55005,Disputed strip near Kfar Denis,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55006,Disputed strip near Bakkifac Rachaya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55007,Disputed strip near Aayha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55008,Disputed strip near Aain Rouha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55009,Disputed strip near Aayha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
+52295,Raouda (Istabel),West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53001,Disputed strip near Qaa Baayoun,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53002,Disputed strip near Ras Baalbek Ech-Charqi,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53003,Disputed strip near Aain El-Barnaya,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53111,Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53115,Aain Bourday,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53119,Douris,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53123,Iaat,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53127,Aadous,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53131,Aamchki,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53135,Haouch Tall Safiyeh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53139,Taibet Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53143,Nahleh baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53147,Majdaloun,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53151,Haouche Barada,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53155,Maqneh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53159,Haouch El-Dehab,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53163,Aain Es-Siyaa Chadoura,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53167,Saaideh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53171,Jebaa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53179,Kfar Dane,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53183,Hadath Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53211,Ras Baalbek Es-Sahel,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53214,Fekehe,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53217,Aain Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53221,Bajjaje,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53224,Nabi Osmane,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53227,Ras Baalbek Ech-Charqi,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53231,Aarsal,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53234,Laboueh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53237,Zabboud,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53241,Qaa Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53244,Deir Mar Maroun Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53247,Halbata,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53251,Moqraq,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53254,Qaa Ouadi El-Khanzir,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53257,Qaa Baayoun,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53261,Sbouba,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53264,Harabta,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53267,Qaa Jouar Maqiyé,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53271,Nabha Ed-Damdoum,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53274,Chaat,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53277,Qarha Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53281,Ram Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53284,Youmine,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53311,Deir El-Ahmar,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53322,Kneisset Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53333,Bechouat,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53344,Barqa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53355,Riha,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53366,Dar El-Ouassaa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53375,Btedaai,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53377,Aaynata Baalbek,Baalbek,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53388,Yammouneh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53411,Bednayel Baalbak,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53413,Qsarnaba,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53415,Temnine El-Faouqa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53417,Beit Chama,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53419,Haouch Er-Rafqa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53421,Mousrayeh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53423,Slouqi,Baalbek,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+53425,Temnine Et-Tahta,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53427,Kfar Dabach,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53429,Chmistar,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53431,Haouch En-Nabi,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53433,Haouch Snaid,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53435,Taraiya,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53437,Serraaine Et-Tahta,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53439,Talia,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53441,Hizzine,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53443,Khodr Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53445,Nabi Chit,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53447,Jenta,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53449,Yahfoufa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53451,Haour Taala,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53453,Brital,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53455,Khreibet Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53457,Mazraat beit Mchaik,Baalbek,lebanon,lebanese-forces,syria-assad,syria-assad,syria-assad,syria-assad,lebanese-forces,lebanese-forces,syria-assad,syria-assad
+53459,Bouday,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53461,Maaraboun,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53463,Ham,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53465,Aain El-Barnaya,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53467,Chlifa,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53469,Chaaibeh,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53471,Nabi Chbay,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+53473,Aain Ej-Jaouz Baalbek,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+53475,Tfail,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54001,Disputed strip near Qaa Jouar Maqiyé,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54002,Disputed strip near Fnaydeq,Akkar,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54003,Disputed strip near Qaa Jouar Maqiyé,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54111,Hermel,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54114,Michaa Mrajhineh,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54119,Zighrine,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54127,Charbine El-Hermel,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+54135,Ras Baalbek El Gharbi,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54143,Ras Baalbek Ouadi Faara,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54151,Ouadi Faara,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54159,Hermel Jbab,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54167,Maaysra El-Hermel,El Hermel,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54175,Kharayeb El-Hermel,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+54183,Ouadi El-Aaoss,Baalbek,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,hezbollah,hezbollah,hezbollah,hezbollah
+55001,Disputed strip near Souairi,West Bekaa,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+55002,Disputed strip near Deir El-Aachayer,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55003,Disputed strip near Mhaiydseh Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55004,Disputed strip near Kaoukaba Bou Arab,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55005,Disputed strip near Kfar Denis,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55006,Disputed strip near Bakkifac Rachaya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55007,Disputed strip near Aayha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55008,Disputed strip near Aain Rouha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55009,Disputed strip near Aayha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
 55010,Disputed strip near Aain Aata,Rachaya,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
-55111,Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55114,Aaqabet Rachaya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55117,Aayha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55121,Bakkifac Rachaya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55124,Dahr El-Ahmar,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55127,Beit Lahia,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55131,Tannoura,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55134,Kfar Qouq,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55137,Kfar Denis,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55141,Mhaiydseh Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55144,Kaoukaba Bou Arab,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55147,Aain Rouha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55151,Khirbet Rouha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55154,Kfar Lichki,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55157,Rafid Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55161,Haouch El Qinnabeh Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55164,Biret Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55167,Aain Aarab Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
+55111,Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55114,Aaqabet Rachaya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55117,Aayha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55121,Bakkifac Rachaya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55124,Dahr El-Ahmar,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55127,Beit Lahia,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55131,Tannoura,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55134,Kfar Qouq,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55137,Kfar Denis,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55141,Mhaiydseh Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55144,Kaoukaba Bou Arab,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55147,Aain Rouha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55151,Khirbet Rouha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55154,Kfar Lichki,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55157,Rafid Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55161,Haouch El Qinnabeh Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55164,Biret Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55167,Aain Aarab Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
 55171,Aain Aata,Rachaya,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
-55174,Majdel Balhis,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55177,Bakka,Rachaya,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-55181,Mdoukha,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55184,Yanta,Rachaya,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-55187,Deir El-Aachayer,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55191,Selsata (Mazraat Deir El-Aachaiyer),Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
-55194,Aayta El-Foukhar,Rachaya,lebanon,syria,syria,syria,syria,syria,syria,syria,syria,syria
-55197,Helouet Rachaiya,Rachaya,lebanon,syria,syria,israel,israel,israel,syria,syria,syria,syria
-55199,Nabi Safa,Rachaya,lebanon,syria,syria,israel,israel,israel,none,none,none,none
+55174,Majdel Balhis,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55177,Bakka,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+55181,Mdoukha,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55184,Yanta,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+55187,Deir El-Aachayer,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55191,Selsata (Mazraat Deir El-Aachaiyer),Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
+55194,Aayta El-Foukhar,Rachaya,lebanon,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad,syria-assad
+55197,Helouet Rachaiya,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,syria-assad,syria-assad,syria-assad,syria-assad
+55199,Nabi Safa,Rachaya,lebanon,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
 61001,Disputed strip near Mazraat 'Snaiber,Saida,lebanon,fatah,fatah,israel,israel,israel,amal,amal,amal,amal
 61111,Saida El-Oustani,Saida,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
 61115,Saida El-Qadimeh,Saida,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
@@ -1405,8 +1405,8 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 63154,Roummanet,Jezzine,lebanon,lebanese-forces,lebanese-forces,israel,israel,israel,none,none,none,none
 63157,Machmoucheh,Jezzine,lebanon,lebanese-forces,lebanese-forces,israel,israel,israel,sla,sla,sla,sla
 63161,Midane Jezzine,Jezzine,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
-63164,Jabal Toura,Jezzine,lebanon,syria,syria,israel,israel,israel,sla,sla,sla,sla
-63167,Kfar Houneh,Jezzine,lebanon,syria,syria,israel,israel,israel,sla,sla,sla,sla
+63164,Jabal Toura,Jezzine,lebanon,syria-assad,syria-assad,israel,israel,israel,sla,sla,sla,sla
+63167,Kfar Houneh,Jezzine,lebanon,syria-assad,syria-assad,israel,israel,israel,sla,sla,sla,sla
 63171,Harf Jezzine,Jezzine,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
 63174,Behbeh,Jezzine,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
 63177,Zhilta,Jezzine,lebanon,fatah,fatah,israel,israel,israel,none,none,none,none
@@ -1599,7 +1599,7 @@ pcode,locality,district,1975-04,1976-11,1978-11,1982-08,1983-06,1984-03,1986-06,
 74126,Aain Qinia,Hasbaya,fatah,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
 74128,Meimes,Hasbaya,fatah,fatah,fatah,israel,israel,israel,none,none,none,none
 74130,Chebaa,Hasbaya,fatah,fatah,unifil,unifil,unifil,unifil,sla,sla,sla,sla
-74131,Marj Ez-Zouhour (Haouch El-Qinnaabeh),Hasbaya,fatah,syria,syria,israel,israel,israel,none,none,none,none
+74131,Marj Ez-Zouhour (Haouch El-Qinnaabeh),Hasbaya,fatah,syria-assad,syria-assad,israel,israel,israel,none,none,none,none
 74133,Kaoukaba Hasbaiya,Hasbaya,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla
 74141,Salaiyeb,Hasbaya,lebanon,fatah,sla,sla,sla,sla,sla,sla,sla,sla
 74155,Bourghos,Hasbaya,lebanon,fatah,fatah,israel,israel,israel,sla,sla,sla,sla

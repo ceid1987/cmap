@@ -3,7 +3,7 @@ import csv,json
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];D=R/'data/lebanon-1975-1990'
 # Codes used by assign_control.py, and the sides they stand for in data/mena/states.json
-SIDE={'gv':'lebanon','lf':'lebanese-forces','ma':'marada','sy':'syria','pl':'fatah','il':'israel','sl':'sla','un':'unifil','ps':'psp','am':'amal','hz':'hezbollah','co':'none','ao':'aoun'}
+SIDE={'gv':'lebanon','lf':'lebanese-forces','ma':'marada','sy':'syria-assad','pl':'fatah','il':'israel','sl':'sla','un':'unifil','ps':'psp','am':'amal','hz':'hezbollah','co':'none','ao':'aoun'}
 towns=[g['properties'] for g in json.load(open(D/'towns.json'))['objects']['towns']['geometries']]
 rows=list(csv.reader(open(D/'control.csv',encoding='utf-8')))[1:]
 a={(p['n'],p['d'],i):r[3:] for i,(p,r) in enumerate(zip(towns,rows))}

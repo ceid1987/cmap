@@ -10,6 +10,9 @@ for f in ne_10m_admin_1_states_provinces ne_10m_admin_0_disputed_areas ne_50m_ad
   [ -s "$raw/$f.geojson" ] || curl -sfL -m 300 -o "$raw/$f.geojson" "$base/$f.geojson"
 done
 python3 pipeline/mena/cells.py "$raw"
+python3 pipeline/mena/extents.py
+# Pieces of a province have corners on its border that the next province lacks: this adds them there too
+npx mapshaper -i "$raw/cells.geojson" -clean gap-fill-area=0 sliver-control=0 -o "$raw/cells.geojson" force
 # Provinces keep more detail than the land around them, so they are simplified separately
 make(){ # suffix, then how much of the detail stays: provinces, land around, lakes and rivers
   npx mapshaper -i "$raw/cells.geojson" -simplify $2 keep-shapes -o "$raw/s-cells$1.geojson" force &
@@ -20,6 +23,5 @@ make(){ # suffix, then how much of the detail stays: provinces, land around, lak
   npx mapshaper -i "$raw/s-cells$1.geojson" "$raw/s-around$1.geojson" "$raw/s-lakes$1.geojson" "$raw/s-rivers$1.geojson" combine-files \
     -rename-layers cells,around,lakes,rivers -o "app/data/mena/cells$1.json" format=topojson quantization=$5 target='*'
 }
-if [ "${1:-}" != fine ]; then make "" 7% 12% 25% 60000; fi
-make -fine 45% 50% 100% 200000
+make "" 9% 12% 25% 60000 & make -fine 45% 50% 100% 200000 & wait
 ls -la app/data/mena/
