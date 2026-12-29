@@ -1,0 +1,17 @@
+{
+  "name": "Conflict Atlas",
+  "short_name": "Conflict Atlas",
+  "description": "Interactive map of armed conflicts through time",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0a0b",
+  "theme_color": "#0a0a0b",
+  "categories": ["education"],
+  "icons": [
+    {"src": "pwa/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "pwa/icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "pwa/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

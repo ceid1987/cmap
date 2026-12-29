@@ -1,6 +1,7 @@
 node_modules/
 raw/
 build/
+dist/
 __pycache__/
 .DS_Store
 .env*

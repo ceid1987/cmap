@@ -4,9 +4,12 @@
   "type": "module",
   "scripts": {
     "dev": "npx http-server app -p 8080 -c-1",
+    "build": "node scripts/build-site.mjs",
+    "preview": "npm run build && http-server dist -p 8081 -c-1",
+    "icons": "node scripts/make-icons.mjs",
     "sources": "bash pipeline/fetch_sources.sh",
     "build:lebanon": "bash pipeline/lebanon/build.sh",
-    "test": "node --test tests/smoke.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "d3": "7.9.0",

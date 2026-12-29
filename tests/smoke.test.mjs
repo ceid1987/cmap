@@ -5,7 +5,7 @@ import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
-const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json'};
+const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
 let server,browser,base;
 before(async()=>{
   server=http.createServer(async(q,r)=>{try{const f=q.url.split('?')[0].slice(1)||'index.html';const b=await readFile(new URL('app/'+f,root));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
@@ -16,8 +16,6 @@ after(async()=>{await browser?.close();server?.close()});
 
 async function open(hash='',size={width:390,height:844}){
   const page=await browser.newPage({viewport:size}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  for(const[p,f]of[['**/d3.min.js','d3/dist/d3.min.js'],['**/topojson.min.js','topojson/dist/topojson.min.js']])await page.route(p,async r=>r.fulfill({body:await readFile(new URL('node_modules/'+f,root)),contentType:'text/javascript'}));
-  await page.route('**/fonts.googleapis.com/**',r=>r.abort());
   await page.goto(base+'#'+hash);await page.waitForSelector('g.s');return{page,errors};
 }
 

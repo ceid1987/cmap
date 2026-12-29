@@ -2,15 +2,26 @@
 
 An interactive, animated map of conflicts through time. The current prototype covers the Lebanese Civil War, 1975 to 1990.
 
-## Start in Claude Code
-1. Unzip, open a terminal in this folder, then run `git init && git add -A && git commit -m "Import prototype"`
-2. Run `npm install && npx playwright install chromium`, then `npm test`
-3. Run `claude`, then install the plugins, one at a time:
-   - `/plugin install superpowers@claude-plugins-official`
-   - `/plugin install context7@claude-plugins-official`
-4. Restart Claude Code and paste the prompt in `docs/FIRST_PROMPT.md`
+Live site: https://ceid1987.github.io/cmap/
 
-To see the map: `npm run dev`, then open http://localhost:8080
+## Run it
+1. `npm install && npx playwright install chromium`
+2. `npm run dev`, then open http://localhost:8080
+3. `npm test` runs the smoke and install tests
 
-## Before making this public
-Sources were gathered for personal use. Check the licence of each one first, especially the 1976, 1983 and 1990 reference maps from Wikimedia Commons. See the source list in `docs/HANDOFF.md`.
+`npm run preview` builds the site and serves it on http://localhost:8081 with offline support, as on the live site.
+
+## Deploy
+Every push to `main` runs the tests, then publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting: in the repository, Settings > Pages > Source must be "GitHub Actions".
+
+Installed copies update themselves: the new version downloads in the background and shows the next time the app opens.
+
+## App icon
+The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` after updating that file, or `npm run icons path/to/other.svg`. The map itself has its symbols inside `app/index.html`, so new files in `icons/` do not change the map yet.
+
+## Files that are not in this repository
+This repository is public, so these stay on Carl's computer until their licences are checked (see the source list in `docs/HANDOFF.md`):
+- `data/lebanon-1975-1990/reference-maps/`, needed only to rebuild the Lebanon data
+- `docs/style-reference.jpg`
+
+To add them later, remove their lines from `.gitignore`.
