@@ -2,8 +2,29 @@
 {
 const $=i=>document.getElementById(i),box=$('install'),KEY='conflict-atlas:install-dismissed',SNOOZE=14*864e5;
 
+// Updates. The map takes every drag, so an installed app has no pull to refresh: new versions load by themselves.
 // sw.js only exists in the built site (see scripts/build-site.mjs), so development is never cached
-if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const sw=navigator.serviceWorker,wait=ms=>new Promise(r=>setTimeout(r,ms));
+let reg=null,busy=false,ready=false,running=!!sw?.controller;
+const check=()=>reg?.update().catch(()=>{});
+sw?.register('sw.js').then(r=>{reg=r}).catch(()=>{});
+sw?.addEventListener('controllerchange',()=>{
+  if(!running){running=true;return} // first visit, nothing to replace
+  // Reload unnoticed if possible. Never pull the map away from someone using it: offer a button instead
+  ready=true;if(!busy||document.hidden)location.reload();else $('update').hidden=false;
+});
+for(const e of['pointerdown','keydown'])addEventListener(e,()=>{busy=true},true);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(ready)location.reload();else{busy=false;check()}});
+$('upGo').onclick=()=>location.reload();
+
+// The Refresh button in the date panel, and on the message shown when the map did not load
+addEventListener('click',async e=>{
+  const b=e.target.closest?.('[data-refresh]');if(!b||b.disabled)return;
+  b.disabled=true;b.textContent='Refreshing…';busy=false;
+  await Promise.race([check(),wait(5000)]);
+  if(reg?.installing||reg?.waiting)await wait(15000); // the new version reloads the page when it is ready
+  location.reload();
+});
 
 const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const snoozed=()=>{try{return Date.now()-Number(localStorage.getItem(KEY)||0)<SNOOZE}catch{return false}};

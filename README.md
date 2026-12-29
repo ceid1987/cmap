@@ -14,7 +14,7 @@ Live site: https://ceid1987.github.io/cmap/
 ## Deploy
 Every push to `main` runs the tests, then publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting: in the repository, Settings > Pages > Source must be "GitHub Actions".
 
-Installed copies update themselves: the new version downloads in the background and shows the next time the app opens.
+Installed copies update themselves. The app looks for a new version when it opens or comes back to the front, then reloads. If you are already using the map, it shows a Refresh button instead. There is also a "Refresh app" button at the bottom of the date panel.
 
 ## App icon
 The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` after updating that file, or `npm run icons path/to/other.svg`.

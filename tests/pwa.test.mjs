@@ -7,9 +7,9 @@ import {chromium} from 'playwright';
 
 const dist=new URL('../dist/',import.meta.url),types={html:'text/html',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',woff2:'font/woff2'};
 const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
-let server,browser,base;
+let server,browser,base,release='';
 before(async()=>{
-  server=http.createServer(async(q,r)=>{try{const p=q.url.split('?')[0];if(!p.startsWith('/cmap/'))throw 0;const f=p.slice(6)||'index.html',b=await readFile(new URL(f,dist));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
+  server=http.createServer(async(q,r)=>{try{const p=q.url.split('?')[0];if(!p.startsWith('/cmap/'))throw 0;const f=p.slice(6)||'index.html',b=f==='sw.js'?(await readFile(new URL(f,dist),'utf8')).replace("CACHE=PREFIX+'",m=>m+release):await readFile(new URL(f,dist));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
   await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/cmap/`;
   browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
 });
@@ -55,4 +55,23 @@ test('the install prompt never covers the legend, side panel or buttons',async()
     await page.click('#date');await page.waitForSelector('#sheet:not([hidden])');assert.equal(await hit('#install','#sheet'),false,`sheet ${width}`);
     await page.click('#info');assert.ok(await page.isHidden('#install'));await context.close();
   }
+});
+// Publishes a new version while the app is open. A mark on the page shows whether it reloaded
+const comeBack=page=>page.evaluate(()=>{window.old=true;document.dispatchEvent(new Event('visibilitychange'))});
+const start=async()=>{release='';const context=await browser.newContext({viewport:{width:390,height:844}}),page=await context.newPage();await page.goto(base+'#june-1986');await page.waitForSelector('g.s');await page.waitForFunction(()=>navigator.serviceWorker.controller);return{context,page}};
+const reloaded=async page=>{await page.waitForFunction(()=>!window.old&&document.querySelector('g.s'));assert.equal(await page.textContent('#when'),'June 1986')};
+test('a new version loads by itself when the app comes back to the front',async()=>{
+  const{context,page}=await start();await page.waitForTimeout(300);release='b';await comeBack(page);await reloaded(page);await context.close();
+});
+test('a new version never interrupts someone using the map',async()=>{
+  const{context,page}=await start();release='c';await comeBack(page);await page.keyboard.press('Shift');
+  await page.waitForSelector('#update:not([hidden])');assert.ok(await page.evaluate(()=>window.old));await page.click('#upGo');await reloaded(page);await context.close();
+});
+test('Refresh app reloads, with and without a new version or a connection',async()=>{
+  const{context,page}=await start();
+  for(const step of['same','new','offline']){
+    if(step==='new')release='d';if(step==='offline')await context.setOffline(true);
+    await page.evaluate(()=>{window.old=true});await page.click('#date');await page.click('[data-refresh]');await reloaded(page);
+  }
+  await context.close();
 });
