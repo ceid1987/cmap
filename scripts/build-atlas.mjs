@@ -1,6 +1,6 @@
 // Checks data/<region>/ and compiles it into app/data/<region>/atlas.json, which the map loads.
 // Conflicts still marked "draft" are left out unless --drafts is given.
-import {access,readFile,writeFile} from 'node:fs/promises';
+import {readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
 const root=path.resolve(import.meta.dirname,'..'),region='mena',src=path.join(root,'data',region),out=path.join(root,'app/data',region),drafts=process.argv.includes('--drafts');
@@ -16,12 +16,12 @@ function parseCsv(text){
 }
 const {states,countries}=await read('states.json'),areas=await read('areas.json'),conflicts=await read('conflicts.json'),meta=await read('region.json'),flags=await read('flags.json');
 const control=parseCsv(await readFile(path.join(src,'control.csv'),'utf8')),cells=JSON.parse(await readFile(path.join(out,'cells.json'),'utf8')).objects.cells.geometries.map(g=>g.properties);
-const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),bad=[],need=(ok,m)=>{if(!ok)bad.push(m)};
+const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),files=await readdir(path.join(root,'app/flags')),bad=[],need=(ok,m)=>{if(!ok)bad.push(m)};
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)),KINDS=['rule','protectorate','occupied','contested'];
 
 for(const[k,s]of Object.entries(states)){
   for(const c of s.colours??[])need(flags.palette[c],`state ${k}: unknown colour ${c}`);need(s.colours||s.flags,`state ${k}: no colour and no flag`);
-  for(const[f]of s.flags??[]){need(flags.flags[f]?.every(c=>flags.palette[c]),`state ${k}: flag ${f} has no colours in flags.json`);await access(path.join(root,'app/flags',f+'.svg')).catch(()=>need(false,`state ${k}: no file app/flags/${f}.svg`))}}
+  for(const f of s.flags??[]){const name=files.find(n=>n.replace(/\.\w+$/,'')===f[0]);need(name,`state ${k}: no flag ${f[0]} in app/flags`);if(name){f[0]=name;need(flags.flags[name]?.every(c=>flags.palette[c]),`state ${k}: flag ${name} has no colours in flags.json, run pipeline/mena/build_flags.py`)}}}
 
 // Which cells an area name covers: a country code, or a list of "CODE", "CODE/Province" and "CODE/*ending"
 const cover=a=>{

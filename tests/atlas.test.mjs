@@ -5,10 +5,10 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {chromium} from 'playwright';
 
-const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
+const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp'};
 let server,browser,base,A,tmp;
 before(async()=>{
   tmp=await mkdtemp(path.join(os.tmpdir(),'atlas-'));const file=path.join(tmp,'atlas.json');
@@ -54,3 +54,34 @@ test('text in the data has no em dashes, and every conflict has a source',()=>{
 });
 test('old links to the Lebanon map still work',async()=>{const page=await browser.newPage();await page.goto(base+'#june-1986');await page.waitForURL('**/lebanon/index.html#june-1986');await page.waitForSelector('g.s');await page.close()});
 test('no sideways overflow on phone or desktop',async()=>{for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('#1980',size);await page.click('#date');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}});
+
+// Holders shown in a plain colour because no flag is known, and the last year of that
+const PLAIN={none:2026,allies:1922,darfur:1915,'north-yemen':1926,'northern-cyprus':1983,qatar:1915};
+test('one flag covers each connected stretch of land with the same holder, and only listed holders have none',async()=>{
+  const{page,errors}=await open('#1910');
+  const all=await page.evaluate(()=>Object.fromEntries(Array.from({length:127},(_,i)=>[1900+i,window.atlas.areas(1900+i)])));
+  const touch=await page.evaluate(async()=>{const t=await fetch('data/mena/cells.json').then(r=>r.json());return topojson.neighbors(t.objects.cells.geometries)});
+  assert.equal(all[1910].filter(a=>a.state==='ottoman').length,2,'the empire is one piece plus Libya');
+  for(const[y,areas]of Object.entries(all)){
+    assert.equal(areas.flatMap(a=>a.cells).length,cells.length);
+    const area=[];areas.forEach((a,n)=>a.cells.forEach(i=>area[i]=n));
+    touch.forEach((l,i)=>l.forEach(j=>assert.ok(area[i]===area[j]||areas[area[i]].state!==areas[area[j]].state,`${y}: ${areas[area[i]].state} has two flags on touching land`)));
+    for(const a of areas)assert.ok(a.flag||y<=(PLAIN[a.state]??0),`${y}: ${a.state} has no flag`)}
+  assert.deepEqual(errors,[]);await page.close();
+});
+test('every flag from Wikimedia is credited',async()=>{
+  const page=await browser.newPage(),bad=[];page.on('response',r=>r.status()>=400&&bad.push(r.url()));await page.goto(base+'flags/credits.html');
+  const names=(await readdir(new URL('app/flags/',root))).filter(f=>f.endsWith('.webp')),got=await page.$$eval('li img',l=>l.map(i=>i.getAttribute('src')));
+  assert.deepEqual(got.sort(),names.sort());assert.deepEqual(bad,[]);await page.close();
+});
+test('tap selects a region, double tap the country, press and hold all land of the holder, and dragging selects nothing',async()=>{
+  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true}),page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(base+'#1910');await page.waitForSelector('html[data-ready]');await page.waitForTimeout(300);
+  const cdp=await context.newCDPSession(page),touch=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]}),x=110,y=270;
+  const now=async want=>{await page.waitForFunction(w=>!document.querySelector('#sheet').hidden&&document.querySelector('.levels [aria-pressed=true]')?.textContent===w,want,{timeout:4000});await page.click('#x');await page.waitForTimeout(400)};
+  await page.touchscreen.tap(x,y);await now('RegionAleppo');
+  await page.touchscreen.tap(x,y);await page.waitForTimeout(90);await page.touchscreen.tap(x,y);await now('CountrySyria');
+  await touch('touchStart',x,y);await page.waitForTimeout(600);await touch('touchEnd');await now('HolderOttoman Empire');
+  await touch('touchStart',x,y);await page.waitForTimeout(60);await touch('touchMove',x+50,y+10);await page.waitForTimeout(600);await touch('touchEnd');await page.waitForTimeout(500);assert.ok(await page.isHidden('#sheet'));
+  assert.deepEqual(errors,[]);await context.close();
+});

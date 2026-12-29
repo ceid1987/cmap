@@ -1,5 +1,5 @@
 {
- "about": "Basic colours of each flag file in app/flags, most typical first. Measured from the files; black is left out because the drawings on the icons are dark.",
+ "about": "Basic colours of every flag file in app/flags, most typical first. Measured by pipeline/mena/build_flags.py; black is left out because the drawings on the icons are dark. \"first\" names a colour to put in front.",
  "palette": {
   "red": "#e0393e",
   "maroon": "#9c2f48",
@@ -12,207 +12,336 @@
   "grey": "#8d9198"
  },
  "flags": {
-  "ae": [
+  "ae.svg": [
    "red",
    "green",
    "white"
   ],
-  "bh": [
+  "armenia-1918.svg": [
+   "yellow",
+   "red",
+   "blue",
+   "white"
+  ],
+  "bh.svg": [
    "red",
    "white"
   ],
-  "cy": [
+  "cy.svg": [
    "orange",
    "white"
   ],
-  "dz": [
+  "dz.svg": [
    "green",
    "red",
    "white"
   ],
-  "eg-kingdom": [
+  "eg-kingdom.svg": [
    "green",
    "white"
   ],
-  "eg": [
+  "eg.svg": [
    "red",
    "yellow",
    "white"
   ],
-  "es": [
+  "es.svg": [
    "yellow",
    "red"
   ],
-  "fr": [
+  "fr.svg": [
    "blue",
    "red",
    "white"
   ],
-  "gb": [
+  "gb.svg": [
    "red",
    "blue",
    "white"
   ],
-  "gr": [
+  "gr.svg": [
+   "blue",
+   "light blue",
+   "white"
+  ],
+  "hamas.svg": [
+   "green",
+   "white"
+  ],
+  "hatay.svg": [
+   "red",
+   "white"
+  ],
+  "il.svg": [
    "blue",
    "white"
   ],
-  "il": [
-   "blue",
-   "white"
-  ],
-  "iq-1959": [
+  "iq-1959.svg": [
    "green",
    "white"
   ],
-  "iq-kingdom": [
-   "green",
-   "red",
-   "white"
-  ],
-  "iq": [
+  "iq-1963.svg": [
    "red",
    "green",
    "white"
   ],
-  "ir-tricolour": [
+  "iq-kingdom.svg": [
    "green",
    "red",
    "white"
   ],
-  "ir": [
-   "green",
-   "red",
-   "white"
-  ],
-  "it": [
-   "green",
-   "red",
-   "white"
-  ],
-  "jo": [
+  "iq.svg": [
    "red",
    "green",
    "white"
   ],
-  "kw": [
+  "ir.svg": [
    "green",
    "red",
    "white"
   ],
-  "lb": [
+  "it.svg": [
+   "green",
+   "red",
+   "white"
+  ],
+  "jo.svg": [
    "red",
    "green",
    "white"
   ],
-  "ly-green": [
+  "kw.svg": [
+   "green",
+   "red",
+   "white"
+  ],
+  "lb.svg": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ly-1969.svg": [
+   "red",
+   "white"
+  ],
+  "ly.svg": [
+   "red",
    "green"
   ],
-  "ly": [
+  "ma.svg": [
    "red",
    "green"
   ],
-  "ma-red": [
-   "red"
-  ],
-  "ma": [
-   "red",
-   "green"
-  ],
-  "om-red": [
-   "red"
-  ],
-  "om": [
+  "om.svg": [
    "red",
    "green",
    "white"
   ],
-  "ps": [
+  "ps.svg": [
    "green",
    "red",
    "white"
   ],
-  "qa": [
+  "qa.svg": [
    "maroon",
    "white"
   ],
-  "red-white-black": [
-   "red",
-   "white"
-  ],
-  "ru": [
+  "ru.svg": [
    "blue",
    "red",
    "white"
   ],
-  "sa": [
+  "sa.svg": [
    "green",
    "white"
   ],
-  "sd-1956": [
+  "sd-1956.svg": [
    "blue",
    "yellow",
    "green"
   ],
-  "sd": [
+  "sd.svg": [
    "red",
    "green",
    "white"
   ],
-  "ss": [
+  "sdf.svg": [
+   "yellow",
+   "green",
+   "white"
+  ],
+  "ss.svg": [
    "light blue",
    "green",
    "red",
    "white"
   ],
-  "sy-independence": [
+  "sy.svg": [
    "green",
    "red",
    "white"
   ],
-  "sy": [
-   "green",
+  "tn.svg": [
    "red",
    "white"
   ],
-  "three-green-stars": [
-   "red",
-   "green",
-   "white"
-  ],
-  "tn": [
+  "tr.svg": [
    "red",
    "white"
   ],
-  "tr": [
-   "red",
-   "white"
-  ],
-  "uar": [
-   "red",
-   "white"
-  ],
-  "us": [
+  "us.svg": [
    "blue",
    "red",
    "white"
   ],
-  "ye-kingdom": [
+  "ye.svg": [
    "red",
    "white"
   ],
-  "ye-north": [
+  "asir.webp": [
+   "green",
+   "white"
+  ],
+  "azerbaijan-1945.webp": [
+   "red",
+   "green",
+   "white"
+  ],
+  "dhofar-front.webp": [
    "red",
    "white"
   ],
-  "ye-south": [
+  "gr-old.webp": [
+   "blue",
+   "white"
+  ],
+  "haftar.webp": [
+   "red",
+   "orange"
+  ],
+  "hail.webp": [
+   "red",
+   "yellow"
+  ],
+  "hejaz.webp": [
+   "green",
+   "red",
+   "white"
+  ],
+  "houthi.webp": [
+   "green",
+   "red",
+   "white"
+  ],
+  "iq-1991.webp": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ir-1907.webp": [
+   "green",
+   "red",
+   "yellow",
+   "white"
+  ],
+  "islamic-state.webp": [
+   "white"
+  ],
+  "it-kingdom.webp": [
+   "green",
+   "red",
+   "blue",
+   "white"
+  ],
+  "kurdistan.webp": [
+   "yellow",
+   "green",
+   "red",
+   "white"
+  ],
+  "ly-green.webp": [
+   "green"
+  ],
+  "ma-red.webp": [
+   "red"
+  ],
+  "mr-1959.webp": [
+   "green",
+   "yellow"
+  ],
+  "northern-cyprus.webp": [
+   "red",
+   "white"
+  ],
+  "om-red.webp": [
+   "red"
+  ],
+  "oman-imamate.webp": [
+   "maroon",
+   "red",
+   "white"
+  ],
+  "ottoman.webp": [
+   "red",
+   "white"
+  ],
+  "pflo.webp": [
+   "red",
+   "white"
+  ],
+  "rif.webp": [
+   "red",
+   "green",
+   "white"
+  ],
+  "rsf.webp": [
+   "yellow",
+   "white"
+  ],
+  "sahrawi.webp": [
+   "green",
+   "red",
+   "white"
+  ],
+  "soviet.webp": [
+   "red"
+  ],
+  "sy-independence.webp": [
+   "green",
+   "red",
+   "white"
+  ],
+  "uar.webp": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ye-kingdom.webp": [
+   "red",
+   "white"
+  ],
+  "ye-north.webp": [
+   "red",
+   "white"
+  ],
+  "ye-south.webp": [
    "red",
    "light blue",
    "white"
-  ],
-  "ye": [
-   "red",
-   "white"
   ]
+ },
+ "first": {
+  "fr.svg": "blue",
+  "es.svg": "yellow",
+  "us.svg": "blue",
+  "ru.svg": "blue",
+  "dz.svg": "green",
+  "it.svg": "green",
+  "it-kingdom.webp": "green",
+  "ps.svg": "green",
+  "ir.svg": "green",
+  "ly.svg": "red",
+  "sahrawi.webp": "green",
+  "kurdistan.webp": "yellow"
  }
 }

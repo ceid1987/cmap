@@ -17,7 +17,7 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - `app/index.html`, `app/atlas.js`, `app/atlas.css`: the year by year map. `app/data/mena/cells.json` holds the provinces, `atlas.json` is generated
 - `data/mena/`: the facts behind it, described in `README.md`
 - `app/lebanon/`: the detailed prototype. One HTML file plus `map.json` (localities and holders) and `base.json` (backdrop)
-- `app/flags/`: flags, from flag-icons (MIT) or drawn here for older designs
+- `app/flags/`: flags. SVG files are from flag-icons (MIT) or drawn here, WebP files are from Wikimedia Commons and must be credited (`credits.html`, written by `pipeline/mena/build_flags.py`)
 - `data/lebanon-1975-1990/`: the same content as clean data. `control.csv` has one row per locality and one column per date
 - `pipeline/`: scripts that build the map data
 - `app/pwa/`: install prompt and app icons. `app/vendor/`: D3, TopoJSON and Inter, served locally so the app works offline
@@ -34,7 +34,8 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - Every historical claim needs a source and a confidence level. Never invent a date, place, casualty figure or holder. If it is unknown, record it as unknown.
 - Carl approves each conflict before it goes live: new ones start as `"status": "draft"`. Work on a branch, not on `main`.
 - Keep neutral. Show disputed names, borders and claims as disputed. No party emblems.
-- Year by year map: land held by a country's own government shows its flag, transparent. Colour means someone else holds it, a pale colour is a protectorate, hatching means contested. The Lebanon map still leaves own land uncoloured.
+- Year by year map: tap selects a region, double tap the country, press and hold all land of the same holder. The panel offers the same three levels as buttons.
+- Year by year map: land shows the flag of whoever holds it (state, colonial power, faction or militia) at 25% opacity. One flag covers each connected stretch of land with the same holder. A second copy appears only where the holder's land does not touch. A fainter flag is a protectorate, stripes mean contested, a plain colour means no flag is known. Never invent a flag. The Lebanon map still leaves own land uncoloured.
 - Flags are for land only. Icons use plain basic colours taken from the flags: half and half for two sides, the victims' colour for massacres, genocides and assassinations, the land's colour for more than two sides. Two sides never get the same colour.
 - Check on a 390 px phone and on desktop. Respect reduced motion. Touch targets are at least 24 px, 44 px for main controls.
 - Never use em dashes in text written for Carl or shown in the app.

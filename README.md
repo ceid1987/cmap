@@ -18,9 +18,11 @@ Everything on it comes from `data/mena/`:
 - `control.csv`: who held what, from when to when, with a source and a confidence level. Later lines win over earlier ones
 - `conflicts.json`: the conflicts. `status` is `draft` until Carl approves it. `between` names two sides, `victims` names who suffered a massacre or similar, and neither means more than two sides
 - `states.json`: countries, armed groups and other sides, with the flags they used over time
-- `flags.json`: the basic colours of each flag. `areas.json`: named groups of provinces. `region.json`: title, years and view
+- `flags.json`: the basic colours of each flag, measured. `flag_credits.json`: where each Wikimedia flag comes from. `areas.json`: named groups of provinces. `region.json`: title, years and view
 
-`npm run atlas` checks these files and builds the map data. `bash pipeline/mena/build_cells.sh` rebuilds the provinces from Natural Earth. `pipeline/mena/check_cliopatria.py` compares the control table with an independent dataset.
+`npm run atlas` checks these files and builds the map data. `bash pipeline/mena/build_cells.sh` rebuilds the provinces from Natural Earth. `pipeline/mena/check_cliopatria.py` compares the control table with an independent dataset. `check_wikipedia.py` and `check_control.py` compare the dates with Wikipedia and Wikidata.
+
+To add a flag from Wikimedia Commons, put its file name in `pipeline/mena/flag_files.json`, then run `python3 -I pipeline/mena/fetch_flags.py` and `python3 pipeline/mena/build_flags.py`. The second also updates the credits page.
 
 ## Deploy
 Every push to `main` runs the tests, then publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting: in the repository, Settings > Pages > Source must be "GitHub Actions".

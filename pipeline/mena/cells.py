@@ -6,7 +6,7 @@ from shapely.ops import unary_union
 raw=Path(sys.argv[1])
 COUNTRIES='MAR SAH DZA TUN LBY EGY SDN SDS ISR PSX JOR LBN SYR IRQ IRN TUR CYP CYN ESB WSB CNM SAU YEM OMN ARE QAT BHR KWT'.split()
 load=lambda n:json.load(open(raw/f'{n}.geojson'))['features']
-cells=[]
+cells=[];jawf=[]
 def add(c,n,g):
     if not g.is_empty: cells.append({'type':'Feature','properties':{'c':c,'n':n},'geometry':mapping(g)})
 # Merged into one cell: provinces too small to matter at this scale
@@ -30,7 +30,10 @@ for f in load('ne_10m_admin_1_states_provinces'):
     if golan is not None and c in('ISR','SYR') and g.intersects(golan):
         cut=g.intersection(golan)
         if cut.area>1e-4: add('SYR','Golan Heights',cut);g=g.difference(golan)
+    if c=='SAU' and n in('Al Jawf','Tabuk'):   # Natural Earth runs Al Jawf to Aqaba. The land along the Hejaz railway belongs to Tabuk
+        strip=box(34,27.5,37.2,30);jawf.append((n,g));continue
     add(c,n,g)
+jawf=dict(jawf);add('SAU','Al Jawf',jawf['Al Jawf'].difference(strip));add('SAU','Tabuk',unary_union([jawf['Tabuk'],jawf['Al Jawf'].intersection(strip)]))
 NAMES={'QAT':'Qatar','BHR':'Bahrain','KWT':'Kuwait'}
 for c,gs in whole.items(): add(c,NAMES[c],unary_union(gs))
 used=unary_union([shape(c['geometry']).buffer(.01) for c in cells])

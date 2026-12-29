@@ -7,11 +7,10 @@
    ],
    "flags": [
     [
-     "tr",
+     "ottoman",
      "1900-01-01"
     ]
-   ],
-   "empire": true
+   ]
   },
   "britain": {
    "name": "Britain",
@@ -35,8 +34,12 @@
    "name": "Italy",
    "flags": [
     [
-     "it",
+     "it-kingdom",
      "1900-01-01"
+    ],
+    [
+     "it",
+     "1946-06-18"
     ]
    ]
   },
@@ -51,21 +54,20 @@
   },
   "russia": {
    "name": "Russia",
-   "colours": [
-    "blue"
+   "flags": [
+    [
+     "ru",
+     "1900-01-01"
+    ]
    ]
   },
   "greece": {
    "name": "Greece",
    "flags": [
     [
-     "gr",
+     "gr-old",
      "1900-01-01"
     ]
-   ],
-   "colours": [
-    "light blue",
-    "white"
    ]
   },
   "allies": {
@@ -76,14 +78,20 @@
   },
   "axis": {
    "name": "Germany and Italy",
-   "colours": [
-    "maroon"
+   "flags": [
+    [
+     "it-kingdom",
+     "1940-01-01"
+    ]
    ]
   },
   "coalition": {
    "name": "US-led coalition",
-   "colours": [
-    "blue"
+   "flags": [
+    [
+     "us",
+     "1900-01-01"
+    ]
    ]
   },
   "israel": {
@@ -138,15 +146,19 @@
    "flags": [
     [
      "iq-kingdom",
-     "1932-10-03"
+     "1924-01-01"
     ],
     [
      "iq-1959",
      "1959-07-14"
     ],
     [
-     "three-green-stars",
+     "iq-1963",
      "1963-07-31"
+    ],
+    [
+     "iq-1991",
+     "1991-01-14"
     ],
     [
      "iq",
@@ -173,15 +185,15 @@
      "1961-09-28"
     ],
     [
-     "three-green-stars",
+     "iq-1963",
      "1963-03-08"
     ],
     [
      "uar",
-     "1980-03-29"
+     "1980-03-30"
     ],
     [
-     "sy-independence",
+     "sy",
      "2024-12-08"
     ]
    ]
@@ -216,16 +228,20 @@
   },
   "mauritania": {
    "name": "Mauritania",
-   "colours": [
-    "yellow",
-    "green"
+   "flags": [
+    [
+     "mr-1959",
+     "1959-04-01"
+    ]
    ]
   },
   "polisario": {
    "name": "Polisario Front (Sahrawi Republic)",
-   "colours": [
-    "green",
-    "red"
+   "flags": [
+    [
+     "sahrawi",
+     "1976-02-27"
+    ]
    ]
   },
   "sudan": {
@@ -253,35 +269,47 @@
   },
   "rif": {
    "name": "Republic of the Rif",
-   "colours": [
-    "red",
-    "green"
+   "flags": [
+    [
+     "rif",
+     "1921-09-18"
+    ]
    ]
   },
   "arab-kingdom": {
    "name": "Faisal's Arab government",
-   "colours": [
-    "green",
-    "red"
+   "flags": [
+    [
+     "hejaz",
+     "1918-01-01"
+    ]
    ]
   },
   "hejaz": {
    "name": "Kingdom of Hejaz",
-   "colours": [
-    "green",
-    "red"
+   "flags": [
+    [
+     "hejaz",
+     "1916-06-10"
+    ]
    ]
   },
   "rashid": {
    "name": "Rashidi emirate of Ha'il",
-   "colours": [
-    "red"
+   "flags": [
+    [
+     "hail",
+     "1900-01-01"
+    ]
    ]
   },
   "idrisid": {
    "name": "Idrisid emirate of Asir",
-   "colours": [
-    "light blue"
+   "flags": [
+    [
+     "asir",
+     "1900-01-01"
+    ]
    ]
   },
   "north-yemen": {
@@ -314,33 +342,51 @@
   },
   "imamate": {
    "name": "Imamate of Oman",
-   "colours": [
-    "white"
+   "flags": [
+    [
+     "oman-imamate",
+     "1900-01-01"
+    ]
    ]
   },
   "dhofar-rebels": {
    "name": "Dhofar rebels",
-   "colours": [
-    "green"
+   "flags": [
+    [
+     "dhofar-front",
+     "1965-06-09"
+    ],
+    [
+     "pflo",
+     "1974-08-01"
+    ]
    ]
   },
   "azerbaijan-gov": {
    "name": "Azerbaijan People's Government, Soviet-backed",
-   "colours": [
-    "maroon"
+   "flags": [
+    [
+     "azerbaijan-1945",
+     "1945-12-12"
+    ]
    ]
   },
   "hatay": {
    "name": "Hatay State",
-   "colours": [
-    "red"
+   "flags": [
+    [
+     "hatay",
+     "1938-09-07"
+    ]
    ]
   },
   "armenia": {
    "name": "Armenia",
-   "colours": [
-    "orange",
-    "blue"
+   "flags": [
+    [
+     "armenia-1918",
+     "1918-05-28"
+    ]
    ]
   },
   "palestine": {
@@ -357,60 +403,86 @@
   },
   "hamas": {
    "name": "Hamas",
-   "colours": [
-    "green"
+   "flags": [
+    [
+     "hamas",
+     "1987-12-01"
+    ]
    ]
   },
   "kurdistan": {
    "name": "Kurdish self-rule",
-   "colours": [
-    "yellow",
-    "green"
+   "flags": [
+    [
+     "kurdistan",
+     "1991-01-01"
+    ]
    ]
   },
   "sdf": {
    "name": "Kurdish-led SDF",
-   "colours": [
-    "yellow",
-    "green"
+   "flags": [
+    [
+     "sdf",
+     "2013-01-01"
+    ]
    ]
   },
   "is": {
    "name": "Islamic State",
    "colours": [
     "grey"
+   ],
+   "flags": [
+    [
+     "islamic-state",
+     "2013-01-01"
+    ]
    ]
   },
   "opposition": {
    "name": "Syrian opposition groups",
-   "colours": [
-    "green"
+   "flags": [
+    [
+     "sy",
+     "2011-01-01"
+    ]
    ]
   },
   "haftar": {
    "name": "Eastern government and Haftar's army",
-   "colours": [
-    "orange"
+   "flags": [
+    [
+     "haftar",
+     "2014-01-01"
+    ]
    ]
   },
   "houthi": {
    "name": "Houthis",
-   "colours": [
-    "green",
-    "red"
+   "flags": [
+    [
+     "houthi",
+     "2004-01-01"
+    ]
    ]
   },
   "stc": {
    "name": "Southern Transitional Council",
-   "colours": [
-    "light blue",
-    "red"
+   "flags": [
+    [
+     "ye-south",
+     "2017-05-11"
+    ]
    ]
   },
   "rsf": {
    "name": "Rapid Support Forces",
-   "colours": [
-    "orange"
+   "flags": [
+    [
+     "rsf",
+     "2013-08-01"
+    ]
    ]
   },
   "none": {
@@ -454,7 +526,7 @@
      "1951-12-24"
     ],
     [
-     "red-white-black",
+     "ly-1969",
      "1969-09-01"
     ],
     [
@@ -498,7 +570,7 @@
    ],
    "flags": [
     [
-     "ir-tricolour",
+     "ir-1907",
      "1900-01-01"
     ],
     [
@@ -728,8 +800,20 @@
   },
   "soviet": {
    "name": "Soviet Union",
-   "colours": [
-    "maroon"
+   "flags": [
+    [
+     "soviet",
+     "1923-01-01"
+    ]
+   ]
+  },
+  "northern-cyprus": {
+   "name": "Northern Cyprus, backed by Turkey",
+   "flags": [
+    [
+     "northern-cyprus",
+     "1984-03-07"
+    ]
    ]
   }
  },
