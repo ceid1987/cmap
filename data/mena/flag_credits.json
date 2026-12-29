@@ -4,7 +4,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jihad.svg",
   "author": "Unknown authorUnknown author",
   "licence": "Public domain",
-  "licence_url": ""
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/30/Flag_of_Jihad.svg"
  },
  "amal": {
   "file": "Flag of the Amal Movement.svg",
@@ -32,7 +33,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Darfur_Liberation_Front.svg",
   "author": "",
   "licence": "Public domain",
-  "licence_url": ""
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Flag_of_Darfur_Liberation_Front.svg"
  },
  "dhofar-front": {
   "file": "Flag of the Dhofar Liberation Front.svg",
@@ -70,11 +72,12 @@
   "licence_url": ""
  },
  "hezbollah": {
-  "file": "InfoboxHez.PNG",
-  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hezbollah_(thumbnail_placeholder).png",
-  "author": "Khaerr",
+  "file": "Flag of Hezbollah (thumbnail placeholder).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hezbollah_(thumbnail_placeholder).svg",
+  "author": "Khaerr, vectorised by Cypp0847",
   "licence": "Public domain",
-  "licence_url": ""
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Flag_of_Hezbollah_%28thumbnail_placeholder%29.svg"
  },
  "houthi": {
   "file": "Slogan of the Houthi Movement.svg",
@@ -118,12 +121,21 @@
   "licence": "Public domain",
   "licence_url": ""
  },
+ "lebanese-army": {
+  "file": "Flag of the Lebanese Armed Forces (Front).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Lebanese_Armed_Forces_(Front).svg",
+  "author": "Lebanon",
+  "licence": "Public domain",
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/35/Flag_of_the_Lebanese_Armed_Forces_%28Front%29.svg"
+ },
  "lebanese-forces": {
   "file": "Flag of the Lebanese Forces.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Lebanese_Forces.svg",
   "author": "愛喝奶茶",
   "licence": "CC BY-SA 4.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Flag_of_the_Lebanese_Forces.svg"
  },
  "ly-green": {
   "file": "Flag of Libya (1977–2011).svg",
@@ -139,12 +151,21 @@
   "licence": "Public domain",
   "licence_url": ""
  },
+ "marada": {
+  "file": "Marada-flag.png",
+  "page": "https://en.wikipedia.org/wiki/File:Marada-flag.png",
+  "author": "",
+  "licence": "PD",
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/en/3/38/Marada-flag.png"
+ },
  "mek": {
   "file": "Flag of the People's Mujahedin of Iran.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Mujahedin_of_Iran.svg",
   "author": "Emblem is the work of the People's Mujahedin of Iran. SVG by MrPenguin20",
   "licence": "Public domain",
-  "licence_url": ""
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/64/Flag_of_the_People%27s_Mujahedin_of_Iran.svg"
  },
  "mr-1959": {
   "file": "Flag of Mauritania (1959–2017).svg",
@@ -200,7 +221,16 @@
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Popular_Mobilization_Forces.svg",
   "author": "The Popular Mobilization Forces",
   "licence": "Public domain",
-  "licence_url": ""
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Flag_of_the_Popular_Mobilization_Forces.svg"
+ },
+ "psp": {
+  "file": "Flag of the Progressive Socialist Party.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Progressive_Socialist_Party.svg",
+  "author": "Lexicon",
+  "licence": "Public domain",
+  "licence_url": "",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Flag_of_the_Progressive_Socialist_Party.svg"
  },
  "rif": {
   "file": "Flag of the Republic of the Rif.svg",
@@ -242,7 +272,8 @@
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_SPLA_(until_2011).svg",
   "author": "MrPenguin20",
   "licence": "CC BY-SA 3.0",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/93/Flag_of_the_SPLA_%28until_2011%29.svg"
  },
  "sy-independence": {
   "file": "Flag of Syria (1930–1958, 1961–1963).svg",

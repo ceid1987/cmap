@@ -36,7 +36,7 @@ The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` 
 ## Map symbols
 The map draws its symbols from `icons/`. To change one, replace its SVG under the same name and push. On your computer, restart `npm run dev` to see it.
 
-To use another symbol on the map, set its file name as the `type` of a battle, deployment or movement, for example `siege`. For now this lives in two places that must match: `data/lebanon-1975-1990/conflict.json`, and the tables in `app/lebanon/index.html`.
+To use another symbol on the map, set its file name as the `type` of a battle, deployment or movement, for example `siege`. Battles on the detailed Lebanon map are in `data/lebanon-1975-1990/conflict.json`.
 
 Many symbols come from artists who must be credited. Keep `icons/README.md`, `icons/licenses/` and the credit line in the app's source list.
 

@@ -345,3 +345,14 @@ saudi,ally,egypt,2013,,high,Egypt–Saudi Arabia relations,
 uae,ally,egypt,2013,,medium,Egypt–United Arab Emirates relations,
 saudi,opponent,ottoman,1913,1913,high,Unification of Saudi Arabia,Ibn Saud took al-Hasa from the Ottomans
 south-yemen,opponent,north-yemen,1979,1979,high,Yemenite War of 1979,
+psp,opponent,lebanese-forces,1982,1984,high,Mountain War (Lebanon),
+psp,opponent,lebanon,1983,1984,high,Mountain War (Lebanon),Fought the army of President Gemayel's government
+syria,backs,psp,1983,1984,high,Mountain War (Lebanon),
+psp,ally,amal,1983,1984,medium,Mountain War (Lebanon),
+psp,opponent,amal,1985,1987,medium,War of the Camps,
+psp,opponent,aoun,1989,1990,medium,War of Liberation (1989–1990),
+marada,opponent,lebanese-forces,1978,1990,medium,Marada Movement,Split after the Ehden killings of June 1978
+syria,backs,marada,1978,2005,medium,Marada Movement,
+aoun,opponent,syria,1989,1990,high,War of Liberation (1989–1990),
+aoun,opponent,lebanese-forces,1990,1990,high,Lebanese Civil War,
+iraq,backs,aoun,1988,1990,medium,Lebanese Civil War,

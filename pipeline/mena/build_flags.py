@@ -1,11 +1,15 @@
-"""Turns downloaded flags (raw/mena/flags/*.png) into app/flags/*.webp and measures the basic colours of every flag into data/mena/flags.json.
+"""Turns downloaded flags (raw/mena/flags/) into app/flags/*.webp and measures the basic colours of every flag into data/mena/flags.json.
 The SVG flags already in app/flags are measured too, through Chromium. Usage: python3 -I pipeline/mena/build_flags.py"""
 import colorsys,json,subprocess
 from html import escape as esc
 from pathlib import Path
 from PIL import Image
 R=Path(__file__).resolve().parents[2];A=R/'app/flags';raw=R/'raw/mena/flags'
-for p in raw.glob('*.png'):
+# Originals in SVG become pictures first, through Chromium
+(raw/'drawn').mkdir(exist_ok=True)
+draw="const{chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(process.env.CHROME?{executablePath:process.env.CHROME,args:['--no-sandbox']}:{}),p=await b.newPage({viewport:{width:820,height:900}});for(const f of process.argv.slice(1)){await p.setContent('<body style=\"margin:0\"><img style=\"width:800px;display:block\" src=\"data:image/svg+xml;base64,'+fs.readFileSync(f).toString('base64')+'\">');await p.locator('img').screenshot({path:f.replace('/flags/','/flags/drawn/').replace(/svg$/,'png')})}await b.close()})()"
+if l:=[str(p) for p in raw.glob('*.svg')]: subprocess.run(['node','-e',draw,*l],check=True,cwd=R)
+for p in [q for q in [*raw.iterdir(),*(raw/'drawn').glob('*.png')] if q.suffix in('.png','.jpg','.gif','.webp')]:
     im=Image.open(p).convert('RGBA');bg=Image.new('RGBA',im.size,'#ffffff');bg.alpha_composite(im);im=bg.convert('RGB')
     if im.width>800: im=im.resize((800,round(800*im.height/im.width)),Image.LANCZOS)
     im.save(A/(p.stem+'.webp'),quality=86,method=6)

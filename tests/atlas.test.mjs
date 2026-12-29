@@ -52,7 +52,7 @@ test('text in the data has no em dashes, and every conflict has a source',()=>{
   for(const c of A.conflicts){assert.ok(c.source);assert.doesNotMatch(c.name+c.sides+c.summary+(c.note??''),/—/,c.id)}
   for(const r of A.control)assert.doesNotMatch(r.note??'',/—/);
 });
-test('old links to the Lebanon map still work',async()=>{const page=await browser.newPage();await page.goto(base+'#june-1986');await page.waitForURL('**/lebanon/index.html#june-1986');await page.waitForSelector('g.s');await page.close()});
+test('old links to the Lebanon map still work',async()=>{const page=await browser.newPage();for(const u of['#june-1986','lebanon/index.html#june-1986']){await page.goto('about:blank');await page.goto(base+u);await page.waitForFunction(()=>window.atlas?.detail()?.date==='1986-06')}await page.close()});
 test('no sideways overflow on phone or desktop',async()=>{for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('#1980',size);await page.click('#date');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}});
 
 // Holders shown in a plain colour because no flag is known, and the last year of that

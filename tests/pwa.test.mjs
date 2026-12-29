@@ -24,7 +24,7 @@ test('the map opens with no connection after one visit, using only our own files
   page.on('request',r=>{if(!r.url().startsWith(base))outside.push(r.url())});
   await page.goto(base);await page.evaluate(()=>navigator.serviceWorker.ready);
   await context.setOffline(true);await page.goto(base+'?from=home#1986');await page.waitForSelector('html[data-ready]');assert.equal(await page.textContent('#when'),'1986');
-  await page.goto(base+'lebanon/index.html#june-1986');await page.waitForSelector('g.s');assert.equal(await page.textContent('#when'),'June 1986');assert.deepEqual(outside,[]);await context.close();
+  await page.goto(base+'lebanon/index.html#june-1986');await page.waitForFunction(()=>window.atlas?.detail()?.date==='1986-06');assert.deepEqual(outside,[]);await context.close();
 });
 test('the browser finds nothing wrong with the manifest or icons',async()=>{
   const{context,page}=await open({serviceWorkers:'allow'}),cdp=await context.newCDPSession(page);
@@ -47,11 +47,10 @@ test('iPhone gets Share menu instructions, and none once installed',async()=>{
   await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));await page.goto(base);await page.waitForSelector('html[data-ready]');assert.ok(await page.isHidden('#install'));await context.close();
 });
 test('the install prompt never covers the legend, side panel or buttons',async()=>{
-  for(const width of[360,390,800,1280])for(const at of['','lebanon/index.html']){
-    const{context,page}=await open({viewport:{width,height:800}});if(at){await page.goto(base+at);await page.waitForSelector('g.s')}await offer(page);
+  for(const width of[360,390,800,1280])for(const at of['','#june-1986']){
+    const{context,page}=await open({viewport:{width,height:800}});if(at){await page.goto('about:blank');await page.goto(base+at);await page.waitForFunction(()=>window.atlas?.detail()?.date)}await offer(page);
     const hit=(a,b)=>page.evaluate(([a,b])=>{const[p,q]=[a,b].map(s=>document.querySelector(s).getBoundingClientRect());return p.width>0&&q.width>0&&p.left<q.right&&q.left<p.right&&p.top<q.bottom&&q.top<p.bottom},[a,b]);
     assert.equal(await hit('#install','#info'),false,`info ${width}`);
-    if(at)assert.equal(await hit('#install','#hint'),false,`hint ${width}`);
     await page.click('#date');await page.waitForSelector('#sheet:not([hidden])');assert.equal(await hit('#install','#sheet'),false,`sheet ${width}`);
     await page.click('#info');assert.ok(await page.isHidden('#install'));await context.close();
   }

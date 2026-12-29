@@ -1,12 +1,15 @@
 // Checks data/<region>/ and compiles it into app/data/<region>/atlas.json, which the map loads.
+// Detail maps named in region.json go to app/data/details/.
 // Every folder in data/ with a region.json is a region. app/data/regions.json lists them, the first one opens by default.
 // Usage: node scripts/build-atlas.mjs [--region=mena] [--out=file.json]
-import {readFile,readdir,writeFile} from 'node:fs/promises';
+import {mkdir,readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
+import topojson from 'topojson';
 
 const root=path.resolve(import.meta.dirname,'..'),arg=n=>process.argv.find(a=>a.startsWith(`--${n}=`))?.slice(n.length+3);
 const regions=[];for(const d of(await readdir(path.join(root,'data'))).sort())try{regions.push(JSON.parse(await readFile(path.join(root,'data',d,'region.json'),'utf8')))}catch(e){if(e.code!=='ENOENT'&&e.code!=='ENOTDIR')throw e}
 regions.sort((a,b)=>(a.order??99)-(b.order??99));
+await mkdir(path.join(root,'app/data/details'),{recursive:true});
 await writeFile(path.join(root,'app/data/regions.json'),JSON.stringify(regions.map(({id,title})=>({id,title}))));
 for(const{id}of regions)if(!arg('region')||arg('region')===id)await build(id);
 
@@ -23,7 +26,7 @@ function parseCsv(text,file){
   const [head,...body]=rows.filter(r=>r.length>1);return body.map((r,i)=>{if(r.length!==head.length)throw new Error(`${file} line ${i+2}: ${r.length} columns, expected ${head.length}`);return Object.fromEntries(head.map((h,j)=>[h,r[j]]))});
 }
 const {states,countries}=await read('states.json'),areas=await read('areas.json'),conflicts=await read('conflicts.json'),meta=await read('region.json'),flags=await read('flags.json');
-const table=async f=>parseCsv(await readFile(path.join(src,f),'utf8'),f),control=await table('control.csv'),relations=await table('relations.csv'),cells=JSON.parse(await readFile(path.join(out,'cells.json'),'utf8')).objects.cells.geometries.map(g=>g.properties);
+const table=async f=>parseCsv(await readFile(path.join(src,f),'utf8'),f),control=await table('control.csv'),relations=await table('relations.csv'),topology=JSON.parse(await readFile(path.join(out,'cells-fine.json'),'utf8')),cells=topology.objects.cells.geometries.map(g=>g.properties);
 const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),files=await readdir(path.join(root,'app/flags')),bad=[],missing=[],need=(ok,m)=>{if(!ok)bad.push(m)};
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)),KINDS=['rule','protectorate','occupied','contested'];
 
@@ -53,9 +56,39 @@ for(const[k,s]of Object.entries(states)){need(s.group||s.seat?.length===2,`state
 relations.forEach((r,i)=>{const w=`relations.csv line ${i+2} (${r.side}, ${r.other})`;
   need(linkable(r.side)&&linkable(r.other)&&r.side!==r.other,`${w}: unknown side, or a community`);need(LINKS.includes(r.relation),`${w}: unknown relation ${r.relation}`);
   need(isYear(r.from)&&(!r.to||isYear(r.to)&&r.to>=r.from),`${w}: bad years`);need(r.source,`${w}: no source`);need(['high','medium','low'].includes(r.confidence),`${w}: bad confidence`)});
+// Detail maps: town by town, for a country and a set of dates. The map loads one when it is zoomed in far enough
+const details=[],WORDS=/^\S+ confidence|^\S+ to \S+ confidence/;
+for(const id of meta.details??[]){
+  const dir=path.join(root,'data',id),file=async f=>JSON.parse(await readFile(path.join(dir,f),'utf8')),D=await file('conflict.json'),towns=await file('towns.json'),ground=await file('ground.json');
+  const rows=parseCsv(await readFile(path.join(dir,'control.csv'),'utf8'),`${id}/control.csv`),geo=towns.objects.towns.geometries,w=`detail ${id}`,used=new Set(['none']);
+  need(countries[D.country],`${w}: unknown country ${D.country}`);need(rows.length===geo.length,`${w}: ${rows.length} rows for ${geo.length} towns`);
+  need(D.snapshots.every((s,i,l)=>isDate(s.date+'-01')&&(!i||s.date>l[i-1].date)),`${w}: snapshots need dates in order`);
+  rows.forEach((r,i)=>{need(r.locality===geo[i]?.properties.n&&r.district===geo[i]?.properties.d,`${w} line ${i+2}: ${r.locality} does not match towns.json`);for(const s of D.snapshots){need(states[r[s.date]],`${w} line ${i+2}: unknown side ${r[s.date]}`);used.add(r[s.date])}});
+  const inside=([x,y])=>x>=meta.bounds[0][0]&&x<=meta.bounds[1][0]&&y>=meta.bounds[0][1]&&y<=meta.bounds[1][1];
+  for(const s of D.snapshots){need(s.basis&&WORDS.test(s.confidence),`${w} ${s.date}: needs a basis and a confidence`);
+    for(const b of s.battles){const v=`${w} ${s.date}, ${b.name}`;need(b.type in kit.icons,`${v}: no icon ${b.type}`);need(b.source,`${v}: no source`);need(inside(b.at),`${v}: outside the region`);for(const q of[...b.between??[],...b.victims??[]])need(states[q],`${v}: unknown side ${q}`);need((b.between??[1,2]).length===2,`${v}: "between" needs two sides`)}
+    for(const x of s.deployments){need(x.type in kit.icons,`${w} ${s.date}, ${x.name}: no icon ${x.type}`);need(states[x.side],`${w} ${s.date}, ${x.name}: unknown side ${x.side}`)}
+    for(const m of s.movements){need(m.type in kit.movements,`${w} ${s.date}, ${m.name}: no movement ${m.type}`);need(states[m.side],`${w} ${s.date}, ${m.name}: unknown side ${m.side}`)}
+    for(const f of s.fronts)need(f.length===2&&f.every(q=>used.has(q)),`${w} ${s.date}: front ${f}`)}
+  for(const q of[...Object.keys(D.entry??{}),...Object.entries(D.follows??{}).flat()])need(states[q],`${w}: unknown side ${q}`);
+  // Towns that a main road crosses: fronts move through them faster
+  const shape=topojson.feature(towns,towns.objects.towns).features.map(f=>{const ps=f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates,q=ps.flat(2);return{ps,b:[Math.min(...q.map(p=>p[0])),Math.min(...q.map(p=>p[1])),Math.max(...q.map(p=>p[0])),Math.max(...q.map(p=>p[1]))]}}),onRoad=new Set();
+  const inRing=(r,[x,y])=>{let c=false;for(let i=0,j=r.length-1;i<r.length;j=i++)if(r[i][1]>y!==r[j][1]>y&&x<(r[j][0]-r[i][0])*(y-r[i][1])/(r[j][1]-r[i][1])+r[i][0])c=!c;return c};
+  // The province each town lies in tells who held it in years without a date of its own
+  const provinces=topojson.feature(topology,topology.objects.cells).features.map((f,i)=>({i,ps:f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates})).filter(f=>cells[f.i].c===D.country);
+  const cell=shape.map(({b})=>{const p=[(b[0]+b[2])/2,(b[1]+b[3])/2],hit=provinces.find(f=>f.ps.some(r=>inRing(r[0],p)));if(hit)return hit.i;let best=-1,m=1e9;for(const f of provinces)for(const r of f.ps)for(const q of r[0]){const d=Math.hypot(q[0]-p[0],q[1]-p[1]);if(d<m){m=d;best=f.i}}return best});
+  for(const l of ground.road1.type==='LineString'?[ground.road1.coordinates]:ground.road1.coordinates)for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.012));
+    for(let q=0;q<n;q++){const p=[a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n],k=shape.findIndex(({ps,b})=>p[0]>=b[0]&&p[0]<=b[2]&&p[1]>=b[1]&&p[1]<=b[3]&&ps.some(r=>inRing(r[0],p)));if(k>=0)onRoad.add(k)}}
+  // Holders as one short code per town and date
+  const codes=[...used],{scale:[kx,ky],translate:[tx,ty]}=towns.transform,box=[[1e9,1e9],[-1e9,-1e9]];
+  for(const a of towns.arcs){let x=0,y=0;for(const p of a){x+=p[0];y+=p[1];const q=[x*kx+tx,y*ky+ty];for(const i of[0,1]){box[0][i]=Math.min(box[0][i],q[i]);box[1][i]=Math.max(box[1][i],q[i])}}}
+  details.push({id,title:D.title,country:D.country,years:D.years,box:box.map(p=>p.map(v=>+v.toFixed(3))),stops:D.snapshots.map(s=>[s.date,s.label])});
+  if(!bad.length)await writeFile(path.join(root,'app/data/details',id+'.json'),JSON.stringify({...D,codes,held:rows.map(r=>D.snapshots.map(s=>codes.indexOf(r[s.date]))),road:[...onRoad],cell,movements:kit.movements,towns,ground}));
+}
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 
 // The situation on 31 December of each year. Later lines in control.csv win over earlier ones
+for(const n of Object.keys(meta.names??{}))need(cells.some(c=>c.n===n),`region.json names: no province "${n}"`);
 const own=(code,d)=>countries[code].own.findLast(([,from])=>from<=d)[0],[first,last]=meta.years;
 const runs=cells.map((c,i)=>{const mine=control.map((r,j)=>[r,j]).filter(([r])=>r.cells.includes(i)),list=[];
   for(let y=first;y<=last;y++){const d=`${y}-12-31`,hit=mine.findLast(([r])=>r.from<=d&&(!r.to||r.to>d)),v=hit?[hit[0].state,hit[0].kind,hit[1]]:[own(c.c,d),'own',-1];
@@ -65,6 +98,6 @@ const runs=cells.map((c,i)=>{const mine=control.map((r,j)=>[r,j]).filter(([r])=>
 const links=[...relations.map(r=>({a:r.side,b:r.other,kind:r.relation,from:+r.from,to:r.to?+r.to:null,confidence:r.confidence,source:r.source,...(r.note&&{note:r.note})})),
   ...conflicts.filter(c=>c.between?.every(linkable)).map(c=>({a:c.between[0],b:c.between[1],kind:'opponent',from:+c.from.slice(0,4),to:c.to?+c.to.slice(0,4):null,conflict:c.id}))];
 const file=arg('out')??path.join(out,'atlas.json');
-await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),runs,control:control.map(({cells,...r})=>r),conflicts,links}));
-console.log(`${region}: ${cells.length} cells, ${control.length} control records, ${links.length} links, ${conflicts.length} conflicts`);
+await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),details,runs,control:control.map(({cells,...r})=>r),conflicts,links}));
+console.log(`${region}: ${cells.length} cells, ${control.length} control records, ${links.length} links, ${conflicts.length} conflicts, ${details.length} detail map${details.length===1?'':'s'}`);
 }

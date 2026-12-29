@@ -11,10 +11,10 @@
 <link rel="stylesheet" href="vendor/inter.css">
 <link rel="stylesheet" href="atlas.css">
 <link rel="stylesheet" href="pwa/install.css">
-<script>/* Links to the old Lebanon map keep working */if(/^#[a-z]/.test(location.hash))location.replace('lebanon/index.html'+location.hash)</script>
 <script src="vendor/d3.min.js" defer></script>
 <script src="vendor/topojson.min.js" defer></script>
 <script src="pwa/pwa.js" defer></script>
+<script src="flow.js" defer></script>
 <script src="atlas.js" defer></script>
 </head><body>
 <h1 class="sr">Conflicts in the Middle East and North Africa, year by year</h1>
@@ -27,6 +27,7 @@
 <section id="install" class="note" aria-labelledby="inT" hidden><img src="pwa/icon.svg" alt="" width="40" height="40"><div><b id="inT">Install the app</b><p id="inP">Full screen, works offline</p></div><button id="inGo" class="go">Install</button><button id="inX" class="ib" aria-label="Not now"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></section>
 <section id="sheet" role="dialog" aria-labelledby="shT" tabindex="-1" hidden><button id="x" class="ib" aria-label="Close"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><div id="shHead"></div><div id="shBody"></div></section>
 <nav id="bar" aria-label="Timeline">
+<button id="more" hidden></button>
 <button id="date" aria-expanded="false" aria-label="About this year"><small><span id="what">Loading map…</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></small><b id="when" aria-live="polite"></b></button>
 <button id="prev" class="ib" aria-label="Previous year"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span></button>
 <div id="track"><div id="ruler" role="slider" tabindex="0" aria-label="Year"><div id="years"></div></div><i id="needle" aria-hidden="true"></i></div>

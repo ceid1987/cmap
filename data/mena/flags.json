@@ -193,6 +193,10 @@
    "red",
    "white"
   ],
+  "un.svg": [
+   "light blue",
+   "white"
+  ],
   "us.svg": [
    "blue",
    "red",
@@ -266,6 +270,11 @@
    "yellow",
    "green",
    "red",
+   "white"
+  ],
+  "lebanese-forces.webp": [
+   "red",
+   "green",
    "white"
   ],
   "ly-green.webp": [
