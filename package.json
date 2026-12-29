@@ -12,7 +12,8 @@
     "build:lebanon": "bash pipeline/lebanon/build.sh",
     "test": "npm run build && node --test tests/*.test.mjs",
     "atlas": "node scripts/build-atlas.mjs",
-    "build:drafts": "npm run kit && node scripts/build-atlas.mjs --drafts && node scripts/build-site.mjs"
+    "build:drafts": "npm run kit && node scripts/build-atlas.mjs --drafts && node scripts/build-site.mjs",
+    "build:preview": "npm run build:drafts && node scripts/build-preview.mjs"
   },
   "devDependencies": {
     "d3": "7.9.0",

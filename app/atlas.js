@@ -190,12 +190,16 @@ const VIEW={
     return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p>${c.status==='draft'?'<p><span class="tag">Draft, waiting for approval</span></p>':''}<p><b>${esc(c.sides)}</b></p>${who.length?`<div class="sides">${who.map((s,i)=>`<span><i style="background:${fills(c)[i]}"></i>${c.victims?'Victims: ':''}${esc(S[s].name)}</span>`).join('')}</div>`:''}<p>${esc(c.summary)}</p>${c.detail?`<a class="go2" href="${esc(c.detail)}">Open the detailed map</a>`:''}<p class="dim">${checked(c.confidence)}. Source: <a href="${wiki(c.source)}">${esc(c.source)}</a></p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}`}
 };
 function show(kind,id,keep){
-  const s=$('sheet'),b=$('shBody'),top=b.scrollTop;open={kind,id};sel=kind==='area'?id:null;b.innerHTML=VIEW[kind](id);s.hidden=false;b.scrollTop=keep?top:0;if(!keep)s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',kind==='year');later();
+  const s=$('sheet'),b=$('shBody'),top=b.scrollTop;open={kind,id};sel=kind==='area'?id:null;b.innerHTML=VIEW[kind](id);s.hidden=false;b.scrollTop=keep?top:0;if(!keep)s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',kind==='year');later();dispatchEvent(new CustomEvent('atlas:panel',{detail:open}));
 }
 function list(cs){open=null;sel=null;const s=$('sheet');$('shBody').innerHTML=`<h2 id="shT">${cs.length} conflicts here</h2>${cs.map(cRow).join('')}`;$('shBody').scrollTop=0;s.hidden=false;s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',false);later()}
 function hide(){$('sheet').hidden=true;open=sel=null;$('date').setAttribute('aria-expanded',false);later()}
 $('x').onclick=hide;$('date').onclick=()=>open?.kind==='year'?hide():show('year');
-$('shBody').onclick=e=>{const b=e.target.closest('button.row');if(!b)return;if(b.dataset.c){const c=A.conflicts.find(c=>c.id===b.dataset.c);show('conflict',c.id);fly(c.at)}else if(b.dataset.y)go(+b.dataset.y)};
+$('shBody').onclick=e=>{const b=e.target.closest('button.row');if(!b)return;if(b.dataset.c){openConflict(b.dataset.c)}else if(b.dataset.y)go(+b.dataset.y)};
+
+// Opens a conflict from anywhere, moving to a year in which it was under way
+function openConflict(id){const c=A.conflicts.find(c=>c.id===id),a=yr(c.from),b=c.to?yr(c.to):Y1;if(year<a||year>b)go(a);show('conflict',id);fly(c.at)}
+window.atlas={conflicts:A.conflicts,open:openConflict};
 
 // ---- Legend: only what is on the map this year
 let leg=false;
