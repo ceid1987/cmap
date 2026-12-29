@@ -3,6 +3,7 @@ raw/
 build/
 dist/
 app/kit/
+app/data/regions.json
 app/data/*/atlas.json
 __pycache__/
 .DS_Store

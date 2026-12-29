@@ -9,7 +9,7 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - `npm run dev`: serve the prototype on http://localhost:8080
 - `npm test`: build, then smoke and PWA tests
 - `npm run build`: copy `app/` to `dist/` and add the service worker. `npm run preview` also serves it on http://localhost:8081
-- `npm run atlas`: check `data/mena/` and compile it, approved conflicts only. `npm run build:drafts` builds the site with drafts, for previews
+- `npm run atlas`: check every region in `data/` and compile it
 - `npm run icons`: redraw the app icons from the kit
 - `pip install -r requirements.txt && npm run sources && npm run build:lebanon`: rebuild the Lebanon data into `build/` and compare it with `app/`
 
@@ -32,7 +32,9 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - Every push to `main` deploys. The repository is public: do not commit the ignored reference images.
 - Nothing about a specific conflict belongs in engine code. Sides, colours, dates, routes and labels are data.
 - Every historical claim needs a source and a confidence level. Never invent a date, place, casualty figure or holder. If it is unknown, record it as unknown.
-- Carl approves each conflict before it goes live: new ones start as `"status": "draft"`. Work on a branch, not on `main`.
+- No approval step per conflict (Carl, December 2026): a cited source is enough. Every conflict, control record and link must name one. Work on a branch, not on `main`.
+- Regions are data. A folder in `data/` with a `region.json` is a region, and the map code must work for any of them: no names, dates, places or sides in `app/atlas.js`. A test checks this.
+- Links between sides are in `relations.csv`: `backs` (the side gives the other money, arms or troops), `ally` or `opponent`, by year. Conflicts between two sides become opponent links by themselves. Check with `pipeline/mena/check_relations.py`.
 - Keep neutral. Show disputed names, borders and claims as disputed. No party emblems.
 - Panels have no box: a strong vignette darkens the map behind them, like the legend. Buttons are frosted glass (`--glass`, `--glass-on` in `app/atlas.css`).
 - Year by year map: tap selects a region, double tap the country, press and hold all land of the same holder. The panel offers the same three levels as buttons.

@@ -1,7 +1,7 @@
 # Proposed architecture
 
 ## Decided so far
-- Carl approves each conflict before it goes live (December 2026).
+- Conflicts go live without separate approval. Each one must cite its source (December 2026).
 - First region: Middle East and North Africa, 1900 to today, scrolled year by year.
 - Data files in Git, no database. Plain HTML and JavaScript, static hosting.
 - A year shows the situation on 31 December. Control is recorded per modern province, and split only where an old border needs it.

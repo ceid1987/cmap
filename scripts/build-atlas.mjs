@@ -1,27 +1,38 @@
 // Checks data/<region>/ and compiles it into app/data/<region>/atlas.json, which the map loads.
-// Conflicts still marked "draft" are left out unless --drafts is given.
+// Every folder in data/ with a region.json is a region. app/data/regions.json lists them, the first one opens by default.
+// Usage: node scripts/build-atlas.mjs [--region=mena] [--out=file.json]
 import {readFile,readdir,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 
-const root=path.resolve(import.meta.dirname,'..'),region='mena',src=path.join(root,'data',region),out=path.join(root,'app/data',region),drafts=process.argv.includes('--drafts');
+const root=path.resolve(import.meta.dirname,'..'),arg=n=>process.argv.find(a=>a.startsWith(`--${n}=`))?.slice(n.length+3);
+const regions=[];for(const d of(await readdir(path.join(root,'data'))).sort())try{regions.push(JSON.parse(await readFile(path.join(root,'data',d,'region.json'),'utf8')))}catch(e){if(e.code!=='ENOENT'&&e.code!=='ENOTDIR')throw e}
+regions.sort((a,b)=>(a.order??99)-(b.order??99));
+await writeFile(path.join(root,'app/data/regions.json'),JSON.stringify(regions.map(({id,title})=>({id,title}))));
+for(const{id}of regions)if(!arg('region')||arg('region')===id)await build(id);
+
+async function build(region){
+const src=path.join(root,'data',region),out=path.join(root,'app/data',region);
 const read=async f=>JSON.parse(await readFile(path.join(src,f),'utf8'));
-function parseCsv(text){
+function parseCsv(text,file){
   const rows=[[]];let cell='',quoted=false;
   for(let i=0;i<text.length;i++){const c=text[i];
     if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=c}
     else if(c==='"')quoted=true;else if(c===','){rows.at(-1).push(cell);cell=''}
     else if(c==='\n'){rows.at(-1).push(cell);cell='';rows.push([])}else if(c!=='\r')cell+=c}
   if(cell||rows.at(-1).length)rows.at(-1).push(cell);
-  const [head,...body]=rows.filter(r=>r.length>1);return body.map((r,i)=>{if(r.length!==head.length)throw new Error(`control.csv line ${i+2}: ${r.length} columns, expected ${head.length}`);return Object.fromEntries(head.map((h,j)=>[h,r[j]]))});
+  const [head,...body]=rows.filter(r=>r.length>1);return body.map((r,i)=>{if(r.length!==head.length)throw new Error(`${file} line ${i+2}: ${r.length} columns, expected ${head.length}`);return Object.fromEntries(head.map((h,j)=>[h,r[j]]))});
 }
 const {states,countries}=await read('states.json'),areas=await read('areas.json'),conflicts=await read('conflicts.json'),meta=await read('region.json'),flags=await read('flags.json');
-const control=parseCsv(await readFile(path.join(src,'control.csv'),'utf8')),cells=JSON.parse(await readFile(path.join(out,'cells.json'),'utf8')).objects.cells.geometries.map(g=>g.properties);
-const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),files=await readdir(path.join(root,'app/flags')),bad=[],need=(ok,m)=>{if(!ok)bad.push(m)};
+const table=async f=>parseCsv(await readFile(path.join(src,f),'utf8'),f),control=await table('control.csv'),relations=await table('relations.csv'),cells=JSON.parse(await readFile(path.join(out,'cells.json'),'utf8')).objects.cells.geometries.map(g=>g.properties);
+const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),files=await readdir(path.join(root,'app/flags')),bad=[],missing=[],need=(ok,m)=>{if(!ok)bad.push(m)};
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)),KINDS=['rule','protectorate','occupied','contested'];
 
 for(const[k,s]of Object.entries(states)){
   for(const c of s.colours??[])need(flags.palette[c],`state ${k}: unknown colour ${c}`);need(s.colours||s.flags,`state ${k}: no colour and no flag`);
-  for(const f of s.flags??[]){const name=files.find(n=>n.replace(/\.\w+$/,'')===f[0]);need(name,`state ${k}: no flag ${f[0]} in app/flags`);if(name){f[0]=name;need(flags.flags[name]?.every(c=>flags.palette[c]),`state ${k}: flag ${name} has no colours in flags.json, run pipeline/mena/build_flags.py`)}}}
+  // A flag that is not downloaded yet must not stop the build: the side shows in a plain colour until then
+  for(const f of s.flags??[]){const name=files.find(n=>n.replace(/\.\w+$/,'')===f[0]);if(!name){missing.push(f[0]);f[0]=null}else{f[0]=name;need(flags.flags[name]?.every(c=>flags.palette[c]),`state ${k}: flag ${name} has no colours in flags.json, run pipeline/mena/build_flags.py`)}}
+  if(s.flags){s.flags=s.flags.filter(f=>f[0]);if(!s.flags.length){delete s.flags;s.colours??=['grey']}}}
+if(missing.length)console.warn(`Not in app/flags yet, shown in a plain colour: ${missing.join(', ')}`);
 
 // Which cells an area name covers: a country code, or a list of "CODE", "CODE/Province" and "CODE/*ending"
 const cover=a=>{
@@ -33,9 +44,15 @@ control.forEach((r,i)=>{r.cells=cover(r.area);const w=`control.csv line ${i+2} (
   need(r.cells?.length,`${w}: unknown area`);need(states[r.state],`${w}: unknown state`);need(KINDS.includes(r.kind),`${w}: unknown kind ${r.kind}`);
   need(isDate(r.from)&&(!r.to||isDate(r.to)&&r.to>r.from),`${w}: bad dates`);need(r.source,`${w}: no source`);need(['high','medium','low'].includes(r.confidence),`${w}: bad confidence`)});
 for(const c of conflicts){const w=`conflict ${c.id}`,[x,y]=c.at;
-  need(c.type in kit.icons,`${w}: no icon ${c.type}`);need(isDate(c.from)&&(!c.to||isDate(c.to)&&c.to>=c.from),`${w}: bad dates`);need(c.source,`${w}: no source`);need(['draft','approved'].includes(c.status),`${w}: bad status`);
-  need(x>-20&&x<66&&y>2&&y<45,`${w}: outside the region`);for(const s of[...(c.between??[]),...(c.victims??[])])need(states[s],`${w}: unknown side ${s}`);need((c.between??[1,2]).length===2,`${w}: "between" needs two sides, leave it out for more`)}
+  need(c.type in kit.icons,`${w}: no icon ${c.type}`);need(isDate(c.from)&&(!c.to||isDate(c.to)&&c.to>=c.from),`${w}: bad dates`);need(c.source,`${w}: no source`);
+  need(x>=meta.bounds[0][0]&&x<=meta.bounds[1][0]&&y>=meta.bounds[0][1]&&y<=meta.bounds[1][1],`${w}: outside the region`);for(const s of[...(c.between??[]),...(c.victims??[])])need(states[s],`${w}: unknown side ${s}`);need((c.between??[1,2]).length===2,`${w}: "between" needs two sides, leave it out for more`)}
 need(new Set(conflicts.map(c=>c.id)).size===conflicts.length,'conflict ids repeat');
+// Links between sides, by year. "backs" goes one way: the side gives the other money, arms or troops
+const LINKS=['backs','ally','opponent'],isYear=y=>/^\d{4}$/.test(y),linkable=s=>states[s]&&!states[s].group;
+for(const[k,s]of Object.entries(states)){need(s.group||s.seat?.length===2,`state ${k}: needs a seat [longitude, latitude], or "group": true for a community`);need(!s.base||countries[s.base],`state ${k}: unknown base ${s.base}`)}
+relations.forEach((r,i)=>{const w=`relations.csv line ${i+2} (${r.side}, ${r.other})`;
+  need(linkable(r.side)&&linkable(r.other)&&r.side!==r.other,`${w}: unknown side, or a community`);need(LINKS.includes(r.relation),`${w}: unknown relation ${r.relation}`);
+  need(isYear(r.from)&&(!r.to||isYear(r.to)&&r.to>=r.from),`${w}: bad years`);need(r.source,`${w}: no source`);need(['high','medium','low'].includes(r.confidence),`${w}: bad confidence`)});
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 
 // The situation on 31 December of each year. Later lines in control.csv win over earlier ones
@@ -44,7 +61,10 @@ const runs=cells.map((c,i)=>{const mine=control.map((r,j)=>[r,j]).filter(([r])=>
   for(let y=first;y<=last;y++){const d=`${y}-12-31`,hit=mine.findLast(([r])=>r.from<=d&&(!r.to||r.to>d)),v=hit?[hit[0].state,hit[0].kind,hit[1]]:[own(c.c,d),'own',-1];
     if(!list.length||String(list.at(-1).slice(1))!==String(v))list.push([y,...v])}
   return list});
-const shown=conflicts.filter(c=>drafts||c.status==='approved');
-const file=process.argv.find(a=>a.startsWith('--out='))?.slice(6)??path.join(out,'atlas.json');
-await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),runs,control:control.map(({cells,...r})=>r),conflicts:shown}));
-console.log(`atlas.json built: ${cells.length} cells, ${control.length} control records, ${shown.length} of ${conflicts.length} conflicts${drafts?' (drafts included)':''}`);
+// Conflicts between two sides are links too, so that a war never has to be entered twice
+const links=[...relations.map(r=>({a:r.side,b:r.other,kind:r.relation,from:+r.from,to:r.to?+r.to:null,confidence:r.confidence,source:r.source,...(r.note&&{note:r.note})})),
+  ...conflicts.filter(c=>c.between?.every(linkable)).map(c=>({a:c.between[0],b:c.between[1],kind:'opponent',from:+c.from.slice(0,4),to:c.to?+c.to.slice(0,4):null,conflict:c.id}))];
+const file=arg('out')??path.join(out,'atlas.json');
+await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),runs,control:control.map(({cells,...r})=>r),conflicts,links}));
+console.log(`${region}: ${cells.length} cells, ${control.length} control records, ${links.length} links, ${conflicts.length} conflicts`);
+}

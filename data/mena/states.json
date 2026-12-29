@@ -1,1042 +1,118 @@
 {
  "states": {
-  "ottoman": {
-   "name": "Ottoman Empire",
-   "home": [
-    "TUR"
-   ],
-   "flags": [
-    [
-     "ottoman",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "britain": {
-   "name": "Britain",
-   "flags": [
-    [
-     "gb",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "france": {
-   "name": "France",
-   "flags": [
-    [
-     "fr",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "italy": {
-   "name": "Italy",
-   "flags": [
-    [
-     "it-kingdom",
-     "1900-01-01"
-    ],
-    [
-     "it",
-     "1946-06-18"
-    ]
-   ]
-  },
-  "spain": {
-   "name": "Spain",
-   "flags": [
-    [
-     "es",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "russia": {
-   "name": "Russia",
-   "flags": [
-    [
-     "ru",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "greece": {
-   "name": "Greece",
-   "flags": [
-    [
-     "gr-old",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "allies": {
-   "name": "Allied powers",
-   "colours": [
-    "white"
-   ]
-  },
-  "axis": {
-   "name": "Germany and Italy",
-   "flags": [
-    [
-     "it-kingdom",
-     "1940-01-01"
-    ]
-   ]
-  },
-  "coalition": {
-   "name": "US-led coalition",
-   "flags": [
-    [
-     "us",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "israel": {
-   "name": "Israel",
-   "home": [
-    "ISR"
-   ],
-   "flags": [
-    [
-     "il",
-     "1948-05-14"
-    ]
-   ]
-  },
-  "jordan": {
-   "name": "Jordan",
-   "home": [
-    "JOR"
-   ],
-   "flags": [
-    [
-     "jo",
-     "1946-05-25"
-    ]
-   ]
-  },
-  "egypt": {
-   "name": "Egypt",
-   "home": [
-    "EGY"
-   ],
-   "flags": [
-    [
-     "eg-kingdom",
-     "1922-02-28"
-    ],
-    [
-     "uar",
-     "1958-02-22"
-    ],
-    [
-     "eg",
-     "1972-01-01"
-    ]
-   ]
-  },
-  "iraq": {
-   "name": "Iraq",
-   "home": [
-    "IRQ"
-   ],
-   "flags": [
-    [
-     "iq-kingdom",
-     "1924-01-01"
-    ],
-    [
-     "iq-1959",
-     "1959-07-14"
-    ],
-    [
-     "iq-1963",
-     "1963-07-31"
-    ],
-    [
-     "iq-1991",
-     "1991-01-14"
-    ],
-    [
-     "iq",
-     "2008-01-22"
-    ]
-   ]
-  },
-  "syria": {
-   "name": "Syria",
-   "home": [
-    "SYR"
-   ],
-   "flags": [
-    [
-     "sy-independence",
-     "1946-04-17"
-    ],
-    [
-     "uar",
-     "1958-02-22"
-    ],
-    [
-     "sy-independence",
-     "1961-09-28"
-    ],
-    [
-     "iq-1963",
-     "1963-03-08"
-    ],
-    [
-     "uar",
-     "1980-03-30"
-    ],
-    [
-     "sy",
-     "2024-12-08"
-    ]
-   ]
-  },
-  "turkey": {
-   "name": "Turkey",
-   "home": [
-    "TUR"
-   ],
-   "flags": [
-    [
-     "tr",
-     "1923-10-29"
-    ]
-   ]
-  },
-  "morocco": {
-   "name": "Morocco",
-   "home": [
-    "MAR"
-   ],
-   "flags": [
-    [
-     "ma-red",
-     "1900-01-01"
-    ],
-    [
-     "ma",
-     "1915-11-17"
-    ]
-   ]
-  },
-  "mauritania": {
-   "name": "Mauritania",
-   "flags": [
-    [
-     "mr-1959",
-     "1959-04-01"
-    ]
-   ]
-  },
-  "polisario": {
-   "name": "Polisario Front (Sahrawi Republic)",
-   "flags": [
-    [
-     "sahrawi",
-     "1976-02-27"
-    ]
-   ]
-  },
-  "sudan": {
-   "name": "Sudan",
-   "home": [
-    "SDN",
-    "SDS"
-   ],
-   "flags": [
-    [
-     "sd-1956",
-     "1956-01-01"
-    ],
-    [
-     "sd",
-     "1970-05-20"
-    ]
-   ]
-  },
-  "darfur": {
-   "name": "Sultanate of Darfur",
-   "colours": [
-    "green"
-   ]
-  },
-  "rif": {
-   "name": "Republic of the Rif",
-   "flags": [
-    [
-     "rif",
-     "1921-09-18"
-    ]
-   ]
-  },
-  "arab-kingdom": {
-   "name": "Faisal's Arab government",
-   "flags": [
-    [
-     "hejaz",
-     "1918-01-01"
-    ]
-   ]
-  },
-  "hejaz": {
-   "name": "Kingdom of Hejaz",
-   "flags": [
-    [
-     "hejaz",
-     "1916-06-10"
-    ]
-   ]
-  },
-  "rashid": {
-   "name": "Rashidi emirate of Ha'il",
-   "flags": [
-    [
-     "hail",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "idrisid": {
-   "name": "Idrisid emirate of Asir",
-   "flags": [
-    [
-     "asir",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "north-yemen": {
-   "name": "North Yemen",
-   "home": [
-    "YEM"
-   ],
-   "flags": [
-    [
-     "ye-kingdom",
-     "1927-01-01"
-    ],
-    [
-     "ye-north",
-     "1962-09-26"
-    ]
-   ]
-  },
-  "south-yemen": {
-   "name": "South Yemen",
-   "home": [
-    "YEM"
-   ],
-   "flags": [
-    [
-     "ye-south",
-     "1967-11-30"
-    ]
-   ]
-  },
-  "imamate": {
-   "name": "Imamate of Oman",
-   "flags": [
-    [
-     "oman-imamate",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "dhofar-rebels": {
-   "name": "Dhofar rebels",
-   "flags": [
-    [
-     "dhofar-front",
-     "1965-06-09"
-    ],
-    [
-     "pflo",
-     "1974-08-01"
-    ]
-   ]
-  },
-  "azerbaijan-gov": {
-   "name": "Azerbaijan People's Government, Soviet-backed",
-   "flags": [
-    [
-     "azerbaijan-1945",
-     "1945-12-12"
-    ]
-   ]
-  },
-  "hatay": {
-   "name": "Hatay State",
-   "flags": [
-    [
-     "hatay",
-     "1938-09-07"
-    ]
-   ]
-  },
-  "armenia": {
-   "name": "Armenia",
-   "flags": [
-    [
-     "armenia-1918",
-     "1918-05-28"
-    ]
-   ]
-  },
-  "palestine": {
-   "name": "Palestinian Authority",
-   "home": [
-    "PSX"
-   ],
-   "flags": [
-    [
-     "ps",
-     "1994-05-04"
-    ]
-   ]
-  },
-  "hamas": {
-   "name": "Hamas",
-   "flags": [
-    [
-     "hamas",
-     "1987-12-01"
-    ]
-   ]
-  },
-  "kurdistan": {
-   "name": "Kurdish self-rule",
-   "flags": [
-    [
-     "kurdistan",
-     "1991-01-01"
-    ]
-   ]
-  },
-  "sdf": {
-   "name": "Kurdish-led SDF",
-   "flags": [
-    [
-     "sdf",
-     "2013-01-01"
-    ]
-   ]
-  },
-  "is": {
-   "name": "Islamic State",
-   "colours": [
-    "grey"
-   ],
-   "flags": [
-    [
-     "islamic-state",
-     "2013-01-01"
-    ]
-   ]
-  },
-  "opposition": {
-   "name": "Syrian opposition groups",
-   "flags": [
-    [
-     "sy",
-     "2011-01-01"
-    ]
-   ]
-  },
-  "haftar": {
-   "name": "Eastern government and Haftar's army",
-   "flags": [
-    [
-     "haftar",
-     "2014-01-01"
-    ]
-   ]
-  },
-  "houthi": {
-   "name": "Houthis",
-   "flags": [
-    [
-     "houthi",
-     "2004-01-01"
-    ]
-   ]
-  },
-  "stc": {
-   "name": "Southern Transitional Council",
-   "flags": [
-    [
-     "ye-south",
-     "2017-05-11"
-    ]
-   ]
-  },
-  "rsf": {
-   "name": "Rapid Support Forces",
-   "flags": [
-    [
-     "rsf",
-     "2013-08-01"
-    ]
-   ]
-  },
-  "none": {
-   "name": "Local tribes, no state in control",
-   "colours": [
-    "grey"
-   ]
-  },
-  "algeria": {
-   "name": "Algeria",
-   "home": [
-    "DZA"
-   ],
-   "flags": [
-    [
-     "dz",
-     "1962-07-05"
-    ]
-   ]
-  },
-  "tunisia": {
-   "name": "Tunisia",
-   "home": [
-    "TUN"
-   ],
-   "flags": [
-    [
-     "tn",
-     "1956-03-20"
-    ]
-   ]
-  },
-  "libya": {
-   "name": "Libya",
-   "home": [
-    "LBY"
-   ],
-   "flags": [
-    [
-     "ly",
-     "1951-12-24"
-    ],
-    [
-     "ly-1969",
-     "1969-09-01"
-    ],
-    [
-     "ly-green",
-     "1977-11-19"
-    ],
-    [
-     "ly",
-     "2011-08-23"
-    ]
-   ]
-  },
-  "south-sudan": {
-   "name": "South Sudan",
-   "home": [
-    "SDS"
-   ],
-   "flags": [
-    [
-     "ss",
-     "2011-07-09"
-    ]
-   ]
-  },
-  "lebanon": {
-   "name": "Lebanon",
-   "home": [
-    "LBN"
-   ],
-   "flags": [
-    [
-     "lb",
-     "1943-11-22"
-    ]
-   ]
-  },
-  "iran": {
-   "name": "Iran",
-   "home": [
-    "IRN"
-   ],
-   "flags": [
-    [
-     "ir-1907",
-     "1900-01-01"
-    ],
-    [
-     "ir",
-     "1980-07-29"
-    ]
-   ]
-  },
-  "cyprus": {
-   "name": "Cyprus",
-   "home": [
-    "CYP"
-   ],
-   "flags": [
-    [
-     "cy",
-     "1960-08-16"
-    ]
-   ]
-  },
-  "saudi": {
-   "name": "Saudi Arabia",
-   "home": [
-    "SAU"
-   ],
-   "flags": [
-    [
-     "sa",
-     "1902-01-15"
-    ]
-   ]
-  },
-  "yemen": {
-   "name": "Yemen",
-   "home": [
-    "YEM"
-   ],
-   "flags": [
-    [
-     "ye",
-     "1990-05-22"
-    ]
-   ]
-  },
-  "oman": {
-   "name": "Oman",
-   "home": [
-    "OMN"
-   ],
-   "flags": [
-    [
-     "om-red",
-     "1900-01-01"
-    ],
-    [
-     "om",
-     "1970-12-17"
-    ]
-   ]
-  },
-  "uae": {
-   "name": "United Arab Emirates",
-   "home": [
-    "ARE"
-   ],
-   "flags": [
-    [
-     "ae",
-     "1971-12-02"
-    ]
-   ]
-  },
-  "qatar": {
-   "name": "Qatar",
-   "home": [
-    "QAT"
-   ],
-   "flags": [
-    [
-     "qa",
-     "1971-09-03"
-    ]
-   ]
-  },
-  "bahrain": {
-   "name": "Bahrain",
-   "home": [
-    "BHR"
-   ],
-   "flags": [
-    [
-     "bh",
-     "1971-08-15"
-    ]
-   ]
-  },
-  "kuwait": {
-   "name": "Kuwait",
-   "home": [
-    "KWT"
-   ],
-   "flags": [
-    [
-     "kw",
-     "1961-09-07"
-    ]
-   ]
-  },
-  "usa": {
-   "name": "United States",
-   "flags": [
-    [
-     "us",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "people": {
-   "name": "Protesters and rebels",
-   "colours": [
-    "white"
-   ]
-  },
-  "palestinians": {
-   "name": "Palestinians",
-   "colours": [
-    "green",
-    "red"
-   ]
-  },
-  "jewish": {
-   "name": "Jewish community",
-   "colours": [
-    "blue"
-   ]
-  },
-  "armenians": {
-   "name": "Armenians",
-   "colours": [
-    "orange",
-    "blue"
-   ]
-  },
-  "assyrians": {
-   "name": "Assyrians",
-   "colours": [
-    "light blue"
-   ]
-  },
-  "kurds": {
-   "name": "Kurds",
-   "colours": [
-    "yellow",
-    "green"
-   ]
-  },
-  "yazidis": {
-   "name": "Yazidis",
-   "colours": [
-    "white"
-   ]
-  },
-  "turkish-cypriots": {
-   "name": "Turkish Cypriots",
-   "colours": [
-    "red"
-   ]
-  },
-  "greek-cypriots": {
-   "name": "Greek Cypriots",
-   "colours": [
-    "blue",
-    "white"
-   ]
-  },
-  "algerians": {
-   "name": "Algerians",
-   "colours": [
-    "green"
-   ]
-  },
-  "senussi": {
-   "name": "Senussi order",
-   "colours": [
-    "green",
-    "white"
-   ]
-  },
-  "islamists": {
-   "name": "Islamist groups",
-   "colours": [
-    "grey"
-   ]
-  },
-  "hezbollah": {
-   "name": "Hezbollah",
-   "colours": [
-    "yellow",
-    "green"
-   ]
-  },
-  "jewish-forces": {
-   "name": "Zionist forces",
-   "colours": [
-    "blue"
-   ]
-  },
-  "spla": {
-   "name": "Southern Sudanese rebels",
-   "colours": [
-    "light blue",
-    "green"
-   ]
-  },
-  "pkk": {
-   "name": "PKK",
-   "colours": [
-    "yellow",
-    "green"
-   ]
-  },
-  "fatah": {
-   "name": "Fatah",
-   "colours": [
-    "yellow"
-   ]
-  },
-  "soviet": {
-   "name": "Soviet Union",
-   "flags": [
-    [
-     "soviet",
-     "1923-01-01"
-    ]
-   ]
-  },
-  "northern-cyprus": {
-   "name": "Northern Cyprus, backed by Turkey",
-   "flags": [
-    [
-     "northern-cyprus",
-     "1984-03-07"
-    ]
-   ]
-  }
+  "ottoman": {"name": "Ottoman Empire", "home": ["TUR"], "flags": [["ottoman", "1900-01-01"]], "seat": [28.97, 41.02]},
+  "britain": {"name": "Britain", "flags": [["gb", "1900-01-01"]], "seat": [-0.12, 51.5]},
+  "france": {"name": "France", "flags": [["fr", "1900-01-01"]], "seat": [2.35, 48.86]},
+  "italy": {"name": "Italy", "flags": [["it-kingdom", "1900-01-01"], ["it", "1946-06-18"]], "seat": [12.5, 41.9]},
+  "spain": {"name": "Spain", "flags": [["es", "1900-01-01"]], "seat": [-3.7, 40.42]},
+  "russia": {"name": "Russia", "flags": [["ru", "1900-01-01"]], "seat": [37.6, 55.75]},
+  "greece": {"name": "Greece", "flags": [["gr-old", "1900-01-01"]], "seat": [23.73, 37.98]},
+  "allies": {"name": "Allied powers", "colours": ["white"], "seat": [-0.12, 51.5]},
+  "axis": {"name": "Germany and Italy", "flags": [["it-kingdom", "1940-01-01"]], "seat": [13.4, 52.5]},
+  "coalition": {"name": "US-led coalition", "flags": [["us", "1900-01-01"]], "seat": [-77, 38.9]},
+  "israel": {"name": "Israel", "home": ["ISR"], "flags": [["il", "1948-05-14"]], "seat": [34.8, 31.9]},
+  "jordan": {"name": "Jordan", "home": ["JOR"], "flags": [["jo", "1946-05-25"]], "seat": [36.3, 31.6]},
+  "egypt": {"name": "Egypt", "home": ["EGY"], "flags": [["eg-kingdom", "1922-02-28"], ["uar", "1958-02-22"], ["eg", "1972-01-01"]], "seat": [31.24, 30.05]},
+  "iraq": {"name": "Iraq", "home": ["IRQ"], "flags": [["iq-kingdom", "1924-01-01"], ["iq-1959", "1959-07-14"], ["iq-1963", "1963-07-31"], ["iq-1991", "1991-01-14"], ["iq", "2008-01-22"]], "seat": [44.4, 33.3]},
+  "syria": {"name": "Syria", "home": ["SYR"], "flags": [["sy-independence", "1946-04-17"], ["uar", "1958-02-22"], ["sy-independence", "1961-09-28"], ["iq-1963", "1963-03-08"], ["uar", "1980-03-30"], ["sy", "2024-12-08"]], "seat": [36.9, 34.3]},
+  "turkey": {"name": "Turkey", "home": ["TUR"], "flags": [["tr", "1923-10-29"]], "seat": [32.86, 39.93]},
+  "morocco": {"name": "Morocco", "home": ["MAR"], "flags": [["ma-red", "1900-01-01"], ["ma", "1915-11-17"]], "seat": [-6.84, 33.6]},
+  "mauritania": {"name": "Mauritania", "flags": [["mr-1959", "1959-04-01"]], "seat": [-15.95, 18.1]},
+  "polisario": {"name": "Polisario Front (Sahrawi Republic)", "flags": [["sahrawi", "1976-02-27"]], "seat": [-8.1, 27.3], "base": "ESH"},
+  "sudan": {"name": "Sudan", "home": ["SDN", "SDS"], "flags": [["sd-1956", "1956-01-01"], ["sd", "1970-05-20"]], "seat": [32.55, 15.6]},
+  "darfur": {"name": "Sultanate of Darfur", "colours": ["green"], "seat": [25.35, 13.63]},
+  "rif": {"name": "Republic of the Rif", "flags": [["rif", "1921-09-18"]], "seat": [-3.93, 35.2], "base": "MAR"},
+  "arab-kingdom": {"name": "Faisal's Arab government", "flags": [["hejaz", "1918-01-01"]], "seat": [36.3, 33.5]},
+  "hejaz": {"name": "Kingdom of Hejaz", "flags": [["hejaz", "1916-06-10"]], "seat": [39.83, 21.42]},
+  "rashid": {"name": "Rashidi emirate of Ha'il", "flags": [["hail", "1900-01-01"]], "seat": [41.7, 27.5]},
+  "idrisid": {"name": "Idrisid emirate of Asir", "flags": [["asir", "1900-01-01"]], "seat": [42.7, 17.15]},
+  "north-yemen": {"name": "North Yemen", "home": ["YEM"], "flags": [["ye-kingdom", "1927-01-01"], ["ye-north", "1962-09-26"]], "seat": [44.2, 15.37]},
+  "south-yemen": {"name": "South Yemen", "home": ["YEM"], "flags": [["ye-south", "1967-11-30"]], "seat": [45.03, 12.9]},
+  "imamate": {"name": "Imamate of Oman", "flags": [["oman-imamate", "1900-01-01"]], "seat": [57.53, 22.93], "base": "OMN"},
+  "dhofar-rebels": {"name": "Dhofar rebels", "flags": [["dhofar-front", "1965-06-09"], ["pflo", "1974-08-01"]], "seat": [54.0, 17.1], "base": "OMN"},
+  "azerbaijan-gov": {"name": "Azerbaijan People's Government", "flags": [["azerbaijan-1945", "1945-12-12"]], "seat": [46.29, 38.08]},
+  "hatay": {"name": "Hatay State", "flags": [["hatay", "1938-09-07"]], "seat": [36.2, 36.2]},
+  "armenia": {"name": "Armenia", "flags": [["armenia-1918", "1918-05-28"]], "seat": [44.5, 40.18]},
+  "palestine": {"name": "Palestinian Authority", "home": ["PSX"], "flags": [["ps", "1994-05-04"]], "seat": [35.2, 31.9]},
+  "hamas": {"name": "Hamas", "flags": [["hamas", "1987-12-01"]], "seat": [34.45, 31.45], "base": "PSX"},
+  "kurdistan": {"name": "Iraqi Kurdish forces", "flags": [["kurdistan", "1991-01-01"]], "seat": [44.0, 36.2], "base": "IRQ"},
+  "sdf": {"name": "Kurdish-led SDF", "flags": [["sdf", "2013-01-01"]], "seat": [40.75, 36.5], "base": "SYR"},
+  "is": {"name": "Islamic State", "colours": ["grey"], "flags": [["islamic-state", "2013-01-01"]], "seat": [39.0, 35.95], "base": "SYR"},
+  "opposition": {"name": "Syrian opposition groups", "flags": [["sy", "2011-01-01"]], "seat": [36.63, 35.93], "base": "SYR"},
+  "haftar": {"name": "Eastern government and Haftar's army", "flags": [["haftar", "2014-01-01"]], "seat": [20.07, 32.1], "base": "LBY"},
+  "houthi": {"name": "Houthis", "flags": [["houthi", "2004-01-01"]], "seat": [43.9, 16.4], "base": "YEM"},
+  "stc": {"name": "Southern Transitional Council", "flags": [["ye-south", "2017-05-11"]], "seat": [45.03, 12.9], "base": "YEM"},
+  "rsf": {"name": "Rapid Support Forces", "flags": [["rsf", "2013-08-01"]], "seat": [25.0, 12.9], "base": "SDN"},
+  "none": {"name": "Local tribes, no state in control", "colours": ["grey"], "group": true},
+  "algeria": {"name": "Algeria", "home": ["DZA"], "flags": [["dz", "1962-07-05"]], "seat": [3.06, 36.6]},
+  "tunisia": {"name": "Tunisia", "home": ["TUN"], "flags": [["tn", "1956-03-20"]], "seat": [10.18, 36.8]},
+  "libya": {"name": "Libya", "home": ["LBY"], "flags": [["ly", "1951-12-24"], ["ly-1969", "1969-09-01"], ["ly-green", "1977-11-19"], ["ly", "2011-08-23"]], "seat": [13.19, 32.7]},
+  "south-sudan": {"name": "South Sudan", "home": ["SDS"], "flags": [["ss", "2011-07-09"]], "seat": [31.6, 4.85]},
+  "lebanon": {"name": "Lebanon", "home": ["LBN"], "flags": [["lb", "1943-11-22"]], "seat": [35.6, 33.95]},
+  "iran": {"name": "Iran", "home": ["IRN"], "flags": [["ir-1907", "1900-01-01"], ["ir", "1980-07-29"]], "seat": [51.39, 35.69]},
+  "cyprus": {"name": "Cyprus", "home": ["CYP"], "flags": [["cy", "1960-08-16"]], "seat": [33.1, 34.95]},
+  "saudi": {"name": "Saudi Arabia", "home": ["SAU"], "flags": [["sa", "1902-01-15"]], "seat": [46.7, 24.7]},
+  "yemen": {"name": "Yemen", "home": ["YEM"], "flags": [["ye", "1990-05-22"]], "seat": [45.6, 15.1]},
+  "oman": {"name": "Oman", "home": ["OMN"], "flags": [["om-red", "1900-01-01"], ["om", "1970-12-17"]], "seat": [58.0, 23.3]},
+  "uae": {"name": "United Arab Emirates", "home": ["ARE"], "flags": [["ae", "1971-12-02"]], "seat": [54.4, 24.3]},
+  "qatar": {"name": "Qatar", "home": ["QAT"], "flags": [["qa", "1971-09-03"]], "seat": [51.5, 25.3]},
+  "bahrain": {"name": "Bahrain", "home": ["BHR"], "flags": [["bh", "1971-08-15"]], "seat": [50.55, 26.1]},
+  "kuwait": {"name": "Kuwait", "home": ["KWT"], "flags": [["kw", "1961-09-07"]], "seat": [47.8, 29.35]},
+  "usa": {"name": "United States", "flags": [["us", "1900-01-01"]], "seat": [-77, 38.9]},
+  "people": {"name": "Protesters and rebels", "colours": ["white"], "group": true},
+  "palestinians": {"name": "Palestinians", "colours": ["green", "red"], "group": true},
+  "jewish": {"name": "Jewish community", "colours": ["blue"], "group": true},
+  "armenians": {"name": "Armenians", "colours": ["orange", "blue"], "group": true},
+  "assyrians": {"name": "Assyrians", "colours": ["light blue"], "group": true},
+  "kurds": {"name": "Kurds", "colours": ["yellow", "green"], "group": true},
+  "yazidis": {"name": "Yazidis", "colours": ["white"], "group": true},
+  "turkish-cypriots": {"name": "Turkish Cypriots", "colours": ["red"], "group": true},
+  "greek-cypriots": {"name": "Greek Cypriots", "colours": ["blue", "white"], "group": true},
+  "algerians": {"name": "Algerians", "colours": ["green"], "group": true},
+  "senussi": {"name": "Senussi order", "flags": [["senussi", "1900-01-01"]], "seat": [23.5, 24.8], "base": "LBY"},
+  "islamists": {"name": "Islamist groups", "colours": ["grey"], "group": true},
+  "hezbollah": {"name": "Hezbollah", "flags": [["hezbollah", "1982-01-01"]], "seat": [35.75, 33.45], "base": "LBN"},
+  "jewish-forces": {"name": "Zionist forces", "flags": [["il", "1900-01-01"]], "seat": [34.8, 32.05], "base": "ISR"},
+  "spla": {"name": "Southern Sudanese rebels", "flags": [["spla", "1955-01-01"]], "seat": [31.6, 6.5], "base": "SDS"},
+  "pkk": {"name": "PKK", "flags": [["pkk", "1978-11-27"]], "seat": [42.6, 37.4], "base": "TUR"},
+  "fatah": {"name": "PLO, led by Fatah", "flags": [["ps", "1964-05-28"]], "seat": [35.2, 31.9], "base": "PSX"},
+  "soviet": {"name": "Soviet Union", "flags": [["soviet", "1923-01-01"]], "seat": [37.6, 55.75]},
+  "northern-cyprus": {"name": "Northern Cyprus", "flags": [["northern-cyprus", "1984-03-07"]], "seat": [33.4, 35.3]},
+  "germany": {"name": "German Empire", "seat": [13.4, 52.5], "flags": [["de-empire", "1900-01-01"]]},
+  "fln": {"name": "Algerian FLN", "base": "DZA", "flags": [["dz", "1954-11-01"]], "seat": [4.5, 35.9]},
+  "lebanese-forces": {"name": "Lebanese Forces and Phalangists", "base": "LBN", "colours": ["blue", "green"], "flags": [["lebanese-forces", "1975-01-01"]], "seat": [35.65, 34.15]},
+  "sla": {"name": "South Lebanon Army", "base": "LBN", "seat": [35.55, 33.3], "colours": ["light blue"]},
+  "amal": {"name": "Amal Movement", "base": "LBN", "flags": [["amal", "1974-01-01"]], "seat": [35.3, 33.3]},
+  "pij": {"name": "Palestinian Islamic Jihad", "base": "PSX", "colours": ["yellow"], "seat": [34.35, 31.3]},
+  "pmf": {"name": "Iran-aligned Iraqi militias (PMF)", "base": "IRQ", "flags": [["pmf", "2014-06-15"]], "seat": [45.2, 32.5]},
+  "mek": {"name": "People's Mojahedin of Iran (MEK)", "base": "IRN", "flags": [["mek", "1965-01-01"]], "seat": [47.0, 33.2]},
+  "al-qaeda": {"name": "Al-Qaeda", "base": "YEM", "colours": ["grey"], "flags": [["al-qaeda", "1988-08-11"]], "seat": [47.5, 14.9]},
+  "darfur-rebels": {"name": "Darfur rebel groups", "base": "SDN", "flags": [["darfur-rebels", "2003-02-01"]], "seat": [24.3, 14.6]}
  },
  "countries": {
-  "MAR": {
-   "name": "Morocco",
-   "own": [
-    [
-     "morocco",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "DZA": {
-   "name": "Algeria",
-   "own": [
-    [
-     "algeria",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "TUN": {
-   "name": "Tunisia",
-   "own": [
-    [
-     "tunisia",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "LBY": {
-   "name": "Libya",
-   "own": [
-    [
-     "libya",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "EGY": {
-   "name": "Egypt",
-   "own": [
-    [
-     "egypt",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "SDN": {
-   "name": "Sudan",
-   "own": [
-    [
-     "sudan",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "SDS": {
-   "name": "South Sudan",
-   "own": [
-    [
-     "south-sudan",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "ISR": {
-   "name": "Israel",
-   "own": [
-    [
-     "israel",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "PSX": {
-   "name": "Palestinian territories",
-   "own": [
-    [
-     "palestine",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "JOR": {
-   "name": "Jordan",
-   "own": [
-    [
-     "jordan",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "LBN": {
-   "name": "Lebanon",
-   "own": [
-    [
-     "lebanon",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "SYR": {
-   "name": "Syria",
-   "own": [
-    [
-     "syria",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "IRQ": {
-   "name": "Iraq",
-   "own": [
-    [
-     "iraq",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "IRN": {
-   "name": "Iran",
-   "own": [
-    [
-     "iran",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "CYP": {
-   "name": "Cyprus",
-   "own": [
-    [
-     "cyprus",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "SAU": {
-   "name": "Saudi Arabia",
-   "own": [
-    [
-     "saudi",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "YEM": {
-   "name": "Yemen",
-   "own": [
-    [
-     "yemen",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "OMN": {
-   "name": "Oman",
-   "own": [
-    [
-     "oman",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "ARE": {
-   "name": "United Arab Emirates",
-   "own": [
-    [
-     "uae",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "QAT": {
-   "name": "Qatar",
-   "own": [
-    [
-     "qatar",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "BHR": {
-   "name": "Bahrain",
-   "own": [
-    [
-     "bahrain",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "KWT": {
-   "name": "Kuwait",
-   "own": [
-    [
-     "kuwait",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "ESH": {
-   "name": "Western Sahara",
-   "own": [
-    [
-     "none",
-     "1900-01-01"
-    ]
-   ]
-  },
-  "TUR": {
-   "name": "Turkey",
-   "own": [
-    [
-     "ottoman",
-     "1900-01-01"
-    ],
-    [
-     "turkey",
-     "1923-10-29"
-    ]
-   ]
-  }
+  "MAR": {"name": "Morocco", "own": [["morocco", "1900-01-01"]]},
+  "DZA": {"name": "Algeria", "own": [["algeria", "1900-01-01"]]},
+  "TUN": {"name": "Tunisia", "own": [["tunisia", "1900-01-01"]]},
+  "LBY": {"name": "Libya", "own": [["libya", "1900-01-01"]]},
+  "EGY": {"name": "Egypt", "own": [["egypt", "1900-01-01"]]},
+  "SDN": {"name": "Sudan", "own": [["sudan", "1900-01-01"]]},
+  "SDS": {"name": "South Sudan", "own": [["south-sudan", "1900-01-01"]]},
+  "ISR": {"name": "Israel", "own": [["israel", "1900-01-01"]]},
+  "PSX": {"name": "Palestinian territories", "own": [["palestine", "1900-01-01"]]},
+  "JOR": {"name": "Jordan", "own": [["jordan", "1900-01-01"]]},
+  "LBN": {"name": "Lebanon", "own": [["lebanon", "1900-01-01"]]},
+  "SYR": {"name": "Syria", "own": [["syria", "1900-01-01"]]},
+  "IRQ": {"name": "Iraq", "own": [["iraq", "1900-01-01"]]},
+  "IRN": {"name": "Iran", "own": [["iran", "1900-01-01"]]},
+  "CYP": {"name": "Cyprus", "own": [["cyprus", "1900-01-01"]]},
+  "SAU": {"name": "Saudi Arabia", "own": [["saudi", "1900-01-01"]]},
+  "YEM": {"name": "Yemen", "own": [["yemen", "1900-01-01"]]},
+  "OMN": {"name": "Oman", "own": [["oman", "1900-01-01"]]},
+  "ARE": {"name": "United Arab Emirates", "own": [["uae", "1900-01-01"]]},
+  "QAT": {"name": "Qatar", "own": [["qatar", "1900-01-01"]]},
+  "BHR": {"name": "Bahrain", "own": [["bahrain", "1900-01-01"]]},
+  "KWT": {"name": "Kuwait", "own": [["kuwait", "1900-01-01"]]},
+  "ESH": {"name": "Western Sahara", "own": [["none", "1900-01-01"]]},
+  "TUR": {"name": "Turkey", "own": [["ottoman", "1900-01-01"], ["turkey", "1923-10-29"]]}
  }
 }

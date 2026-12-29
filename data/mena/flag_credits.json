@@ -1,4 +1,18 @@
 {
+ "al-qaeda": {
+  "file": "Flag of al-Qaeda.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jihad.svg",
+  "author": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "amal": {
+  "file": "Flag of the Amal Movement.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Amal_Movement.svg",
+  "author": "Lexicon",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
  "asir": {
   "file": "Flag of the Emirate of Asir.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Emirate_of_Asir.svg",
@@ -12,6 +26,13 @@
   "author": "The360degree",
   "licence": "CC BY-SA 4.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ "darfur-rebels": {
+  "file": "Flag of Darfur.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Darfur_Liberation_Front.svg",
+  "author": "",
+  "licence": "Public domain",
+  "licence_url": ""
  },
  "dhofar-front": {
   "file": "Flag of the Dhofar Liberation Front.svg",
@@ -45,6 +66,13 @@
   "file": "Flag of Hejaz (1917).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hejaz_(1917).svg",
   "author": "Orange Tuesday at English Wikipedia / (Original text: Orange Tuesday (talk))",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "hezbollah": {
+  "file": "InfoboxHez.PNG",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hezbollah_(thumbnail_placeholder).png",
+  "author": "Khaerr",
   "licence": "Public domain",
   "licence_url": ""
  },
@@ -90,6 +118,13 @@
   "licence": "Public domain",
   "licence_url": ""
  },
+ "lebanese-forces": {
+  "file": "Flag of the Lebanese Forces.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Lebanese_Forces.svg",
+  "author": "愛喝奶茶",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
  "ly-green": {
   "file": "Flag of Libya (1977–2011).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Libya_(1977%E2%80%932011).svg",
@@ -101,6 +136,13 @@
   "file": "Flag of Morocco (1666–1915).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco_(1666%E2%80%931915).svg",
   "author": "Flad",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
+ "mek": {
+  "file": "Flag of the People's Mujahedin of Iran.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Mujahedin_of_Iran.svg",
+  "author": "Emblem is the work of the People's Mujahedin of Iran. SVG by MrPenguin20",
   "licence": "Public domain",
   "licence_url": ""
  },
@@ -146,6 +188,20 @@
   "licence": "CC BY-SA 3.0",
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
+ "pkk": {
+  "file": "Flag of Kurdistan Workers' Party.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kurdistan_Workers%27_Party.svg",
+  "author": "Herrn",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ "pmf": {
+  "file": "Flag of the Popular Mobilization Forces.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Popular_Mobilization_Forces.svg",
+  "author": "The Popular Mobilization Forces",
+  "licence": "Public domain",
+  "licence_url": ""
+ },
  "rif": {
   "file": "Flag of the Republic of the Rif.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Rif.svg",
@@ -167,12 +223,26 @@
   "licence": "Public domain",
   "licence_url": ""
  },
+ "senussi": {
+  "file": "Flag of the Senussi Dynasty.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Senussi_Dynasty.svg",
+  "author": "BlinxTheKitty",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
  "soviet": {
   "file": "Flag of the Soviet Union.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg",
   "author": "СССР",
   "licence": "Public domain",
   "licence_url": ""
+ },
+ "spla": {
+  "file": "Flag of the SPLA (until 2011).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_SPLA_(until_2011).svg",
+  "author": "MrPenguin20",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
  },
  "sy-independence": {
   "file": "Flag of Syria (1930–1958, 1961–1963).svg",

@@ -1,0 +1,347 @@
+side,relation,other,from,to,confidence,source,note
+germany,ally,ottoman,1914,1918,high,Ottoman–German alliance,Allies in the First World War
+germany,opponent,britain,1914,1918,high,World War I,
+germany,opponent,france,1914,1918,high,World War I,
+germany,opponent,russia,1914,1918,high,World War I,
+france,opponent,ottoman,1914,1918,high,Middle Eastern theatre of World War I,
+britain,ally,france,1904,1940,high,Entente Cordiale,
+britain,ally,france,1949,,high,NATO,Members of the same alliance
+britain,ally,russia,1907,1917,high,Triple Entente,Split Persia into zones of influence in 1907
+france,ally,russia,1900,1917,high,Franco-Russian Alliance,
+greece,opponent,ottoman,1912,1913,high,First Balkan War,
+ottoman,backs,rashid,1900,1918,high,Emirate of Jabal Shammar,
+saudi,opponent,rashid,1902,1921,high,Unification of Saudi Arabia,
+saudi,opponent,ottoman,1904,1904,medium,Battle of Bekeriyah,The Ottomans sent troops to help the Rashidis
+britain,backs,saudi,1915,1927,high,Treaty of Darin,"Protection, arms and a subsidy under a treaty"
+saudi,opponent,hejaz,1919,1925,high,Battle of Turubah,
+britain,backs,hejaz,1916,1924,medium,Kingdom of Hejaz,"Arms, gold and advisers for the revolt"
+france,backs,hejaz,1916,1918,medium,Arab Revolt,
+hejaz,ally,arab-kingdom,1918,1920,high,Arab Kingdom of Syria,Faisal was a son of King Hussein of Hejaz
+britain,backs,arab-kingdom,1918,1919,medium,Arab Kingdom of Syria,British troops left Syria in late 1919
+arab-kingdom,opponent,ottoman,1918,1918,high,Arab Revolt,
+italy,backs,idrisid,1911,1912,medium,Idrisid Emirate of Asir,During the war between Italy and the Ottomans
+ottoman,opponent,idrisid,1910,1918,medium,Idrisid Emirate of Asir,
+britain,backs,idrisid,1915,1920,medium,Idrisid Emirate of Asir,Treaty of 1915
+north-yemen,opponent,idrisid,1919,1926,medium,Idrisid Emirate of Asir,
+saudi,opponent,idrisid,1932,1933,medium,Idrisid Emirate of Asir,
+ottoman,backs,senussi,1911,1918,high,Senussi campaign,
+france,opponent,senussi,1902,1914,medium,Senusiyya,
+italy,opponent,senussi,1911,1931,high,Senusiyya,
+britain,ally,senussi,1940,1943,high,Libyan Arab Force,Senussi volunteers fought with the British army
+ottoman,ally,darfur,1915,1916,medium,Anglo-Egyptian Darfur Expedition,
+britain,opponent,north-yemen,1918,1934,medium,Kingdom of Yemen,Over Aden and its hinterland
+france,opponent,rif,1925,1926,high,Rif War,
+france,ally,spain,1925,1926,high,Rif War,Joint campaign against the Rif
+france,opponent,turkey,1920,1921,high,Franco-Turkish War,
+armenia,opponent,turkey,1920,1920,high,Turkish–Armenian War,
+armenia,opponent,ottoman,1918,1918,high,Battle of Sardarabad,
+allies,opponent,turkey,1920,1922,high,Turkish War of Independence,
+allies,opponent,ottoman,1918,1920,high,Occupation of Istanbul,
+britain,backs,greece,1919,1922,medium,Greco-Turkish War (1919–1922),
+soviet,backs,turkey,1920,1922,high,Turkish War of Independence,Gold and arms for the nationalists
+turkey,backs,hatay,1938,1939,high,Hatay State,
+britain,ally,egypt,1936,1950,high,Anglo-Egyptian treaty of 1936,
+britain,opponent,egypt,1951,1956,high,Suez Crisis,"Fighting in the Canal Zone, then the Suez war"
+france,opponent,egypt,1956,1956,high,Suez Crisis,
+britain,ally,iraq,1930,1958,medium,Iraq–United Kingdom relations,Interrupted by the war of 1941
+axis,backs,iraq,1941,1941,high,Anglo-Iraqi War,
+axis,opponent,britain,1940,1943,high,North African campaign,
+axis,opponent,usa,1942,1943,high,Tunisian campaign,
+axis,opponent,soviet,1941,1943,high,World War II,
+britain,ally,soviet,1941,1945,high,Anglo-Soviet invasion of Iran,
+britain,ally,usa,1941,,high,Special Relationship,
+soviet,backs,azerbaijan-gov,1945,1946,high,Azerbaijan People's Government,
+iran,opponent,azerbaijan-gov,1945,1946,high,Iran crisis of 1946,
+iran,opponent,soviet,1945,1946,high,Iran crisis of 1946,Soviet troops stayed after the war
+britain,ally,jewish-forces,1936,1939,medium,1936–1939 Arab revolt in Palestine,Joint night squads against the revolt
+britain,opponent,jewish-forces,1944,1948,high,Jewish insurgency in Mandatory Palestine,
+britain,ally,jordan,1946,1957,high,Emirate of Transjordan,British officers led its army until 1956
+britain,ally,kuwait,1900,1961,high,History of Kuwait,British protection
+britain,ally,bahrain,1900,1971,medium,History of Bahrain,British protection
+britain,ally,qatar,1916,1971,high,History of Qatar,British protection
+britain,backs,oman,1954,1977,high,Jebel Akhdar War,"Troops and officers against the imamate, later in Dhofar"
+saudi,backs,imamate,1954,1959,high,Jebel Akhdar War,
+egypt,backs,imamate,1955,1959,medium,Jebel Akhdar War,
+oman,opponent,imamate,1913,1920,high,Imamate of Oman,
+usa,opponent,soviet,1947,1991,high,Cold War,
+usa,ally,turkey,1952,,high,Turkey–United States relations,NATO members since 1952
+britain,ally,turkey,1952,,high,NATO,
+usa,ally,saudi,1951,,high,Saudi Arabia–United States relations,
+usa,ally,iran,1953,1978,high,Iran–United States relations,
+britain,opponent,iran,1951,1953,high,Abadan Crisis,Over the nationalised oil industry
+britain,ally,iran,1955,1978,medium,Central Treaty Organization,
+turkey,ally,iran,1955,1978,medium,Central Treaty Organization,
+turkey,ally,iraq,1955,1958,high,Central Treaty Organization,Baghdad Pact
+usa,opponent,iran,1979,,high,Iran–United States relations,
+egypt,opponent,israel,1948,1978,high,Egypt–Israel relations,Peace treaty in 1979
+jordan,opponent,israel,1948,1994,high,Israel–Jordan relations,Peace treaty in 1994
+syria,opponent,israel,1948,,high,Israel–Syria relations,
+iraq,opponent,israel,1948,2003,high,Iraq–Israel relations,
+lebanon,opponent,israel,1948,,medium,Israel–Lebanon relations,"Formally at war, long periods without fighting"
+iran,ally,israel,1950,1978,high,Iran–Israel relations,
+iran,opponent,israel,1979,,high,Iran–Israel proxy conflict,
+france,ally,israel,1953,1967,high,France–Israel relations,Main arms supplier until the embargo of 1967
+britain,ally,israel,1956,1956,high,Suez Crisis,
+usa,backs,israel,1967,,high,Israel–United States relations,
+israel,ally,turkey,1996,2009,medium,Israel–Turkey relations,
+israel,opponent,turkey,2024,,medium,Israel–Turkey relations,Turkey halted trade over the war in Gaza
+israel,ally,morocco,2020,,high,Israel–Morocco relations,
+israel,ally,uae,2020,,high,Abraham Accords,
+israel,ally,bahrain,2020,,high,Abraham Accords,
+egypt,ally,syria,1958,1961,high,United Arab Republic,One state until Syria left in 1961
+egypt,ally,syria,1967,1973,medium,Egypt–Syria relations,Fought together in 1967 and 1973
+egypt,ally,jordan,1967,1967,high,Six-Day War,
+egypt,backs,fln,1954,1962,high,Algerian War,
+morocco,backs,fln,1956,1962,medium,Algerian War,
+tunisia,backs,fln,1956,1962,high,Algerian War,
+france,opponent,tunisia,1961,1961,high,Bizerte crisis,
+spain,opponent,morocco,1957,1958,high,Ifni War,
+egypt,backs,north-yemen,1962,1967,high,North Yemen civil war,"Up to 70,000 troops for the republicans"
+saudi,opponent,north-yemen,1962,1970,high,North Yemen civil war,Saudi Arabia backed the royalists
+egypt,opponent,saudi,1962,1967,high,North Yemen civil war,
+soviet,backs,egypt,1955,1975,high,Egypt–Russia relations,
+egypt,ally,usa,1979,,high,Egypt–United States relations,
+soviet,backs,syria,1956,1991,high,Russia–Syria relations,
+soviet,backs,iraq,1959,1990,medium,Iraq–Russia relations,
+soviet,backs,algeria,1963,1989,high,Algeria–Russia relations,
+soviet,backs,libya,1974,1991,medium,Foreign relations of Libya under Muammar Gaddafi,
+soviet,backs,south-yemen,1968,1990,high,South Yemen,
+soviet,backs,dhofar-rebels,1968,1975,high,Dhofar rebellion,
+south-yemen,backs,dhofar-rebels,1967,1976,high,Dhofar rebellion,
+iran,backs,oman,1973,1976,high,Dhofar rebellion,Troops against the rebels
+jordan,backs,oman,1972,1976,medium,Dhofar rebellion,
+oman,opponent,south-yemen,1967,1982,medium,Dhofar rebellion,
+south-yemen,opponent,north-yemen,1972,1972,high,Yemenite War of 1972,
+soviet,backs,fatah,1972,1991,medium,Palestine Liberation Organization,
+soviet,opponent,israel,1967,1990,medium,Israel–Russia relations,Relations were cut in 1967
+fatah,opponent,israel,1965,1993,high,Palestine Liberation Organization,Oslo Accords in 1993
+egypt,backs,fatah,1964,1977,medium,Palestine Liberation Organization,
+syria,backs,fatah,1965,1975,medium,Fatah,
+syria,opponent,fatah,1976,1976,high,Syrian intervention in the Lebanese Civil War,
+syria,opponent,fatah,1983,1988,high,War of the Camps,
+syria,backs,jordan,1948,1948,medium,1948 Arab–Israeli War,Fought on the same side
+syria,opponent,jordan,1970,1971,high,Black September,Syrian tanks crossed the border in 1970
+libya,backs,fatah,1970,1979,medium,Foreign relations of Libya under Muammar Gaddafi,
+syria,backs,lebanese-forces,1976,1977,medium,Syrian intervention in the Lebanese Civil War,
+syria,opponent,lebanese-forces,1978,1990,high,Hundred Days' War,
+israel,backs,lebanese-forces,1976,1985,high,Lebanese Forces (militia),
+iraq,backs,lebanese-forces,1988,1990,medium,Lebanese Forces (militia),
+fatah,opponent,lebanese-forces,1975,1982,high,Lebanese Civil War,
+israel,backs,sla,1977,2000,high,South Lebanon Army,"Israel paid, armed and trained it"
+hezbollah,opponent,sla,1985,2000,high,South Lebanon Army,
+amal,opponent,sla,1985,2000,medium,South Lebanon Army,
+amal,opponent,israel,1982,2000,medium,Amal Movement,
+syria,backs,amal,1978,2024,high,Amal Movement,
+amal,opponent,fatah,1985,1988,high,War of the Camps,
+amal,opponent,hezbollah,1988,1990,high,War of Brothers,Rival Shia movements fought for Beirut and the south
+amal,ally,hezbollah,1991,,high,Amal Movement,
+iran,backs,hezbollah,1982,,high,Hezbollah,Founded with help from Iran's Revolutionary Guards. Iran is its main source of money and arms
+hezbollah,opponent,israel,1982,,high,Hezbollah,
+hezbollah,opponent,usa,1983,,high,Hezbollah,
+syria,opponent,hezbollah,1985,1988,medium,Hezbollah,During the War of the Camps
+syria,backs,hezbollah,1990,2011,high,Hezbollah,Let Iranian arms through to Lebanon
+hezbollah,backs,syria,2012,2024,high,Hezbollah involvement in the Syrian civil war,Fought for the Assad government
+hezbollah,opponent,syria,2025,,medium,Hezbollah,The new government fought it on the border in 2025
+hezbollah,backs,hamas,1993,2011,medium,Hezbollah,Training and support
+hezbollah,backs,hamas,2017,,medium,Hezbollah,Opened a second front in October 2023
+hezbollah,opponent,opposition,2012,2024,high,Hezbollah involvement in the Syrian civil war,
+hezbollah,opponent,is,2013,2017,high,Hezbollah involvement in the Syrian civil war,
+hezbollah,opponent,al-qaeda,2013,2017,medium,Hezbollah involvement in the Syrian civil war,
+hezbollah,backs,houthi,2015,,medium,Axis of Resistance,Advisers and training
+hezbollah,ally,pmf,2014,,high,Axis of Resistance,
+hezbollah,ally,pij,1993,,medium,Palestinian Islamic Jihad,
+hezbollah,opponent,saudi,2016,2022,medium,Iran–Saudi Arabia proxy conflict,
+iran,backs,hamas,1991,2011,medium,Iranian support for Hamas,"Money, arms and training since the early 1990s"
+iran,backs,hamas,2017,,medium,Hamas,Restored after the split over the war in Syria
+hamas,opponent,israel,1988,,high,Hamas,
+syria,backs,hamas,1999,2011,high,Hamas,Its leaders lived in Damascus
+syria,opponent,hamas,2012,2021,medium,Hamas,Hamas sided with the uprising and left Damascus
+syria,ally,hamas,2022,2024,medium,Hamas,Relations restored in October 2022
+qatar,backs,hamas,2012,,high,Qatari support for Hamas,Money for Gaza and an office in Doha
+turkey,backs,hamas,2011,,medium,Hamas,
+egypt,ally,hamas,2012,2013,medium,Hamas,Under President Morsi
+hamas,opponent,fatah,2006,,high,Fatah–Hamas conflict,
+hamas,opponent,palestine,2007,,high,Fatah–Hamas conflict,
+hamas,opponent,usa,1997,,high,Hamas,Listed as a terrorist organisation in 1997
+hamas,ally,pij,2018,,medium,Palestinian Islamic Jihad,Joint operations room in Gaza
+iran,backs,pij,1987,,high,Palestinian Islamic Jihad,
+pij,opponent,israel,1987,,high,Palestinian Islamic Jihad,
+syria,backs,pij,1990,2024,medium,Palestinian Islamic Jihad,
+fatah,ally,palestine,1994,,high,Palestinian Authority,Fatah leads the Palestinian Authority
+fatah,opponent,israel,2000,2005,high,Second Intifada,
+palestine,opponent,israel,2000,2005,high,Second Intifada,
+iran,ally,syria,1980,2024,high,Iran–Syria relations,
+syria,opponent,iran,2025,,medium,Iran–Syria relations,After the fall of Assad
+iran,opponent,iraq,1969,1974,medium,Iran–Iraq relations,Over the Shatt al-Arab. Settled in 1975
+iran,opponent,iraq,1980,2002,high,Iran–Iraq relations,War until 1988
+iran,ally,iraq,2005,,medium,Iran–Iraq relations,
+iran,backs,kurdistan,1969,1975,medium,Iran–Iraq relations,Ended with the Algiers Agreement in 1975
+iran,backs,kurdistan,1983,1988,high,Iran–Iraq War,
+israel,backs,kurdistan,1965,1975,high,Israel–Kurdistan Region relations,
+usa,backs,kurdistan,1972,1975,high,Second Iraqi–Kurdish War,
+usa,backs,kurdistan,1991,,high,Iraqi no-fly zones conflict,No-fly zone from 1991
+iraq,opponent,kurdistan,1961,1970,high,First Iraqi–Kurdish War,
+iraq,opponent,kurdistan,1974,1991,high,Iraqi–Kurdish conflict,
+iraq,opponent,kurdistan,2017,2017,high,2017 Iraqi–Kurdish conflict,After the independence vote
+kurdistan,opponent,is,2014,2017,high,Peshmerga,
+kurdistan,opponent,pkk,1995,1997,high,Iraqi Kurdish Civil War,
+kurdistan,ally,turkey,2008,,medium,Kurdistan Region–Turkey relations,
+iran,opponent,mek,1981,,high,People's Mojahedin Organization of Iran,
+iraq,backs,mek,1986,2003,high,People's Mojahedin Organization of Iran,Bases and arms under Saddam Hussein
+saudi,opponent,iran,1979,2022,high,Iran–Saudi Arabia proxy conflict,Relations restored in 2023
+iran,ally,sudan,1990,2014,medium,Iran–Sudan relations,
+iran,backs,sudan,2023,,medium,Iran–Sudan relations,Drones for the army
+iran,ally,libya,1980,1988,medium,Iran–Libya relations,
+russia,ally,iran,2015,,high,Iran–Russia relations,
+russia,backs,syria,2015,2024,high,Russian intervention in the Syrian civil war,
+russia,opponent,is,2015,2019,high,Russian intervention in the Syrian civil war,
+russia,opponent,opposition,2015,2024,high,Russian intervention in the Syrian civil war,
+russia,backs,haftar,2018,,high,Khalifa Haftar,"Mercenaries, aircraft and arms"
+usa,backs,iraq,1982,1990,high,United States support for Iraq during the Iran–Iraq War,Intelligence and credit
+usa,opponent,iraq,1990,2003,high,Iraq–United States relations,
+usa,backs,iraq,2004,,medium,Iraq–United States relations,
+britain,opponent,iraq,1990,2003,medium,Gulf War,
+britain,backs,iraq,2004,2011,medium,Iraq War,
+saudi,backs,iraq,1981,1989,high,Iran–Iraq War,Loans for the war against Iran
+kuwait,backs,iraq,1981,1989,high,Iran–Iraq War,Loans for the war against Iran
+jordan,backs,iraq,1980,1990,medium,Iraq–Jordan relations,
+egypt,backs,iraq,1982,1989,medium,Iran–Iraq War,
+france,backs,iraq,1975,1990,medium,France–Iraq relations,
+iraq,opponent,kuwait,1961,1961,high,Operation Vantage,Iraq claimed Kuwait at independence
+iraq,opponent,kuwait,1990,2002,medium,Iraq–Kuwait relations,
+iraq,opponent,saudi,1990,2003,high,Iraq–Saudi Arabia relations,
+iraq,opponent,syria,1979,1996,high,Iraq–Syria relations,Rival branches of the Baath party
+egypt,opponent,iraq,1990,1991,high,Gulf War,
+syria,opponent,iraq,1990,1991,high,Gulf War,
+coalition,ally,kuwait,1990,1991,high,Gulf War,
+usa,ally,coalition,1990,2011,high,Gulf War,The United States led it
+usa,ally,kuwait,1991,,medium,Kuwait–United States relations,
+usa,ally,bahrain,1991,,high,Bahrain–United States relations,
+usa,ally,qatar,1992,,high,Qatar–United States relations,
+usa,ally,uae,1994,,medium,United Arab Emirates–United States relations,
+usa,ally,oman,1980,,high,Oman–United States relations,
+usa,backs,jordan,1952,,high,Jordan–United States relations,
+usa,backs,lebanon,1958,1958,high,1958 Lebanon crisis,Marines landed in Beirut
+usa,backs,morocco,1977,1991,medium,Western Sahara War,
+usa,opponent,libya,1981,2003,high,Libya–United States relations,
+usa,opponent,libya,2011,2011,high,2011 military intervention in Libya,
+france,opponent,libya,2011,2011,high,2011 military intervention in Libya,
+britain,opponent,libya,2011,2011,high,2011 military intervention in Libya,
+qatar,opponent,libya,2011,2011,high,2011 military intervention in Libya,
+uae,opponent,libya,2011,2011,high,2011 military intervention in Libya,
+usa,opponent,syria,2003,2024,medium,Syria–United States relations,
+usa,opponent,sudan,1993,2020,medium,Sudan–United States relations,On its terrorism list
+usa,opponent,al-qaeda,1998,,high,Al-Qaeda,
+usa,opponent,is,2014,,high,War against the Islamic State,
+usa,backs,opposition,2013,2017,high,Timber Sycamore,Secret arms programme
+usa,backs,sdf,2015,2026,high,Syrian Democratic Forces,
+usa,opponent,pmf,2019,,medium,Popular Mobilization Forces,
+usa,opponent,houthi,2016,2016,medium,Houthis,
+usa,opponent,houthi,2023,,high,Red Sea crisis,
+britain,opponent,houthi,2024,2025,high,Red Sea crisis,
+libya,opponent,egypt,1977,1988,high,Egypt–Libya relations,
+libya,ally,egypt,1969,1973,high,Federation of Arab Republics,
+libya,backs,polisario,1976,1984,high,Western Sahara War,
+libya,backs,spla,1983,1985,medium,Second Sudanese Civil War,
+libya,opponent,sudan,1976,1985,medium,Libya–Sudan relations,
+libya,opponent,tunisia,1980,1980,high,1980 Gafsa Uprising,
+algeria,backs,polisario,1975,,high,Polisario Front,"Bases at Tindouf, arms and money"
+algeria,opponent,morocco,1975,,high,Algeria–Morocco relations,
+polisario,opponent,spain,1973,1975,high,Polisario Front,
+polisario,opponent,morocco,1975,1991,high,Western Sahara War,
+polisario,opponent,mauritania,1975,1979,high,Western Sahara War,
+morocco,ally,mauritania,1975,1978,high,Western Sahara War,
+france,backs,mauritania,1977,1978,high,Opération Lamantin,Air strikes on Polisario columns
+france,backs,morocco,1977,1991,medium,Western Sahara War,
+polisario,opponent,france,1977,1978,high,Opération Lamantin,
+israel,backs,spla,1969,1971,high,First Sudanese Civil War,
+sudan,opponent,south-sudan,2011,2013,high,Heglig Crisis,Over the border and oil
+spla,ally,south-sudan,2011,2011,high,South Sudan People's Defence Forces,Became its army
+sudan,backs,rsf,2013,2022,high,Rapid Support Forces,Part of the state until April 2023
+sudan,opponent,darfur-rebels,2003,2020,high,War in Darfur,Peace agreement in 2020
+rsf,opponent,darfur-rebels,2013,2020,high,Rapid Support Forces,
+sudan,ally,darfur-rebels,2023,,high,Sudan Liberation Movement/Army,Some groups joined the army against the RSF
+rsf,opponent,darfur-rebels,2023,,high,Sudan Liberation Movement/Army,
+uae,backs,rsf,2023,,medium,Foreign involvement in the Sudanese civil war (2023–present),The United Arab Emirates denies it
+uae,opponent,sudan,2025,,medium,Sudan–United Arab Emirates relations,Sudan cut ties in May 2025
+egypt,backs,sudan,2023,,medium,Sudanese civil war (2023–present),
+haftar,backs,rsf,2023,,medium,Sudanese civil war (2023–present),
+egypt,backs,haftar,2014,,high,Khalifa Haftar,
+uae,backs,haftar,2014,,high,Khalifa Haftar,
+turkey,backs,libya,2019,,high,Turkish intervention in Libya (2020–present),
+turkey,opponent,haftar,2019,2020,high,Turkish intervention in Libya (2020–present),
+qatar,backs,libya,2014,2020,medium,Libyan civil war (2014–2020),
+is,opponent,haftar,2014,2018,high,Libyan National Army,
+is,opponent,libya,2015,2016,high,Battle of Sirte (2016),
+is,opponent,egypt,2014,2023,high,Islamic State – Sinai Province,
+egypt,opponent,turkey,2013,2020,high,Egypt–Turkey relations,After the coup against Morsi
+turkey,ally,qatar,2014,,high,Qatar–Turkey relations,
+turkey,opponent,cyprus,1974,,high,Cyprus problem,
+turkey,backs,northern-cyprus,1983,,high,Northern Cyprus,
+cyprus,opponent,northern-cyprus,1983,,high,Cyprus problem,
+greece,ally,cyprus,1974,,medium,Cyprus–Greece relations,
+greece,ally,turkey,1930,1954,medium,Greece–Turkey relations,
+syria,backs,pkk,1984,1998,high,Kurdistan Workers' Party,Expelled its leader in 1998
+syria,opponent,turkey,2011,2024,high,Syria–Turkey relations,
+turkey,backs,syria,2025,,high,Syria–Turkey relations,The new government
+turkey,backs,opposition,2011,2024,high,Turkish involvement in the Syrian civil war,
+qatar,backs,opposition,2012,2017,high,Foreign involvement in the Syrian civil war,
+saudi,backs,opposition,2012,2017,high,Foreign involvement in the Syrian civil war,
+opposition,opponent,syria,2011,2024,high,Syrian civil war,
+opposition,opponent,is,2014,2019,high,Syrian civil war,
+opposition,opponent,iran,2012,2024,high,Iranian intervention in the Syrian civil war,
+opposition,opponent,pmf,2013,2024,medium,Iranian intervention in the Syrian civil war,
+opposition,opponent,sdf,2016,2024,high,Syrian Democratic Forces,
+opposition,opponent,al-qaeda,2017,2024,low,Tahrir al-Sham,After the break of its main group with al-Qaeda
+saudi,ally,syria,2025,,high,Saudi Arabia–Syria relations,
+qatar,ally,syria,2025,,high,Qatar–Syria relations,
+saudi,opponent,syria,2012,2022,medium,Saudi Arabia–Syria relations,
+sdf,ally,pkk,2015,2025,medium,Syrian Democratic Forces,"Its core force, the YPG, is linked to the PKK"
+sdf,opponent,turkey,2016,2026,high,Syrian Democratic Forces,
+sdf,opponent,is,2015,2026,high,Syrian Democratic Forces,
+pkk,opponent,is,2014,2017,high,Kurdistan Workers' Party,
+is,opponent,syria,2013,,high,Islamic State,
+is,opponent,turkey,2015,,high,Turkey–Islamic State conflict,
+is,opponent,iran,2014,,high,Iranian intervention in Iraq (2014–present),
+is,opponent,pmf,2014,2017,high,Popular Mobilization Forces,
+is,opponent,france,2014,,high,War against the Islamic State,
+is,opponent,britain,2014,,high,War against the Islamic State,
+is,opponent,jordan,2014,2019,high,Jordanian intervention in the Syrian civil war,
+is,opponent,al-qaeda,2014,,high,Al-Qaeda–Islamic State conflict,Split in February 2014
+is,opponent,iraq,2013,,high,Islamic State,
+iran,backs,pmf,2014,,high,Popular Mobilization Forces,Many of its groups are older
+pmf,ally,iraq,2014,,high,Popular Mobilization Forces,Officially part of the state since 2016
+pmf,backs,syria,2013,2024,medium,Iranian intervention in the Syrian civil war,
+pmf,opponent,israel,2023,,medium,Axis of Resistance,
+al-qaeda,opponent,saudi,2003,2006,high,Terrorism in Saudi Arabia,
+al-qaeda,opponent,iraq,2004,2013,high,Al-Qaeda in Iraq,
+al-qaeda,opponent,yemen,2009,,high,Al-Qaeda in the Arabian Peninsula,
+al-qaeda,opponent,houthi,2014,,high,Al-Qaeda in the Arabian Peninsula,
+iran,backs,houthi,2014,,high,Houthis,Arms and training. Iran denies it
+houthi,opponent,yemen,2014,,high,Yemeni civil war (2014–present),
+houthi,opponent,saudi,2009,2010,high,Operation Scorched Earth,
+houthi,opponent,saudi,2015,,high,Houthi–Saudi Arabian conflict,Mostly quiet since the truce of 2022
+houthi,opponent,uae,2015,,high,Saudi-led intervention in the Yemeni civil war,
+houthi,opponent,stc,2017,,high,Southern Transitional Council,
+houthi,opponent,israel,2023,,high,Red Sea crisis,
+houthi,ally,hamas,2023,,high,Red Sea crisis,
+saudi,backs,yemen,2015,,high,Saudi-led intervention in the Yemeni civil war,
+uae,backs,yemen,2015,2018,high,Saudi-led intervention in the Yemeni civil war,
+uae,backs,stc,2017,,high,Southern Transitional Council,
+stc,opponent,yemen,2018,2020,high,Southern Transitional Council,Then shared power until late 2025
+stc,opponent,saudi,2025,2026,high,2025–2026 Southern Yemen campaign,
+saudi,ally,uae,1981,,medium,Gulf Cooperation Council,
+saudi,ally,kuwait,1981,,high,Gulf Cooperation Council,
+saudi,ally,bahrain,1981,,high,Gulf Cooperation Council,
+saudi,ally,oman,1981,,high,Gulf Cooperation Council,
+saudi,ally,qatar,1981,2016,high,Gulf Cooperation Council,
+saudi,ally,qatar,2021,,high,Qatar diplomatic crisis,
+saudi,opponent,qatar,2017,2020,high,Qatar diplomatic crisis,Blockade
+uae,opponent,qatar,2017,2020,high,Qatar diplomatic crisis,Blockade
+bahrain,opponent,qatar,2017,2020,high,Qatar diplomatic crisis,Blockade
+egypt,opponent,qatar,2017,2020,high,Qatar diplomatic crisis,Blockade
+saudi,backs,bahrain,2011,2011,high,Bahraini uprising of 2011,Troops against the uprising
+saudi,ally,egypt,2013,,high,Egypt–Saudi Arabia relations,
+uae,ally,egypt,2013,,medium,Egypt–United Arab Emirates relations,
+saudi,opponent,ottoman,1913,1913,high,Unification of Saudi Arabia,Ibn Saud took al-Hasa from the Ottomans
+south-yemen,opponent,north-yemen,1979,1979,high,Yemenite War of 1979,

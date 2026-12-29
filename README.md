@@ -9,18 +9,19 @@ Live site: https://ceid1987.github.io/cmap/
 2. `npm run dev`, then open http://localhost:8080
 3. `npm test` runs all tests
 
-`npm run dev` also shows conflicts that are still drafts. The live site shows only approved ones.
-
 `npm run preview` builds the site and serves it on http://localhost:8081 with offline support, as on the live site.
 
 ## The year by year map
 Everything on it comes from `data/mena/`:
 - `control.csv`: who held what, from when to when, with a source and a confidence level. Later lines win over earlier ones
-- `conflicts.json`: the conflicts. `status` is `draft` until Carl approves it. `between` names two sides, `victims` names who suffered a massacre or similar, and neither means more than two sides
-- `states.json`: countries, armed groups and other sides, with the flags they used over time
+- `conflicts.json`: the conflicts. `between` names two sides, `victims` names who suffered a massacre or similar, and neither means more than two sides
+- `relations.csv`: who backed, joined or opposed whom, by year, with a source. `backs` means the first side gives the second money, arms or troops. A conflict with `between` counts as an opponent link and needs no line here
+- `states.json`: countries, armed groups and other sides, with the flags they used over time. `seat` is where a side sits on the map, `base` the country an armed group belongs to, and `group` marks communities, which have no links
 - `flags.json`: the basic colours of each flag, measured. `flag_credits.json`: where each Wikimedia flag comes from. `areas.json`: named groups of provinces. `region.json`: title, years and view
 
-`npm run atlas` checks these files and builds the map data. `bash pipeline/mena/build_cells.sh` rebuilds the provinces from Natural Earth. `pipeline/mena/check_cliopatria.py` compares the control table with an independent dataset. `check_wikipedia.py` and `check_control.py` compare the dates with Wikipedia and Wikidata.
+`npm run atlas` checks these files and builds the map data. `bash pipeline/mena/build_cells.sh` rebuilds the provinces from Natural Earth. `pipeline/mena/check_cliopatria.py` compares the control table with an independent dataset. `check_wikipedia.py`, `check_control.py` and `check_relations.py` compare the records with their Wikipedia articles and Wikidata.
+
+To add another region, make a folder in `data/` with the same files. `region.json` holds its title, years, limits and first view. The map opens the region with the lowest `order`, and any other with `?region=` and its id.
 
 To add a flag from Wikimedia Commons, put its file name in `pipeline/mena/flag_files.json`, then run `python3 -I pipeline/mena/fetch_flags.py` and `python3 pipeline/mena/build_flags.py`. The second also updates the credits page.
 

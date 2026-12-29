@@ -1,1 +1,1 @@
-{"id": "mena", "title": "Middle East and North Africa", "years": [1900, 2026], "asOf": "2026-12-29", "phoneView": [[29, 12], [60, 42]], "view": [[-17, 10], [63, 42.5]]}
+{"id": "mena", "title": "Middle East and North Africa", "years": [1900, 2026], "asOf": "2026-12-29", "phoneView": [[29, 12], [60, 42]], "view": [[-17, 10], [63, 42.5]], "bounds": [[-20, 2], [66, 45]], "order": 1}

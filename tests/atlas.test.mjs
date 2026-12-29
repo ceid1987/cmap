@@ -1,4 +1,4 @@
-// Tests for the year by year map, with draft conflicts included. Set CHROME=/path/to/chrome to use an installed browser.
+// Tests for the year by year map. Set CHROME=/path/to/chrome to use an installed browser.
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -12,7 +12,7 @@ const root=new URL('../',import.meta.url),types={html:'text/html',json:'applicat
 let server,browser,base,A,tmp;
 before(async()=>{
   tmp=await mkdtemp(path.join(os.tmpdir(),'atlas-'));const file=path.join(tmp,'atlas.json');
-  execFileSync(process.execPath,[new URL('scripts/build-atlas.mjs',root).pathname,'--drafts','--out='+file]);const atlas=await readFile(file);A=JSON.parse(atlas);
+  execFileSync(process.execPath,[new URL('scripts/build-atlas.mjs',root).pathname,'--out='+file]);const atlas=await readFile(file);A=JSON.parse(atlas);
   server=http.createServer(async(q,r)=>{try{const f=q.url.split('?')[0].slice(1)||'index.html',b=f==='data/mena/atlas.json'?atlas:await readFile(new URL('app/'+f,root));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
   await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/`;
   browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
@@ -85,4 +85,33 @@ test('tap selects a region, double tap the country, press and hold all land of t
   await touch('touchStart',x,y);await page.waitForTimeout(600);await touch('touchEnd');await now('HolderOttoman Empire');
   await touch('touchStart',x,y);await page.waitForTimeout(60);await touch('touchMove',x+50,y+10);await page.waitForTimeout(600);await touch('touchEnd');await page.waitForTimeout(500);assert.ok(await page.isHidden('#sheet'));
   assert.deepEqual(errors,[]);await context.close();
+});
+
+test('links follow the years: support has a direction, and sides can turn on each other',async()=>{
+  const{page,errors}=await open('#2006'),links=(s,y)=>page.evaluate(([s,y])=>Object.fromEntries(window.atlas.links(s,y).map(q=>[q.who,q.role])),[s,y]);
+  const h=await links('hezbollah',2006);assert.equal(h.iran,'gets');assert.equal(h.hamas,'gives');assert.equal(h.israel,'opponent');assert.equal((await links('iran',2006)).hezbollah,'gives');
+  assert.equal((await links('hezbollah',1989)).amal,'opponent');assert.equal((await links('hezbollah',2000)).amal,'ally');
+  assert.equal((await links('rsf',2020)).sudan,'gets');assert.equal((await links('rsf',2024)).sudan,'opponent');
+  assert.equal((await links('iran',1970)).israel,'ally');assert.equal((await links('iran',1990)).israel,'opponent');assert.deepEqual(errors,[]);await page.close();
+});
+test('a side has its own time slider, and arcs to its allies and opponents',async()=>{
+  for(const size of[{width:360,height:740},{width:1280,height:800}]){
+    const{page,errors}=await open('#2006',size);await page.evaluate(()=>window.atlas.openFaction('hezbollah'));await page.waitForTimeout(900);
+    const seen=()=>page.evaluate(()=>{const n=window.atlas.links('hezbollah',+document.querySelector('#when').textContent);return{arcs:document.querySelectorAll('.tie').length,green:document.querySelectorAll('.tie.ally').length,want:n.length,wantGreen:n.filter(q=>q.kind!=='opponent').length,
+      out:[...document.querySelectorAll('.end .rim')].filter(e=>{const b=e.getBoundingClientRect();return b.left<0||b.top<0||b.right>innerWidth||b.bottom>innerHeight}).length,wide:document.documentElement.scrollWidth>innerWidth}});
+    let s=await seen();assert.ok(s.want>4);assert.equal(s.arcs,s.want);assert.equal(s.green,s.wantGreen);assert.equal(s.out,0);assert.equal(s.wide,false);
+    await page.locator('#when2').evaluate(e=>{e.value=2013;e.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await page.textContent('#when'),'2013');s=await seen();assert.equal(s.arcs,s.want);
+    await page.focus('#when2');await page.keyboard.press('ArrowRight');assert.equal(await page.textContent('#when'),'2014');
+    await page.click('.ln button[data-s="iran"]');assert.equal(await page.textContent('#shT'),'Iran');
+    await page.click('#x');assert.equal(await page.locator('.tie').count(),0);assert.deepEqual(errors,[]);await page.close();
+  }
+});
+test('armed groups can be found from their country and from a conflict',async()=>{
+  const{page}=await open('#2006');await page.click('#date');await page.click('button.row:has-text("Lebanon War of 2006")');await page.click('.sides button:has-text("Hezbollah")');
+  assert.equal(await page.textContent('#shT'),'Hezbollah');assert.equal(await page.textContent('#when'),'2006');await page.close();
+});
+test('nothing about a region is written into the map code',async()=>{
+  const code=await readFile(new URL('app/atlas.js',root),'utf8');
+  for(const[k,s]of Object.entries(A.states))if(k!=='none'&&k.length>3)assert.doesNotMatch(code,new RegExp(`['"\\x60]${k}['"\\x60]`),k);
+  assert.doesNotMatch(code,/mena/);
 });

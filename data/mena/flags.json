@@ -31,6 +31,10 @@
    "orange",
    "white"
   ],
+  "de-empire.svg": [
+   "red",
+   "white"
+  ],
   "dz.svg": [
    "green",
    "red",
@@ -198,6 +202,11 @@
    "red",
    "white"
   ],
+  "amal.webp": [
+   "green",
+   "red",
+   "white"
+  ],
   "asir.webp": [
    "green",
    "white"
@@ -289,6 +298,11 @@
    "red",
    "white"
   ],
+  "pkk.webp": [
+   "red",
+   "yellow",
+   "green"
+  ],
   "rif.webp": [
    "red",
    "green",
@@ -301,6 +315,9 @@
   "sahrawi.webp": [
    "green",
    "red",
+   "white"
+  ],
+  "senussi.webp": [
    "white"
   ],
   "soviet.webp": [
