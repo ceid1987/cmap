@@ -17,7 +17,14 @@ Every push to `main` runs the tests, then publishes `dist/` to GitHub Pages (`.g
 Installed copies update themselves: the new version downloads in the background and shows the next time the app opens.
 
 ## App icon
-The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` after updating that file, or `npm run icons path/to/other.svg`. The map itself has its symbols inside `app/index.html`, so new files in `icons/` do not change the map yet.
+The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` after updating that file, or `npm run icons path/to/other.svg`.
+
+## Map symbols
+The map draws its symbols from `icons/`. To change one, replace its SVG under the same name and push. On your computer, restart `npm run dev` to see it.
+
+To use another symbol on the map, set its file name as the `type` of a battle, deployment or movement, for example `siege`. For now this lives in two places that must match: `data/lebanon-1975-1990/conflict.json`, and the tables in `app/index.html`.
+
+Many symbols come from artists who must be credited. Keep `icons/README.md`, `icons/licenses/` and the credit line in the app's source list.
 
 ## Files that are not in this repository
 This repository is public, so these stay on Carl's computer until their licences are checked (see the source list in `docs/HANDOFF.md`):

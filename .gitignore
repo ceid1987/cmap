@@ -2,6 +2,7 @@ node_modules/
 raw/
 build/
 dist/
+app/kit/
 __pycache__/
 .DS_Store
 .env*

@@ -42,11 +42,42 @@
       "head": "double",
       "dash": null,
       "description": "Optional alternate advance marker"
+    },
+    "refugee-flow": {
+      "name": "Refugee flow",
+      "width": 4,
+      "head": "rounded",
+      "dash": "0.8 7.5",
+      "linecap": "round",
+      "description": "Movement of displaced civilians",
+      "defaultColor": "#C5CDD5"
+    },
+    "supply-route": {
+      "name": "Supply route",
+      "width": 3.2,
+      "head": "supply",
+      "dash": null,
+      "crossbars": {
+        "spacing": 24,
+        "length": 10,
+        "width": 2.8,
+        "linecap": "round"
+      },
+      "description": "Logistics or supply corridor",
+      "defaultColor": "#FFC460"
+    },
+    "evacuation": {
+      "name": "Evacuation",
+      "width": 4.5,
+      "head": "hollow",
+      "dash": "9 6",
+      "description": "Organized evacuation of civilians or personnel",
+      "defaultColor": "#58D6C0"
     }
   },
   "outline": {
     "color": "#10171E",
     "extraWidth": 3.6
   },
-  "notes": "Widths are in SVG/CSS pixels for a reference scale. Use faction colour for arrows."
+  "notes": "Widths are in SVG/CSS pixels for a reference scale. Use faction colour for arrows. Refugee flow and evacuation default to neutral humanitarian colours; override via currentColor. Supply-route crossbars are perpendicular to the route, measured along the curve; outline them with the same extraWidth. The standalone movement SVGs are illustrative reference samples; construct actual routes in the map renderer from the styles."
 }

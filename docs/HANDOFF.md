@@ -11,7 +11,7 @@ Built in a Claude chat on 29 December 2026. Live copy (private to Carl): https:/
 **Look**
 - Style reference: `docs/style-reference.jpg`. Charcoal land, near-black sea, fine grey lines. Not pitch black.
 - Country borders are white, internal borders quieter. Font is Inter.
-- Icons come from Carl's kit in `icons/`. He is having more made (about 56, plus badges and arrows), using the same file names, 64 by 64 viewBox and `currentColor`.
+- Icons come from Carl's kit in `icons/`: 64 by 64 viewBox and `currentColor`. The complete kit arrived after the prototype. Status badges, and the crossbars of the supply route style, are not drawn on the map yet.
 
 **Layout**
 - The map fills the screen. At the bottom: previous button, slider with the date directly above it, next button.
@@ -59,7 +59,7 @@ Built in a Claude chat on 29 December 2026. Live copy (private to Carl): https:/
 - Nothing between late 1978 and August 1982, including the 1981 battle of Zahle.
 - Internal borders, roads and built-up areas are today's.
 - Colouring Aoun's army in 1990 is a judgement call, since it was part of the national army.
-- Refugee camps use a fortress icon until a camp icon exists.
+- Battle, camp and headquarters symbols were chosen from the existing descriptions, not from new sources. They are as unverified as the entries themselves.
 
 ## Sources
 - CIA map 708029, The Partition of Lebanon, June 1986: https://commons.wikimedia.org/wiki/File:The_partition_of_Lebanon.png

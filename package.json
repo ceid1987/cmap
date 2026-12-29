@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npx http-server app -p 8080 -c-1",
-    "build": "node scripts/build-site.mjs",
+    "dev": "npm run kit && http-server app -p 8080 -c-1",
+    "kit": "node scripts/build-kit.mjs",
+    "build": "npm run kit && node scripts/build-site.mjs",
     "preview": "npm run build && http-server dist -p 8081 -c-1",
     "icons": "node scripts/make-icons.mjs",
     "sources": "bash pipeline/fetch_sources.sh",

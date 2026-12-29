@@ -44,3 +44,16 @@ test('data files agree with the map',async()=>{
   assert.deepEqual(rows[0].split(',').slice(3),c.snapshots.map(s=>s.date));
   for(const r of rows.slice(1))for(const h of r.split(',').slice(-10))assert.ok(ids.has(h),h);
 });
+test('every symbol named in the data is in the icon kit, and the map draws them',async()=>{
+  const kit=JSON.parse(await readFile(new URL('app/kit/kit.json',root))),c=JSON.parse(await readFile(new URL('data/lebanon-1975-1990/conflict.json',root)));
+  for(const s of c.snapshots){for(const x of[...s.battles,...s.deployments])assert.ok(x.type in kit.icons,`${x.name}: ${x.type}`);for(const m of s.movements)assert.ok(m.type in kit.movements,`${m.name}: ${m.type}`)}
+  const{page,errors}=await open('april-1975');await page.click('#info');
+  for(const s of c.snapshots){
+    await page.waitForFunction(d=>document.querySelector('#when').textContent===d,s.label);await page.waitForTimeout(700);
+    const drawn=await page.evaluate(()=>[...document.querySelectorAll('#legend use')].map(u=>u.getAttribute('href').slice(1)));
+    for(const t of new Set([...s.battles,...s.deployments].map(x=>x.type)))assert.ok(drawn.includes('ic-'+t),`${s.label}: ${t} missing from the legend`);
+    assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('use')].map(u=>u.getAttribute('href')).filter(h=>!document.querySelector(h))),[]);
+    if(!await page.isDisabled('#next'))await page.click('#next');
+  }
+  assert.deepEqual(errors,[]);await page.close();
+});

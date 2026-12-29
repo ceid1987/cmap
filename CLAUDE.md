@@ -18,10 +18,12 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - `pipeline/`: scripts that build the map data
 - `app/pwa/`: install prompt and app icons. `app/vendor/`: D3, TopoJSON and Inter, served locally so the app works offline
 - `scripts/`: site build, service worker template, icon maker
-- `icons/`: Carl's icon kit
+- `icons/`: Carl's icon kit: 60 point icons, 7 status badges, 8 movement styles. `npm run kit` turns it into `app/kit/`, which is generated and not committed (`dev`, `build` and `test` run it)
 - `docs/`: decisions, proposal, roadmap
 
 ## Rules
+- Symbols are named by data: the `type` of a battle, deployment or movement is a file name from the kit. Pick a specific type only when the entry's own text supports it, otherwise use `battle`, `troops` or `base`.
+- Keep the symbol credits in the app and in `icons/`: several licences require them.
 - The site runs at `/cmap/` on GitHub Pages and must work offline: use relative URLs and no outside scripts, fonts or images.
 - Every push to `main` deploys. The repository is public: do not commit the ignored reference images.
 - Nothing about a specific conflict belongs in engine code. Sides, colours, dates, routes and labels are data.
