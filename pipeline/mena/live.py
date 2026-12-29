@@ -2,6 +2,7 @@
 import collections,json,re,sys
 from pathlib import Path
 R=Path(__file__).resolve().parents[2];LIVE=R/'raw/mena/live'
+SIZE={} # how large a map draws a place, which is by population: the larger towns come first where places are thinned out
 def marks(text):
     """Every place on a map: longitude, latitude, name of the mark, label, linked article section."""
     text=re.sub(r'--\[\[.*?\]\]--','',text,flags=re.S);out=[]
@@ -10,8 +11,9 @@ def marks(text):
         if l.startswith('--'): continue
         for m in re.findall(r'\{([^{}]*\blat\b[^{}]*)\}',l):
             def g(k):
-                h=re.search(r'\b'+k+r'''\s*=\s*(?:"([^"]*)"|'((?:[^'\\]|\\.)*)'|([-\d.]+))''',m);return next((x for x in h.groups() if x),'') if h else ''
-            try: out.append((float(g('long')),float(g('lat')),g('mark').replace('_',' '),re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]',r'\1',g('label')),g('link')))
+                h=re.search(r'\b'+k+r'''\s*=\s*(?:"([^"]*)"|'((?:[^'\\]|\\.)*)'|([-\d.]+|[a-zA-Z_]\w*\.\w+))''',m);return next((x for x in h.groups() if x),'') if h else ''
+            try:
+                q=(float(g('long')),float(g('lat')));SIZE[q]=max(SIZE.get(q,0),min(40,float(re.sub(r'[^\d.]','',g('marksize') or g('size')) or 0)));out.append((float(g('long')),float(g('lat')),g('mark').replace('_',' '),re.sub(r'\[\[(?:[^|\]]*\|)?([^\]]*)\]\]',r'\1',g('label')),g('link')))
             except ValueError: pass
     return out
 def load(page,year):

@@ -61,6 +61,7 @@
   "bahrain": {"name": "Bahrain", "home": ["BHR"], "flags": [["bh", "1971-08-15"]], "seat": [50.55, 26.1]},
   "kuwait": {"name": "Kuwait", "home": ["KWT"], "flags": [["kw", "1961-09-07"]], "seat": [47.8, 29.35]},
   "usa": {"name": "United States", "flags": [["us", "1900-01-01"]], "seat": [-77, 38.9]},
+  "civilians": {"name": "Civilians", "colours": ["white"], "group": true},
   "people": {"name": "Protesters and rebels", "colours": ["white"], "group": true},
   "palestinians": {"name": "Palestinians", "colours": ["green", "red"], "group": true},
   "jewish": {"name": "Jewish community", "colours": ["blue"], "group": true},
@@ -92,8 +93,9 @@
   "al-qaeda": {"name": "Al-Qaeda", "base": "YEM", "colours": ["grey"], "flags": [["al-qaeda", "1988-08-11"]], "seat": [47.5, 14.9]},
   "darfur-rebels": {"name": "Darfur rebel groups", "base": "SDN", "flags": [["darfur-rebels", "2003-02-01"]], "seat": [24.3, 14.6]},
   "marada": {"name": "Marada", "base": "LBN", "flags": [["marada", "1967-01-01"]], "seat": [35.9, 34.4], "about": "The Frangieh family's Christian militia from Zgharta. It broke with the Phalange in 1978 and stayed close to Syria."},
+  "suwayda": {"name": "Druze militias of Suwayda", "short": "Druze militias", "base": "SYR", "flags": [["druze", "2024-12-08"]], "seat": [36.57, 32.71], "about": "Armed groups of the Druze in southern Syria, most of them joined in a National Guard since August 2025. They hold most of Suwayda province outside the new government's control."},
   "psp": {"name": "Druze PSP", "base": "LBN", "flags": [["psp", "1949-01-01"]], "seat": [35.62, 33.68], "about": "The Progressive Socialist Party militia, led by Walid Jumblatt. It dominated the Chouf and Aley after 1983."},
-  "aoun": {"name": "Aoun's army", "base": "LBN", "flags": [["lebanese-army", "1943-01-01"]], "seat": [35.56, 33.84], "about": "Lebanese army units loyal to General Michel Aoun, who rejected the Taif Agreement. Iraq supplied them with arms."},
+  "aoun": {"name": "Aoun's army", "base": "LBN", "flags": [["lb", "1943-01-01"]], "seat": [35.56, 33.84], "about": "Lebanese army units loyal to General Michel Aoun, who rejected the Taif Agreement. Iraq supplied them with arms."},
   "unifil": {"name": "UN force (UNIFIL)", "flags": [["un", "1947-10-20"]], "group": true, "short": "UN force", "about": "UNIFIL peacekeepers, sent in March 1978. They patrolled the area but did not govern it."},
   "multinational-force": {"name": "Multinational Force", "colours": ["light blue"], "group": true},
   "lebanese-christians": {"name": "Lebanese Christians", "colours": ["red", "green"], "group": true}

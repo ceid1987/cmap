@@ -97,6 +97,11 @@ function shapeRegion(L){
   L.base={around:Pa(of('around')),land:Pa(topojson.merge(L.topo,L.geoms)),cells:Pa(topojson.mesh(L.topo,L.obj,(x,y)=>x!==y&&!sameName(x,y))),lakes:Pa(of('lakes')),rivers:Pa(of('rivers')),cover:DET.map(d=>Pa(topojson.merge(L.topo,L.geoms.filter(g=>g.properties.c===d.country))))};
 }
 function fetchFine(){if(asked)return;asked=true;load(DIR+'cells-fine.json').then(q=>{const L=layerOf(q,'cells',look);shapeRegion(L);M1=L;later()}).catch(()=>{asked=false})}
+// What lies on the land everywhere: built-up areas, roads and towns, loaded when the map is zoomed in
+let G=null,askedG=false;
+function fetchGround(){if(askedG)return;askedG=true;load(DIR+'ground.json').then(t=>{G={t,places:t.places.map(([name,x,y,rank,c])=>({name,at:[x,y],rank,c}))};shapeGround();symbols();later()}).catch(()=>{askedG=false})}
+function shapeGround(){const g=n=>Pa(topojson.feature(G.t,G.t.objects[n]));G.urban=g('urban');G.road1=g('road1');G.road2=g('road2');for(const p of G.places)p.xy=proj(p.at)}
+const SHOWN=[0,4.5,6.5,11,18,30]; // from which zoom towns of each rank get a name
 function shapeDetail(L){
   L.sets.clear();L.kept.clear();L.flow=null;const m=f=>Pa(topojson.mesh(L.topo,L.obj,f)),g=o=>Pa(o);
   L.xy=L.feats.map(f=>path.centroid(f));L.box2=L.feats.map(f=>path.bounds(f));L.W=proj(DET[L.k].box[1])[0]-proj(DET[L.k].box[0])[0];
@@ -111,7 +116,7 @@ const keyOf=(d,m)=>{const s=snapOf(d,m);return s<0?-m.y:s};
 const moment=()=>({y:year,sub});
 // How much of the screen each detail map fills decides whether it shows
 function levels2(){
-  const h=Math.max(200,H-150);if(T.k>FINE*.7)fetchFine();
+  const h=Math.max(200,H-150);if(T.k>FINE*.7){fetchFine();fetchGround()}
   return DET.map((d,k)=>{const[p,q]=[[d.box[0][0],d.box[1][1]],[d.box[1][0],d.box[0][1]]].map(c=>T.apply(proj(c))),w=q[0]-p[0],v=q[1]-p[1],see=Math.max(0,Math.min(W,q[0])-Math.max(0,p[0]))*Math.max(0,Math.min(h,q[1])-Math.max(0,p[1]))/Math.min(w*v,W*h),fill=Math.max(w/W,v/h);
     if(fill>.12&&see>.05)fetchDetail(k);
     const a=loaded.get(d.id)?Math.max(0,Math.min(1,(fill-.32)/.16))*Math.min(1,see/.12):0;return{a,on:a>.5&&see>.25}})}
@@ -142,6 +147,7 @@ function render(c,m,thin=1,dots){
   c.setTransform(dp*k,0,0,dp*k,dp*T.x,dp*T.y);c.lineJoin='round';
   c.fillStyle='#19191b';c.fill(base.around);line(base.around,'#3a3a3e',.7);
   c.fillStyle='#262629';c.fill(base.land);territory(c,s,y);
+  if(G&&k>FINE){const v=(from,to,a)=>{c.globalAlpha=Math.max(0,Math.min(1,(k-from)/(to-from)))*a;return c.globalAlpha>0};if(v(FINE,9,.42)){c.fillStyle='#55555c';c.fill(G.urban)}if(v(11,20,.13))line(G.road2,'#fff',.9);if(v(FINE,10,.2))line(G.road1,'#fff',k>12?1.5:1)}
   if(k>3){c.globalAlpha=Math.min(1,(k-3)/3)*.5;line(base.cells,'#85858a',.5);c.globalAlpha=1}
   c.fillStyle='#0a0a0b';c.fill(base.lakes);line(base.rivers,'#0f1417',1.1);
   const D=DET.map((d,i)=>({L:near[i]?.a?loaded.get(d.id):null,a:near[i]?.a??0,s:keyOf(d,m)}));
@@ -229,19 +235,29 @@ function tint(L,b){const s=snap(L),y=Math.min(year,yr(L.snapshots[s].date));if(b
 const icon=(t,cs,z=32,attr='')=>`<svg ${attr} width="${z}" height="${z}" viewBox="0 0 64 64" aria-hidden="true"><g clip-path="url(#cp-${t})">${cs.map((c,i)=>`<rect x="${i*64/cs.length}" width="${64/cs.length+.5}" height="64" fill="${c}"/>`).join('')}</g><use href="#ic-${t}" style="color:transparent"/></svg>`;
 const STILL=new Set(['massacre','assassination','displacement','mass-grave','famine','hostage-taking','coup','protest']);
 const conflictItem=c=>({kind:'conflict',id:c.id,type:c.type,name:c.name,at:c.at,cs:fills(c),live:!STILL.has(c.type)});
+// Battles, raids and other places with fighting, in every conflict. They load when the map is zoomed in, or with the panel of a conflict
+let EV=null,askedE=false;const evOf=new Map(),MORE={};
+function fetchEvents(){if(askedE)return;askedE=true;load(DIR+'battles.json').then(l=>{
+  EV=l.map(([type,name,x,y,from,to,c,w,sides,f],id)=>({kind:'event',id,type,name,at:[x,y],from,to,c:A.conflicts[c].id,w,...(sides.length&&{[f&1?'victims':'between']:sides}),about:f&2,rough:f&4,live:!STILL.has(type),xy:proj([x,y])}));
+  symbols();if(open?.kind==='conflict')show('conflict',open.id,true)}).catch(()=>{askedE=false})}
+function eventsIn(y){let l=evOf.get(y);if(!l&&EV){l=EV.filter(e=>yr(e.from)<=y&&yr(e.to)>=y).sort((a,b)=>b.w-a.w);evOf.set(y,l)}return l??[]}
+const NEARER=2.6; // from this zoom on, conflicts open up into their battles
+// The most important ones in view, more of them the closer the map is
+function eventsShown(L){if(T.k<NEARER||!EV)return[];const own=L?new Set(L.snapshots[snap(L)].battles.map(b=>b.source)):null,max=W*H/9500,l=[];
+  for(const e of eventsIn(year)){const x=T.applyX(e.xy[0]),y=T.applyY(e.xy[1]);if(x<-20||x>W+20||y<-20||y>H+20||own?.has(e.name)||e.w<9-T.k*.55)continue;e.cs??=fills(e);l.push(e);if(l.length>max*3)break}return l}
 // What a detail map marks on its date: battles first, then who was stationed where
 function marks(L){const s=L.snapshots[snap(L)];return[...s.battles.map((b,i)=>({kind:'battle',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b),live:!STILL.has(b.type)})),...s.deployments.map((b,i)=>({kind:'post',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b)}))]}
 function symbols(){
-  const out=[],L=shown(),n=L?snap(L):0,items=active(year).filter(c=>!L||geoms[cellOf(c)]?.properties.c!==L.country).map(conflictItem);if(L)items.unshift(...marks(L));
-  for(const c of items){const p=T.apply(proj(c.at));if(p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>H+60)continue;const h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(c.kind==='conflict'?27:29));h?h.m.push(c):out.push({p,m:[c]})}
-  for(const o of out)o.key=o.m.map(c=>c.kind+(c.kind==='conflict'?'':L.id+n)+c.id).join();
+  const out=[],L=shown(),n=L?snap(L):0,evs=eventsShown(L),near=T.k>5?new Set(eventsIn(year).map(e=>e.c)):null,room=W*H/9500,items=active(year).filter(c=>(!L||geoms[cellOf(c)]?.properties.c!==L.country)&&!near?.has(c.id)).map(conflictItem);if(L)items.unshift(...marks(L));items.push(...evs);if(T.k>NEARER*.75)fetchEvents();
+  for(const c of items){const p=T.apply(proj(c.at));if(p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>H+60)continue;const h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(c.kind==='conflict'?27:29));h?h.m.push(c):(c.kind!=='event'||out.length<room)&&out.push({p,m:[c]})}
+  for(const o of out)o.key=o.m.map(c=>c.kind+(c.kind==='conflict'||c.kind==='event'?'':L.id+n)+c.id).join();
   const j=SYM.selectAll('g.s').data(out,o=>o.key).join(e=>{const g=e.append('g').attr('class','s in').attr('tabindex',0).attr('role','button').attr('aria-label',o=>o.m.map(c=>c.name).join(', '));
     g.html(o=>{const c=o.m[0],ring=c.live?`<circle class="ring" r="15" stroke="${c.cs[0]}" style="animation-delay:-${(c.at[0]*37%20)/10}s"/>`:'';
       return`<circle class="hit" r="22" fill="transparent"/>${ring}${icon(c.type,c.cs,32,'x="-16" y="-16"')}${o.m.length>1?`<circle cx="14" cy="-13" r="9" fill="#fff" stroke="#10171E" stroke-width="1.5"/><text x="14" y="-8.8" font-size="12" style="fill:#000;stroke:none">${o.m.length}</text>`:''}`});return g});
   j.attr('transform',o=>`translate(${o.p})`).on('click',(e,o)=>{e.stopPropagation();pick(o)}).on('keydown',(e,o)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(o)}});
   fronts(L,n);labels(out);ties();
 }
-const pick=o=>{if(o.m.length===1)return show(o.m[0].kind,o.m[0].id);if(shown()&&o.m[0].kind!=='conflict'&&T.k<zoom.scaleExtent()[1]*.4)fly(o.m[0].at,T.k*2.2);list(o.m)};
+const pick=o=>{if(o.m.length===1)return show(o.m[0].kind,o.m[0].id);if((shown()||o.m.some(m=>m.kind==='event'))&&o.m[0].kind!=='conflict'&&T.k<zoom.scaleExtent()[1]*.4)fly(o.m[0].at,T.k*2.2);list(o.m)};
 // Active fronts and movements of a detail map. They sit in a group that moves with the map
 let march=[],drawnFor='';
 function fronts(L,n){
@@ -283,6 +299,9 @@ function labels(icons){
     if(zoomIn>1.2)city(2);if(zoomIn>3)city(3);
     if(zoomIn>5)names(L.feats.keys(),L.xy,L.box2,i=>L.feats[i].properties.n,'v','town');
   }
+  // Towns everywhere, the largest first
+  if(G&&T.k>SHOWN[1]){let m=0;const by=[[8,4,'start'],[-8,4,'end'],[0,-9,'middle'],[0,18,'middle']];
+    for(const q of G.places){if(T.k<SHOWN[q.rank]||m>70)break;if(L&&q.c===L.country)continue;const p=T.apply(q.xy);if(p[0]<4||p[0]>W-4||p[1]<8||p[1]>H-120)continue;m++;put('g'+q.name+q.at,q.name,p,q.rank<2?14:q.rank<4?13:12,'city',by)}}
   if(T.k>2.5)names(geoms.keys(),M0.xy,M0.box2,i=>main(i)!==i||L&&geoms[i].properties.c===L.country?'\u00a0'.repeat(400):regionName(i),'p','town');
   LAB.selectAll('g').data(d,s=>s.id).join(e=>{const g=e.append('g');g.append('circle').attr('r',2.6);g.append('text');return g}).attr('transform',s=>`translate(${s.x},${s.y})`).attr('class',s=>s.cls)
     .each(function(s){const c=this.firstChild,x=this.lastChild;c.setAttribute('display',s.dot?'inline':'none');if(s.dot){c.setAttribute('cx',s.dot[0]);c.setAttribute('cy',s.dot[1])}x.setAttribute('font-size',s.z);if(x.textContent!==s.t)x.textContent=s.t});
@@ -375,7 +394,7 @@ function size(){
   const of=n=>topojson.feature(topo,topo.objects[n]);
   spots=fade=shotK=wideK=null;drawnFor='';for(const L of loaded.values())if(L)shapeDetail(L);
   const small=d3.min(DET,d=>{const[p,q]=[proj([d.box[0][0],d.box[1][1]]),proj([d.box[1][0],d.box[0][1]])];return Math.max((q[0]-p[0])/W,(q[1]-p[1])/(H-150))});zoom.scaleExtent([LOW,Math.max(40,small?22/small:0)]);
-  shapeRegion(M0);if(M1)shapeRegion(M1);base=M0.base;
+  shapeRegion(M0);if(M1)shapeRegion(M1);if(G)shapeGround();base=M0.base;
   const all=path.bounds(of('around')),land=path.bounds(of('cells')),x0=Math.min(all[0][0],land[0][0]),y0=Math.min(all[0][1],land[0][1]),x1=Math.max(all[1][0],land[1][0]),y1=Math.max(all[1][1],land[1][1]);
   zoom.translateExtent([[Math.min(x0,0),Math.min(y0,0)-60],[Math.max(x1,W),Math.max(y1,H)+160]]);
   if(!first&&mid0)svg.call(zoom.translateTo,...proj(mid0));
@@ -441,7 +460,7 @@ function changes(y){
     if(!m.has(k))m.set(k,{area,b,c,a,when:b[3]>=0?A.control[b[3]].from:A.control[a[3]]?.to})});
   return[...m.values()].sort((p,q)=>String(p.when).localeCompare(q.when)).map(({area,b,c,a})=>`<li><b>${esc(area)}:</b> ${isOwn(b,c)?`${S[b[1]].name===A.countries[c]?'own government':esc(S[b[1]].name)}${a[2]==='contested'?', no longer contested':isOwn(a,c)?'':', no longer under '+esc(S[a[1]].name)}`:esc(holds(b,c).replace(/^./,x=>x.toLowerCase()))}</li>`);
 }
-const METHOD=()=>`<details><summary>Method and sources${GO}</summary><p class="dim">Tap the map to select a region, tap twice for the country, or press and hold for all land with the same holder.</p><p class="dim">The map shows the situation on 31 December of each year${year===Y1?`, and for ${Y1} on ${day(A.asOf)}`:''}. Control is recorded by modern province. Where town by town maps exist, as for Lebanon since 1975 and for recent wars, provinces are cut along the line between the two sides, and the line is halfway between neighbouring towns. Elsewhere front lines and old borders are approximate. Zoom in where a detail map exists to see it town by town. Moving colours show the direction of a change, not its real pace or route. Short occupations inside a year do not show. The flag on a piece of land is that of whoever held it. A paler flag is a protectorate, and stripes mean contested.${Object.entries(A.keepsFlag??{}).map(([c,l])=>` ${A.countries[c]} held by ${l.map(s=>S[s].name).join(' or ')}: their own flag, with stripes.`).join('')} Flags use the design of the period where it is known, and a plain colour means no flag is known.</p><p class="dim">Icons show the two sides of a conflict by colour, taken from their flags. If both would be the same, one side uses the next colour of its flag. For massacres and similar events the colour is that of the victims. With more than two sides, the icon takes the colour of the land it is on.</p><p class="dim">Select a side to see its links. A green arc is an ally or a supporter, and the dots move from the side that gives support to the side that gets it. A red arc is an opponent. Links are recorded by year. Each one names its source, and says so when the evidence is less certain.</p><p class="dim">Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Each entry names the works it rests on, as cited in the Wikipedia article given with it. Town by town control: the maps kept by Wikipedia editors, at the end of each year. Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) and <a href="flags/credits.html">Wikimedia Commons</a>. Symbols adapted from <a href="https://pictogrammers.com/library/mdi/">Pictogrammers</a> (Apache 2.0), <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0), <a href="https://game-icons.net/">Game-icons.net</a> by Cathelineau, Darkzaitzev, Delapouite, Lorc, Quoting, Sbed and Skoll (CC BY 3.0), and UN OCHA (CC0). <a href="https://github.com/ceid1987/cmap/blob/main/icons/README.md">Credits for each symbol</a></p></details><button class="refresh" data-refresh>Refresh app</button>`;
+const METHOD=()=>`<details><summary>Method and sources${GO}</summary><p class="dim">Tap the map to select a region, tap twice for the country, or press and hold for all land with the same holder.</p><p class="dim">The map shows the situation on 31 December of each year${year===Y1?`, and for ${Y1} on ${day(A.asOf)}`:''}. Control is recorded by modern province. Where town by town maps exist, as for Lebanon since 1975 and for recent wars, provinces are cut along the line between the two sides, and the line is halfway between neighbouring towns. Elsewhere front lines and old borders are approximate. Zoom in anywhere for towns, roads and battles. Lebanon from 1975 to 1990 also has a map town by town for each date. Moving colours show the direction of a change, not its real pace or route. Short occupations inside a year do not show. The flag on a piece of land is that of whoever held it. A paler flag is a protectorate, and stripes mean contested.${Object.entries(A.keepsFlag??{}).map(([c,l])=>` ${A.countries[c]} held by ${l.map(s=>S[s].name).join(' or ')}: their own flag, with stripes.`).join('')} Flags use the design of the period where it is known, and a plain colour means no flag is known.</p><p class="dim">Icons show the two sides of a conflict by colour, taken from their flags. If both would be the same, one side uses the next colour of its flag. For massacres and similar events the colour is that of the victims. With more than two sides, the icon takes the colour of the land it is on.</p><p class="dim">Select a side to see its links. A green arc is an ally or a supporter, and the dots move from the side that gives support to the side that gets it. A red arc is an opponent. Links are recorded by year. Each one names its source, and says so when the evidence is less certain.</p><p class="dim">Boundaries: <a href="https://www.naturalearthdata.com/">Natural Earth</a>, public domain. Each entry names the works it rests on, as cited in the Wikipedia article given with it. Town by town control: the maps kept by Wikipedia editors, at the end of each year. Battles: Wikidata (CC0) and Wikipedia (CC BY-SA 4.0), whose opening sentences are quoted and in places shortened. Outcomes and losses are given as Wikipedia lists them, and the sides often dispute them. Deaths in fighting: Uppsala Conflict Data Program, Georeferenced Event Dataset 25.1 (CC BY 4.0), 1989 to 2024. Flags: <a href="https://github.com/lipis/flag-icons">flag-icons</a> (MIT) and <a href="flags/credits.html">Wikimedia Commons</a>. Symbols adapted from <a href="https://pictogrammers.com/library/mdi/">Pictogrammers</a> (Apache 2.0), <a href="https://fontawesome.com/license/free">Font Awesome Free</a> (CC BY 4.0), <a href="https://game-icons.net/">Game-icons.net</a> by Cathelineau, Darkzaitzev, Delapouite, Lorc, Quoting, Sbed and Skoll (CC BY 3.0), and UN OCHA (CC0). <a href="https://github.com/ceid1987/cmap/blob/main/icons/README.md">Credits for each symbol</a></p></details><button class="refresh" data-refresh>Refresh app</button>`;
 const regionName=i=>(A.names?.[geoms[i].properties.n]??geoms[i].properties.n).replaceAll('`',"'").replace(/ \([^)]*\)$/,'');
 // Region, country or everything held by the same side: the same three steps as tap, double tap and hold
 function levels(kind){const L=shown();if(town!=null&&L){const s=heldBy(town);return`<div class="levels" role="group" aria-label="Select">${[['town','Town',L.feats[town].properties.n],['country','Country',A.countries[L.country]],...(S[s].group?[]:[['faction','Holder',S[s].short??S[s].name]])].map(([k,t,n])=>`<button data-k="${k}" aria-pressed="${k===kind}"><small>${t}</small>${esc(n)}</button>`).join('')}</div>`}
@@ -482,7 +501,8 @@ function slide(){const r=$('when2');if(!r)return;r.value=year;r.disabled=r.min==
 // ---- Panels of a detail map
 const DOWN=new Set(['town','battle','post','move','story']);
 const dRow=(k,i,o,small)=>`<button class="row" data-m="${k}" data-i="${i}">${icon(o.type,o.cs,30,'class="mi"')}<span>${esc(o.name)}<span>${esc(small)}</span></span>${GO}</button>`;
-const markRow=(L,o)=>{if(o.kind==='conflict')return cRow(A.conflicts.find(c=>c.id===o.id));const s=L.snapshots[snap(L)];return dRow(o.kind,o.id,o,o.kind==='battle'?s.battles[o.id].when:S[s.deployments[o.id].side].short??S[s.deployments[o.id].side].name)};
+const when=e=>{const d=s=>e.about?new Date(s+'T12:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):day(s),a=d(e.from),b=d(e.to);return a===b?a:`${a} to ${b}`};
+const markRow=(L,o)=>{if(o.kind==='event')return dRow('event',o.id,{...o,cs:o.cs??=fills(o)},when(o));if(o.kind==='conflict')return cRow(A.conflicts.find(c=>c.id===o.id));const s=L.snapshots[snap(L)];return dRow(o.kind,o.id,o,o.kind==='battle'?s.battles[o.id].when:S[s.deployments[o.id].side].short??S[s.deployments[o.id].side].name)};
 const many=n=>n.toLocaleString('en-GB');
 // Who holds how many towns on a date, most first
 const tally=(L,s)=>d3.rollups(L.feats.map((_,i)=>L.at(i,s)),l=>[l[0],l.length],r=>r[1]).sort((a,b)=>b[1][1]-a[1][1]);
@@ -499,6 +519,12 @@ const KM=6371,DVIEW={
   story(){const L=shown(),s=L.snapshots[snap(L)];return`<h2 id="shT">${esc(s.title)}</h2><p class="dim">${s.label}</p><p>${esc(s.summary)}</p><h3>What happened</h3><ul>${s.events.map(e=>`<li><b>${esc(e.when)}:</b> ${esc(e.text)}</li>`).join('')}</ul>${s.battles.length?`<h3>Fighting</h3>${marks(L).filter(m=>m.kind==='battle').map(m=>markRow(L,m)).join('')}`:''}<h3>Who held what</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}<h3>How sure is this?</h3><p class="dim"><b>${esc(s.confidence)}.</b> ${esc(s.basis)}</p><details><summary>Method and sources${GO}</summary><p class="dim">${esc(L.method)}</p><ul class="dim">${L.sources.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></details>`}
 };
 const sidesOf=(who,cs,victims)=>who.length?`<div class="sides">${who.map((s,i)=>{const n=`<i style="background:${cs[i]}"></i>${victims?'Victims: ':''}${esc(S[s].name)}`;return S[s].group?`<span>${n}</span>`:`<button data-s="${s}">${n}${GO}</button>`}).join('')}</div>`:'';
+// The battles of a conflict by date, the best known first in view
+function battlesOf(c){fetchEvents();if(!EV)return'';const l=EV.filter(e=>e.c===c.id),named=l.filter(e=>!/^Fighting( at |$)/.test(e.name)),now=named.filter(e=>yr(e.from)<=year&&yr(e.to)>=year),top=[...now.length?now:named].sort((a,b)=>b.w-a.w).slice(0,8).sort((a,b)=>a.from<b.from?-1:1),row=e=>markRow(null,e),rest=named.length-top.length;
+  if(!l.length)return'';const more=l.length-named.length;
+  return`<h3>Battles and attacks${now.length&&now.length<named.length?` in ${year}`:''}</h3>${top.map(row).join('')}${rest>0?`<details class="all" data-all="${c.id}"><summary>All ${many(named.length)} by date${GO}</summary></details>`:''}${more?`<p class="dim">${top.length?`Zoom in to see ${many(more)} more places`:`Zoom in to see ${many(more)} places`} with deaths in fighting, year by year.</p>`:''}`}
+const openEvent=i=>{const e=EV[i];if(year<yr(e.from)||year>yr(e.to))go(yr(e.from));fly(e.at,Math.max(T.k,9));show('event',i)};
+$('shBody').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.all||d.children.length>1)return;d.insertAdjacentHTML('beforeend',EV.filter(q=>q.c===d.dataset.all&&!/^Fighting( at |$)/.test(q.name)).map(q=>markRow(null,q)).join(''))},true);
 const VIEW={...DVIEW,
   country(c){const L=shown();if(L?.country===c)return`<h2 id="shT">${esc(A.countries[c])}</h2>${levels('country')}<h3>Who held it: ${L.snapshots[snap(L)].label}</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}`;
     const all=PICK.country(c),m=d3.groups(all,i=>at(i,year).slice(1,3).join());
@@ -509,8 +535,18 @@ const VIEW={...DVIEW,
   area(i){const g=geoms[i],c=g.properties.c,r=at(i,year),rec=A.control[r[3]],runs=[];
     for(const q of A.runs[i]){const l=runs.at(-1);if(l&&String(l.slice(1,3))===String(q.slice(1,3)))continue;runs.push(q)}
     return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. ${rec.zone?sources('zones',rec.source,rec.source,rec):sources('control',[rec.area,rec.state,rec.from].join('|'),rec.source)}</p>`:''}${split(i)}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
+  event(id){const e=EV[id],f=MORE[e.c],d=f?.[id],who=e.victims??e.between??[],c=A.conflicts.find(c=>c.id===e.c),p=d?.names;e.cs??=fills(e);
+    if(!f)load(`${DIR}battles/${e.c}.json`).then(m=>{MORE[e.c]=m;if(open?.kind==='event'&&open.id===id)show('event',id,true)}).catch(()=>{});
+    const n=(a,b,w)=>a===b?many(a):`${many(a)} ${w} ${many(b)}`,line=(t,v)=>v?`<p><b>${t}</b> ${esc(v)}</p>`:'',toll=t=>`the Uppsala Conflict Data Program counts about ${t}`;
+    return`<h2 id="shT">${esc(e.name)}</h2><p class="dim">${p?`${e.from===e.to?day(e.from):`${day(e.from)} to ${day(e.to)}`}`:when(e)}${d?.place?`. ${esc(d.place)}`:''}</p>${sidesOf(who,e.cs,!!e.victims)}${!d?'<p class="dim">Loading</p>':p?`
+      <p>${p[1]==='Civilians'?`Attacks on civilians by ${esc(p[0])}`:`${esc(p[0])} against ${esc(p[1])}`}. ${toll(`${many(d.best)} death${d.best===1?'':'s'} in ${n(d.n,d.n,'')} event${d.n===1?'':'s'} here in ${d.year}`).replace('the Upp','The Upp')}${d.low<d.high?`, with estimates from ${many(d.low)} to ${many(d.high)}`:''}.${d.civ?` ${many(d.civ)} of them ${d.civ===1?'was a civilian':'were civilians'}.`:''}</p>
+      <p class="dim">Counted within about 25 km. <span class="src">Source: <a href="https://ucdp.uu.se/downloads/">UCDP Georeferenced Event Dataset 25.1</a>, based on ${many(Math.max(d.reports,d.n))} report${Math.max(d.reports,d.n)===1?'':'s'}</span></p>`:`
+      ${d.text?`<p>${esc(d.text)}</p>`:''}${line('Outcome:',d.result)}${d.a||d.b?`<h3>Sides and losses</h3>${[[d.a,d.lost_a],[d.b,d.lost_b]].filter(q=>q[0]).map(([a,l])=>`<p>${esc(a)}${l?`<br><span class="dim">Losses: ${esc(l)}</span>`:''}</p>`).join('')}`:''}${line('Done by:',d.by)}${line('Target:',d.target)}${line(d.a?'Civilians and others:':'Losses:',d.losses)}
+      ${d.toll?.[year]?`<p>In ${year} ${toll(`${many(d.toll[year][0])} deaths`)} in fighting around here${d.toll[year][1]?`, ${many(d.toll[year][1])} of them civilians`:''}.</p>`:''}
+      <p class="dim">${e.rough?'The place on the map is approximate. ':''}${e.about?'The exact day is uncertain. ':''}<span class="src">Sources: ${[...d.works.map(([by,t,y,u])=>{const s=esc(by)+(y?` ${y}`:'');return u?`<a href="${esc(u)}" title="${esc(t)}">${s}</a>`:`<cite title="${esc(t)}">${s}</cite>`}),...(d.toll||d.ucdp?['<a href="https://ucdp.uu.se/downloads/">UCDP</a>']:[]),`<a href="${wiki(d.article)}">Wikipedia: ${esc(d.article)}</a>`].join('; ')}${d.cited>d.works.length?`, which cites ${many(d.cited)} works in all`:''}</span></p>`}
+      <h3>Part of</h3>${cRow(c)}`},
   conflict(id){const c=A.conflicts.find(c=>c.id===id),who=c.victims??c.between??[];
-    return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p><p><b>${esc(c.sides)}</b></p>${sidesOf(who,fills(c),!!c.victims)}<p>${esc(c.summary)}</p>${c.detail?`<button class="go2" data-z="${esc(c.detail)}">Zoom in to the detailed map</button>`:''}<p class="dim">${c.confidence==='high'?'Dates checked':c.confidence?'Dates checked, but the exact days are uncertain':'Dates not checked yet'}. ${sources('conflicts',c.id,c.source)}</p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}`}
+    return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p><p><b>${esc(c.sides)}</b></p>${sidesOf(who,fills(c),!!c.victims)}<p>${esc(c.summary)}</p>${c.detail?`<button class="go2" data-z="${esc(c.detail)}">Zoom in to the detailed map</button>`:''}<p class="dim">${c.confidence==='high'?'Dates checked':c.confidence?'Dates checked, but the exact days are uncertain':'Dates not checked yet'}. ${sources('conflicts',c.id,c.source)}</p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}${battlesOf(c)}`}
 };
 // The cells that belong to what the panel is about
 const PICK={area:i=>province(i).filter(j=>at(j,year)[1]===at(i,year)[1]),country:c=>geoms.filter(g=>g.properties.c===c).map(g=>g.i),faction:s=>{const L=shown();return geoms.filter(g=>at(g.i,year)[1]===s&&g.properties.c!==L?.country).map(g=>g.i)}};
@@ -523,13 +559,13 @@ function list(ms){const L=shown();open=null;sel=dsel=null;const s=$('sheet');$('
 function hide(){$('sheet').hidden=true;open=sel=dsel=null;$('date').setAttribute('aria-expanded',false);ties();later()}
 $('x').onclick=hide;$('date').onclick=()=>open?.kind==='year'||open?.kind==='story'?hide():show(shown()?'story':'year');
 $('shHead').oninput=e=>go(+e.target.value);
-$('shBody').onclick=e=>{const b=e.target.closest('button[data-k],button[data-s],button[data-c],button[data-z],button.row');if(!b)return;if(b.dataset.s)return openFaction(b.dataset.s);if(b.dataset.z)return goDetail(b.dataset.z);if(b.dataset.m){const L=shown(),i=+b.dataset.i,s=L.snapshots[snap(L)];fly((b.dataset.m==='battle'?s.battles:s.deployments)[i].at,Math.max(T.k,2.5*W/L.W));return show(b.dataset.m,i)}
+$('shBody').onclick=e=>{const b=e.target.closest('button[data-k],button[data-s],button[data-c],button[data-z],button.row');if(!b)return;if(b.dataset.s)return openFaction(b.dataset.s);if(b.dataset.z)return goDetail(b.dataset.z);if(b.dataset.m==='event')return openEvent(+b.dataset.i);if(b.dataset.m){const L=shown(),i=+b.dataset.i,s=L.snapshots[snap(L)];fly((b.dataset.m==='battle'?s.battles:s.deployments)[i].at,Math.max(T.k,2.5*W/L.W));return show(b.dataset.m,i)}
   if(b.dataset.n){const d=DET[shown().k],i=+b.dataset.n;return go(yr(d.stops[i][0]),false,{id:d.id,i})}
   if(b.dataset.k){choose(b.dataset.k==='town'?'area':b.dataset.k,town!=null&&shown()?{town}:{i:spot});$('shBody').querySelector('[data-k][aria-pressed=true]')?.focus()}else if(b.dataset.c){openConflict(b.dataset.c)}else if(b.dataset.y)go(+b.dataset.y)};
 
 // Opens a conflict from anywhere, moving to a year in which it was under way
 function openConflict(id){const c=A.conflicts.find(c=>c.id===id),a=yr(c.from),b=c.to?yr(c.to):Y1;if(year<a||year>b)go(a);show('conflict',id);fly(c.at)}
-window.atlas={held:(i,y)=>i<0?null:at(i,y).slice(1,3),detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
+window.atlas={events:()=>SYM.selectAll('g.s').data().filter(o=>o.m.some(m=>m.kind==='event')).length,held:(i,y)=>i<0?null:at(i,y).slice(1,3),detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
 
 // ---- Legend: only what is on the map this year
 let leg=false;

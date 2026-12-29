@@ -1,0 +1,414 @@
+{
+"about": "Names of sides as they appear in the infoboxes of battle articles. @XXX is whoever governs that country on the date.",
+"patterns": [
+[
+"(?i)DFNS|democratic federation of northern|autonomous administration of north|syrian kurdistan|syriac union",
+"sdf"
+],
+[
+"(?i)\\bottoman",
+"ottoman"
+],
+[
+"(?i)turkey|türkiye|turkish (land|air|armed|army|gov|nation)|\\bTUR\\b|grand national assembly|kemalist",
+"@TUR"
+],
+[
+"(?i)german|nazi|\\bGER\\b",
+"germany"
+],
+[
+"(?i)united kingdom|brit(ish|ain)|\\bUK(GBI)?\\b|\\bGBR\\b|england|australia|new zealand|british raj|anzac",
+"britain"
+],
+[
+"(?i)france|french|\\bFRA\\b",
+"france"
+],
+[
+"(?i)soviet|\\bUSSR\\b",
+"soviet"
+],
+[
+"(?i)russia",
+"russia"
+],
+[
+"(?i)kingdom of greece|greece|hellenic|\\bGRE\\b",
+"greece"
+],
+[
+"(?i)ital(y|ian)",
+"italy"
+],
+[
+"(?i)spain|spanish",
+"spain"
+],
+[
+"(?i)united states|\\bUSA?\\b|\\bU\\.S\\.",
+"usa"
+],
+[
+"(?i)multi-?national force|coalition",
+"coalition"
+],
+[
+"(?i)israel|\\bIDF\\b|\\bISR\\b",
+"israel"
+],
+[
+"(?i)haganah|irgun|palmach|\\blehi\\b|yishuv|jewish",
+"jewish-forces"
+],
+[
+"(?i)egypt|\\bEGY\\b|united arab republic",
+"@EGY"
+],
+[
+"(?i)jordan|transjordan|arab legion",
+"@JOR"
+],
+[
+"(?i)hashemite|hejaz|sharif|arab revolt",
+"hejaz"
+],
+[
+"(?i)iraqi kurd|kurdistan region|peshmerga|kurdistan democratic party(?! of (iran|syria))|patriotic union|\\bPUK\\b|\\bKDP\\b",
+"kurdistan"
+],
+[
+"(?i)iraq(?!i? kurd)|\\bIRQ\\b",
+"@IRQ"
+],
+[
+"(?i)syrian democratic forces|\\bSDF\\b|people'?s protection|\\bYPG\\b|women'?s protection|\\bYPJ\\b|rojava|autonomous administration|syriac military",
+"sdf"
+],
+[
+"(?i)syrian opposition|free syrian|syrian national (army|coalition)|islamic front|ahrar|tahrir al.sham|army of conquest|jaysh al.islam|southern front|syrian revolution|syrian rebel|failaq|sham legion|fatah halab|mujahideen shura|deir ez-zor military",
+"opposition"
+],
+[
+"(?i)al.nusra|al.qa.?.?da|\\bAQAP\\b|ansar al.sharia|al.qa.?ida",
+"al-qaeda"
+],
+[
+"(?i)islamic state|\\bISIL?S?\\b|daesh|caliphate",
+"is"
+],
+[
+"(?i)(ba.?athist )?syria(?!n (dem|opp|nat|reb|rev))|\\bSYR\\b|syrian (arab|army|armed)",
+"@SYR"
+],
+[
+"(?i)hezbollah|hizb",
+"hezbollah"
+],
+[
+"(?i)amal movement",
+"amal"
+],
+[
+"(?i)south lebanon army|\\bSLA\\b",
+"sla"
+],
+[
+"(?i)lebanese forces|kataeb|phalang|lebanese front",
+"lebanese-forces"
+],
+[
+"(?i)progressive socialist|\\bPSP\\b|lebanese national movement",
+"psp"
+],
+[
+"(?i)leban(on|ese arm)",
+"lebanon"
+],
+[
+"(?i)hamas|qassam",
+"hamas"
+],
+[
+"(?i)islamic jihad|\\bPIJ\\b",
+"pij"
+],
+[
+"(?i)\\bPLO\\b|palestine liberation|fatah|fedayeen",
+"fatah"
+],
+[
+"(?i)palestin",
+"palestinians"
+],
+[
+"(?i)army of the holy war|arab liberation army|arab higher committee",
+"palestinians"
+],
+[
+"(?i)kurdistan workers|\\bPKK\\b|\\bHPG\\b|\\bKCK\\b",
+"pkk"
+],
+[
+"(?i)iran(?!ian kurd)|persia|qajar|\\bIRN\\b|\\bIRI\\b",
+"@IRN"
+],
+[
+"(?i)mojahedin|mujahedin.e.khalq|\\bMEK\\b",
+"mek"
+],
+[
+"(?i)popular mobili|\\bPMF\\b|kata.?ib hez|asa.?ib|badr (org|brig)|mahdi army|islamic resistance in iraq",
+"pmf"
+],
+[
+"(?i)houthi|ansar allah|supreme political council",
+"houthi"
+],
+[
+"(?i)southern transitional|\\bSTC\\b|southern movement",
+"stc"
+],
+[
+"(?i)yemen",
+"@YEM"
+],
+[
+"(?i)saudi|nejd|ikhwan|\\bKSA\\b",
+"saudi"
+],
+[
+"(?i)rashid|jabal shammar",
+"rashid"
+],
+[
+"(?i)emirates|\\bUAE\\b",
+"uae"
+],
+[
+"(?i)\\boman\\b|muscat",
+"oman"
+],
+[
+"(?i)\\bPFLOAG|dhofar lib",
+"dhofar-rebels"
+],
+[
+"(?i)kuwait",
+"kuwait"
+],
+[
+"(?i)bahrain",
+"bahrain"
+],
+[
+"(?i)qatar",
+"qatar"
+],
+[
+"(?i)libyan national army|\\bLNA\\b|haftar|house of representatives|operation dignity",
+"haftar"
+],
+[
+"(?i)national transitional council|anti-gaddafi|\\bNTC\\b",
+"people"
+],
+[
+"(?i)libya|\\bGNA\\b|gaddafi|national accord",
+"libya"
+],
+[
+"(?i)s[ea]n[ou]ss?i",
+"senussi"
+],
+[
+"(?i)\\bFLN\\b|front de lib|national liberation front|\\bALN\\b",
+"fln"
+],
+[
+"(?i)algeria|\\bALG\\b",
+"algeria"
+],
+[
+"(?i)islamic group|islamic salvation|\\bGIA\\b|\\bAIS\\b",
+"islamists"
+],
+[
+"(?i)tunisia",
+"tunisia"
+],
+[
+"(?i)morocc|\\bMAR\\b",
+"morocco"
+],
+[
+"(?i)mauritania",
+"mauritania"
+],
+[
+"(?i)polisario|sahrawi",
+"polisario"
+],
+[
+"(?i)\\brif(f|ian)?\\b",
+"rif"
+],
+[
+"(?i)rapid support|\\bRSF\\b|janjaweed",
+"rsf"
+],
+[
+"(?i)sudan liberation movement|justice and equality|\\bJEM\\b",
+"darfur-rebels"
+],
+[
+"(?i)SPLM.?-?N|liberation movement.north",
+"splm-n"
+],
+[
+"(?i)south sudan",
+"south-sudan"
+],
+[
+"(?i)\\bSPL[AM]\\b|sudan people'?s liberation|anya.?nya",
+"spla"
+],
+[
+"(?i)(?<!south )sudan",
+"sudan"
+],
+[
+"(?i)armenia|dashnak|fedayi",
+"armenia"
+],
+[
+"(?i)assyrian",
+"assyrians"
+],
+[
+"(?i)yazidi|yezidi",
+"yazidis"
+],
+[
+"(?i)turkish cypriot|\\bTMT\\b|turkish resistance org",
+"turkish-cypriots"
+],
+[
+"(?i)\\bEOKA|greek cypriot",
+"greek-cypriots"
+],
+[
+"(?i)cyprus|cypriot national",
+"cyprus"
+],
+[
+"(?i)kurd|komala|ararat",
+"kurds"
+],
+[
+"(?i)coptic|christian",
+"people"
+],
+[
+"(?i)civilian|villagers|protest",
+"people"
+]
+],
+"codes": {
+"UK": "United Kingdom",
+"UKGBI": "United Kingdom",
+"GBR": "United Kingdom",
+"USA": "United States",
+"US": "United States",
+"ISR": "Israel",
+"EGY": "Egypt",
+"SYR": "Syria",
+"IRQ": "Iraq",
+"IRN": "Iran",
+"JOR": "Jordan",
+"LBN": "Lebanon",
+"LIB": "Lebanon",
+"LBY": "Libya",
+"TUR": "Turkey",
+"FRA": "France",
+"GER": "Germany",
+"ITA": "Italy",
+"AUS": "Australia",
+"NZL": "New Zealand",
+"IND": "India",
+"KSA": "Saudi Arabia",
+"UAE": "United Arab Emirates",
+"YEM": "Yemen",
+"RUS": "Russia",
+"PSE": "Palestine",
+"PLE": "Palestine",
+"GRE": "Greece",
+"CYP": "Cyprus",
+"MAR": "Morocco",
+"ALG": "Algeria",
+"ESP": "Spain",
+"CAN": "Canada",
+"USSR": "Soviet Union",
+"KUW": "Kuwait",
+"QAT": "Qatar",
+"BHR": "Bahrain",
+"OMN": "Oman",
+"SUD": "Sudan",
+"TUN": "Tunisia",
+"ARM": "Armenia"
+},
+"victims": [
+[
+"(?i)\\bjew(s|ish)\\b",
+"jewish"
+],
+[
+"(?i)palestinians?\\b",
+"palestinians"
+],
+[
+"(?i)\\bgazans?\\b",
+"palestinians"
+],
+[
+"(?i)\\bisraelis?\\b",
+"israel"
+],
+[
+"(?i)turkish.cypriots?",
+"turkish-cypriots"
+],
+[
+"(?i)greek.cypriots?",
+"greek-cypriots"
+],
+[
+"(?i)armenians?\\b",
+"armenians"
+],
+[
+"(?i)assyrians?\\b|syriacs?\\b|chaldean",
+"assyrians"
+],
+[
+"(?i)kurd(s|ish)\\b",
+"kurds"
+],
+[
+"(?i)yazidis?|yezidis?",
+"yazidis"
+],
+[
+"(?i)algerians?\\b|algerian (muslim|civil)",
+"algerians"
+],
+[
+"(?i)maronites?|lebanese christians?",
+"lebanese-christians"
+],
+[
+"(?i)protest[eo]rs|demonstrators|rebels",
+"people"
+]
+]
+}

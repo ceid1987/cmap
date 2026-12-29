@@ -20,6 +20,11 @@
   "al-qaeda.svg": [
    "white"
   ],
+  "arab-federation.svg": [
+   "red",
+   "yellow",
+   "white"
+  ],
   "armenia-1918.svg": [
    "yellow",
    "red",
@@ -36,6 +41,13 @@
   ],
   "de-empire.svg": [
    "red",
+   "white"
+  ],
+  "druze.svg": [
+   "green",
+   "red",
+   "yellow",
+   "blue",
    "white"
   ],
   "dz.svg": [
@@ -78,6 +90,10 @@
   "hatay.svg": [
    "red",
    "white"
+  ],
+  "hezbollah.svg": [
+   "yellow",
+   "green"
   ],
   "il.svg": [
    "blue",

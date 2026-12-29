@@ -22,3 +22,42 @@ Benghazi,20.08,32.10,2019,haftar,https://en.wikipedia.org/wiki/Battle_of_Benghaz
 Misrata,15.08,32.36,2024,libya,https://en.wikipedia.org/wiki/Misrata
 Sirte,16.59,31.18,2024,haftar,https://en.wikipedia.org/wiki/Battle_of_Sirte_(2020)
 Kufra,23.31,24.19,2024,haftar,https://en.wikipedia.org/wiki/Kufra
+Raqqa,39.01,35.95,2015,is,https://en.wikipedia.org/wiki/Battle_of_Raqqa_(2017)
+Raqqa,39.01,35.95,2018,sdf,https://en.wikipedia.org/wiki/Battle_of_Raqqa_(2017)
+Kobani,38.35,36.87,2015,sdf,https://en.wikipedia.org/wiki/Siege_of_Kobanî
+Manbij,37.955,36.528,2015,is,https://en.wikipedia.org/wiki/Manbij_offensive_(2016)
+Manbij,37.955,36.528,2016,sdf,https://en.wikipedia.org/wiki/Manbij_offensive_(2016)
+Afrin,36.869,36.512,2017,sdf,https://en.wikipedia.org/wiki/Operation_Olive_Branch
+Afrin,36.869,36.512,2018,opposition,https://en.wikipedia.org/wiki/Operation_Olive_Branch
+Idlib,36.634,35.931,2016,opposition,https://en.wikipedia.org/wiki/Battle_of_Idlib_(2015)
+Idlib,36.634,35.931,2022,opposition,https://en.wikipedia.org/wiki/Battle_of_Idlib_(2015)
+Khan Shaykhun,36.651,35.442,2018,opposition,https://en.wikipedia.org/wiki/Northwestern_Syria_offensive_(April–August_2019)
+Khan Shaykhun,36.651,35.442,2019,syria-assad,https://en.wikipedia.org/wiki/Northwestern_Syria_offensive_(April–August_2019)
+Palmyra,38.284,34.561,2015,is,https://en.wikipedia.org/wiki/Palmyra_offensive_(2017)
+Palmyra,38.284,34.561,2017,syria-assad,https://en.wikipedia.org/wiki/Palmyra_offensive_(2017)
+Al-Bukamal,40.918,34.452,2016,is,https://en.wikipedia.org/wiki/2017_Abu_Kamal_offensive
+Al-Bukamal,40.918,34.452,2017,syria-assad,https://en.wikipedia.org/wiki/2017_Abu_Kamal_offensive
+Hasakah,40.742,36.507,2021,sdf,https://en.wikipedia.org/wiki/Battle_of_al-Hasakah_(2015)
+Latakia,35.79,35.53,2015,syria-assad,https://en.wikipedia.org/wiki/Latakia_offensive_(2015–2016)
+Homs,36.72,34.73,2015,syria-assad,https://en.wikipedia.org/wiki/Siege_of_Homs
+Al-Bab,37.516,36.372,2016,is,https://en.wikipedia.org/wiki/Battle_of_al-Bab
+Al-Bab,37.516,36.372,2017,opposition,https://en.wikipedia.org/wiki/Battle_of_al-Bab
+Suwayda,36.57,32.709,2017,syria-assad,https://en.wikipedia.org/wiki/Suwayda_Governorate
+Suwayda,36.57,32.709,2026,suwayda,https://en.wikipedia.org/wiki/Suwayda_Governorate
+Nawa,36.04,32.89,2017,opposition,https://en.wikipedia.org/wiki/2018_Southern_Syria_offensive
+Nawa,36.04,32.89,2018,syria-assad,https://en.wikipedia.org/wiki/2018_Southern_Syria_offensive
+Damascus,36.292,33.513,2016,syria-assad,https://en.wikipedia.org/wiki/Syrian_civil_war
+Damascus,36.292,33.513,2025,syria-new,https://en.wikipedia.org/wiki/Fall_of_the_Assad_regime
+Deir ez-Zor,40.14,35.335,2018,syria-assad,https://en.wikipedia.org/wiki/Deir_ez-Zor_campaign_(2017–2019)
+Raqqa,39.01,35.95,2026,syria-new,https://en.wikipedia.org/wiki/2026_northeastern_Syria_offensive
+Mosul,43.13,36.34,2015,is,https://en.wikipedia.org/wiki/Battle_of_Mosul_(2016–2017)
+Mosul,43.13,36.34,2017,iraq,https://en.wikipedia.org/wiki/Battle_of_Mosul_(2016–2017)
+Kirkuk,44.39,35.47,2015,kurdistan,https://en.wikipedia.org/wiki/2017_Iraqi–Kurdish_conflict
+Kirkuk,44.39,35.47,2017,iraq,https://en.wikipedia.org/wiki/2017_Iraqi–Kurdish_conflict
+Erbil,44.01,36.19,2016,kurdistan,https://en.wikipedia.org/wiki/Kurdistan_Region
+Baghdad,44.36,33.31,2014,iraq,https://en.wikipedia.org/wiki/War_in_Iraq_(2013–2017)
+Basra,47.8,30.5,2015,iraq,https://en.wikipedia.org/wiki/War_in_Iraq_(2013–2017)
+Tikrit,43.68,34.61,2014,is,https://en.wikipedia.org/wiki/Second_Battle_of_Tikrit
+Tikrit,43.68,34.61,2015,iraq,https://en.wikipedia.org/wiki/Second_Battle_of_Tikrit
+Fallujah,43.78,33.35,2015,is,https://en.wikipedia.org/wiki/Third_Battle_of_Fallujah
+Fallujah,43.78,33.35,2016,iraq,https://en.wikipedia.org/wiki/Third_Battle_of_Fallujah

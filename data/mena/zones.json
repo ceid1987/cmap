@@ -1,17 +1,487 @@
 [
-{"id": "lebanon", "provinces": ["LBN"], "spacing": 0.3, "least_km2": 6, "reach": 15, "hold_km": {"2023": 2.5, "2026": 5.5}, "from": [
-  {"detail": "lebanon-1975-1990", "source": "Lebanese Civil War", "years": [1975, 1990]},
-  {"detail": "lebanon-1975-1990", "source": "Israeli occupation of Southern Lebanon (1982–2000)", "years": [1991, 1999], "sides": ["sla"], "as": {"sla": "israel"}},
-  {"pages": {"Israeli-Palestinian conflict detailed map": {"2023": {"blue": "israel", "red": "own", "grey": "own", "purple": "ring"}}, "Lebanese insurgency detailed map": {"2023": {"blue": "own", "red": "own", "grey": "own"}, "2026": {"red": "own", "grey": "own"}}}, "source": "Israeli occupation of Southern Lebanon (2026)", "years": [2023, 2100], "before": 2023}]},
-{"id": "gaza", "provinces": ["PSX/Gaza Strip"], "spacing": 0.3, "least_km2": 1.2, "reach": 8, "least": 6, "from": [
-  {"pages": {"Israeli-Palestinian conflict detailed map": {"2023": {"blue": "israel", "lime": "hamas", "bright-green": "hamas", "green": "hamas"}}}, "source": "Gaza war", "years": [2023, 2100], "across": true}]},
-{"id": "south-syria", "provinces": ["SYR/Quneitra", "SYR/UNDOF", "SYR/Dar`a", "SYR/Rif Dimashq"], "spacing": 0.5, "least_km2": 10, "reach": 12, "hold_km": {"2024": 3}, "from": [
-  {"pages": {"Israeli-Palestinian conflict detailed map": {"2024": {"blue": "israel", "dark red": "own", "red": "own"}}}, "source": "Israeli invasion of Syria (2024–present)", "years": [2024, 2100]}]},
-{"id": "sudan", "provinces": ["SDN"], "spacing": 2, "least_km2": 1500, "reach": 150, "from": [
-  {"pages": {"2023 Sudanese Clashes detailed map": {"2023": {"red": "own", "blue": "rsf", "yellow": "splm-n", "orange": "splm-n", "purple": "darfur-rebels"}}}, "source": "Sudanese civil war (2023–present)", "years": [2023, 2100]}]},
-{"id": "yemen", "provinces": ["YEM"], "spacing": 1.5, "least_km2": 450, "reach": 60, "local": ["al-qaeda"], "local_km": 10, "from": [
-  {"pages": {"Yemeni Civil War detailed map": {"2015": {"red": "own", "lime": "houthi", "green": "houthi", "grey": "own+al-qaeda", "black": "own+al-qaeda", "yellow": "stc"}}}, "source": "Yemeni civil war (2014–present)", "years": [2015, 2100]}]},
-{"id": "libya", "provinces": ["LBY"], "spacing": 2, "least_km2": 300, "reach": 200, "local": ["is"], "local_km": 25, "from": [
-  {"pages": {"Libyan Civil War detailed map": {"2014": {"red": "haftar", "lime": "own", "green": "own", "black": "is", "grey": "is"}}}, "source": "Libyan civil war (2014–2020)", "years": [2014, 2019]},
-  {"pages": {"Libyan Civil War detailed map": {"2020": {"red": "haftar", "lime": "own", "green": "own"}}}, "source": "Libyan crisis (2011–present)", "years": [2020, 2100]}]}
+ {
+  "id": "lebanon",
+  "provinces": [
+   "LBN"
+  ],
+  "spacing": 0.3,
+  "least_km2": 6,
+  "reach": 15,
+  "hold_km": {
+   "2023": 2.5,
+   "2026": 5.5
+  },
+  "from": [
+   {
+    "detail": "lebanon-1975-1990",
+    "source": "Lebanese Civil War",
+    "years": [
+     1975,
+     1990
+    ]
+   },
+   {
+    "detail": "lebanon-1975-1990",
+    "source": "Israeli occupation of Southern Lebanon (1982–2000)",
+    "years": [
+     1991,
+     1999
+    ],
+    "sides": [
+     "sla"
+    ],
+    "as": {
+     "sla": "israel"
+    }
+   },
+   {
+    "pages": {
+     "Israeli-Palestinian conflict detailed map": {
+      "2023": {
+       "blue": "israel",
+       "red": "own",
+       "grey": "own",
+       "purple": "ring"
+      }
+     },
+     "Lebanese insurgency detailed map": {
+      "2023": {
+       "blue": "own",
+       "red": "own",
+       "grey": "own"
+      },
+      "2026": {
+       "red": "own",
+       "grey": "own"
+      }
+     }
+    },
+    "source": "Israeli occupation of Southern Lebanon (2026)",
+    "years": [
+     2023,
+     2100
+    ],
+    "before": 2023
+   }
+  ]
+ },
+ {
+  "id": "gaza",
+  "provinces": [
+   "PSX/Gaza Strip"
+  ],
+  "spacing": 0.3,
+  "least_km2": 1.2,
+  "reach": 8,
+  "least": 6,
+  "from": [
+   {
+    "pages": {
+     "Israeli-Palestinian conflict detailed map": {
+      "2023": {
+       "blue": "israel",
+       "lime": "hamas",
+       "bright-green": "hamas",
+       "green": "hamas"
+      }
+     }
+    },
+    "source": "Gaza war",
+    "years": [
+     2023,
+     2100
+    ],
+    "across": true
+   }
+  ]
+ },
+ {
+  "id": "south-syria",
+  "provinces": [
+   "SYR/Quneitra",
+   "SYR/UNDOF",
+   "SYR/Dar`a",
+   "SYR/Rif Dimashq"
+  ],
+  "spacing": 0.7,
+  "least_km2": 12,
+  "reach": 200,
+  "hold_km": {
+   "2014": 99,
+   "2024": 3
+  },
+  "from": [
+   {
+    "pages": {
+     "Syrian Civil War detailed map": {
+      "2014": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "al-qaeda",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "al-qaeda",
+       "trk": "opposition",
+       "rca": "opposition"
+      },
+      "2017": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "opposition",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "opposition",
+       "trk": "opposition",
+       "rca": "opposition"
+      }
+     },
+     "Syrian Civil War overview map": {
+      "2014": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "al-qaeda",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "al-qaeda",
+       "trk": "opposition",
+       "rca": "opposition"
+      },
+      "2017": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "opposition",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "opposition",
+       "trk": "opposition",
+       "rca": "opposition"
+      }
+     }
+    },
+    "source": "Syrian civil war",
+    "years": [
+     2014,
+     2023
+    ]
+   },
+   {
+    "pages": {
+     "Israeli-Palestinian conflict detailed map": {
+      "2024": {
+       "blue": "israel",
+       "dark red": "own",
+       "red": "own"
+      }
+     }
+    },
+    "source": "Israeli invasion of Syria (2024–present)",
+    "years": [
+     2024,
+     2100
+    ]
+   }
+  ],
+  "local": [
+   "is",
+   "al-qaeda"
+  ],
+  "local_km": 15
+ },
+ {
+  "id": "sudan",
+  "provinces": [
+   "SDN"
+  ],
+  "spacing": 2,
+  "least_km2": 1500,
+  "reach": 150,
+  "from": [
+   {
+    "pages": {
+     "2023 Sudanese Clashes detailed map": {
+      "2023": {
+       "red": "own",
+       "blue": "rsf",
+       "yellow": "splm-n",
+       "orange": "splm-n",
+       "purple": "darfur-rebels"
+      }
+     }
+    },
+    "source": "Sudanese civil war (2023–present)",
+    "years": [
+     2023,
+     2100
+    ]
+   }
+  ]
+ },
+ {
+  "id": "yemen",
+  "provinces": [
+   "YEM"
+  ],
+  "spacing": 1.5,
+  "least_km2": 450,
+  "reach": 60,
+  "local": [
+   "al-qaeda"
+  ],
+  "local_km": 10,
+  "from": [
+   {
+    "pages": {
+     "Yemeni Civil War detailed map": {
+      "2015": {
+       "red": "own",
+       "lime": "houthi",
+       "green": "houthi",
+       "grey": "own+al-qaeda",
+       "black": "own+al-qaeda",
+       "yellow": "stc"
+      }
+     }
+    },
+    "source": "Yemeni civil war (2014–present)",
+    "years": [
+     2015,
+     2100
+    ]
+   }
+  ]
+ },
+ {
+  "id": "libya",
+  "provinces": [
+   "LBY"
+  ],
+  "spacing": 2,
+  "least_km2": 300,
+  "reach": 200,
+  "local": [
+   "is"
+  ],
+  "local_km": 25,
+  "from": [
+   {
+    "pages": {
+     "Libyan Civil War detailed map": {
+      "2014": {
+       "red": "haftar",
+       "lime": "own",
+       "green": "own",
+       "black": "is",
+       "grey": "is"
+      }
+     }
+    },
+    "source": "Libyan civil war (2014–2020)",
+    "years": [
+     2014,
+     2019
+    ]
+   },
+   {
+    "pages": {
+     "Libyan Civil War detailed map": {
+      "2020": {
+       "red": "haftar",
+       "lime": "own",
+       "green": "own"
+      }
+     }
+    },
+    "source": "Libyan crisis (2011–present)",
+    "years": [
+     2020,
+     2100
+    ]
+   }
+  ]
+ },
+ {
+  "id": "syria",
+  "provinces": [
+   "SYR/Aleppo",
+   "SYR/Ar Raqqah",
+   "SYR/As Suwayda'",
+   "SYR/Damascus",
+   "SYR/Dayr Az Zawr",
+   "SYR/Hamah",
+   "SYR/Hasaka (Al Haksa)",
+   "SYR/Homs (Hims)",
+   "SYR/Idlib",
+   "SYR/Lattakia",
+   "SYR/Tartus"
+  ],
+  "spacing": 1.5,
+  "least_km2": 100,
+  "reach": 200,
+  "local": [
+   "is",
+   "al-qaeda"
+  ],
+  "local_km": 25,
+  "from": [
+   {
+    "pages": {
+     "Syrian Civil War detailed map": {
+      "2014": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "al-qaeda",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "al-qaeda",
+       "trk": "opposition",
+       "rca": "opposition"
+      },
+      "2017": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "opposition",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "opposition",
+       "trk": "opposition",
+       "rca": "opposition"
+      },
+      "2024": {
+       "grey": "own",
+       "green": "opposition",
+       "yellow": "sdf",
+       "lime": "own",
+       "red": "own",
+       "black": "is",
+       "teal": "own"
+      }
+     },
+     "Syrian Civil War overview map": {
+      "2014": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "al-qaeda",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "al-qaeda",
+       "trk": "opposition",
+       "rca": "opposition"
+      },
+      "2017": {
+       "red": "own",
+       "lime": "opposition",
+       "black": "is",
+       "yellow": "sdf",
+       "grey": "opposition",
+       "gov": "own",
+       "opp": "opposition",
+       "is": "is",
+       "sdf": "sdf",
+       "jan": "opposition",
+       "trk": "opposition",
+       "rca": "opposition"
+      }
+     }
+    },
+    "source": "Syrian civil war",
+    "years": [
+     2014,
+     2024
+    ]
+   },
+   {
+    "pages": {
+     "Syrian Civil War detailed map": {
+      "2025": {
+       "grey": "own",
+       "green": "opposition",
+       "yellow": "sdf",
+       "lime": "suwayda",
+       "red": "own",
+       "black": "is",
+       "teal": "own",
+       "blue": "israel"
+      },
+      "2026": {
+       "grey": "own",
+       "green": "opposition",
+       "yellow": "own",
+       "lime": "suwayda",
+       "red": "own",
+       "black": "is",
+       "teal": "own",
+       "blue": "israel"
+      }
+     }
+    },
+    "source": "2026 northeastern Syria offensive",
+    "years": [
+     2025,
+     2100
+    ]
+   }
+  ],
+  "town": 12
+ },
+ {
+  "id": "iraq",
+  "provinces": [
+   "IRQ"
+  ],
+  "spacing": 1.6,
+  "least_km2": 100,
+  "reach": 200,
+  "from": [
+   {
+    "pages": {
+     "Iraqi insurgency detailed map": {
+      "2014": {
+       "red": "own",
+       "black": "is",
+       "yellow": "kurdistan"
+      },
+      "2016": {
+       "gov": "own",
+       "is": "is",
+       "sdf": "kurdistan"
+      }
+     }
+    },
+    "source": "War in Iraq (2013–2017)",
+    "years": [
+     2014,
+     2017
+    ]
+   }
+  ],
+  "town": 12
+ }
 ]

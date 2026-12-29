@@ -7,7 +7,7 @@ from pathlib import Path
 from shapely import STRtree,voronoi_polygons
 from shapely.geometry import MultiPoint,Point,mapping,shape
 from shapely.ops import unary_union
-sys.path.insert(0,str(Path(__file__).parent));from live import load,marks
+sys.path.insert(0,str(Path(__file__).parent));from live import load,SIZE,marks
 R=Path(__file__).resolve().parents[2];D=R/'data/mena';C=R/'raw/mena/cells.geojson';WHOLE=R/'raw/mena/cells-whole.geojson'
 Z=json.load(open(D/'zones.json'));countries=json.load(open(D/'states.json'))['countries'];cells=json.load(open(WHOLE))['features'];now=datetime.date.today().year
 own=lambda c,y:[s for s,f in countries[c]['own'] if f<=f'{y}-12-31'][-1]
@@ -59,10 +59,9 @@ for z in Z:
     if not year: print(z['id'],'no data yet');new+=mine;continue
     # One seed per place, thinned out to the spacing the map needs
     gap=z['spacing']/111;seeds=[];grid={}
-    for l in year.values():
-        for x,q,*_ in l:
-            c=(round(x*k/gap),round(q/gap))
-            if c not in grid: grid[c]=1;seeds.append((x,q))
+    for x,q in sorted({(x,q) for l in year.values() for x,q,*_ in l},key=lambda p:(-SIZE.get(p,0),p)):
+        c=(round(x*k/gap),round(q/gap))
+        if c not in grid: grid[c]=1;seeds.append((x,q))
     # Land that only counts for a short way around a place needs an edge there: a ring of points twice as far out
     few=set(z.get('local',[]));rims=[]
     for l in year.values():
@@ -99,10 +98,12 @@ for z in Z:
                 q=v.intersection(g)
                 if q.area>0: by[vec[i]].append(q)
         P=[[p,v] for v,l in by.items() for p in parts(unary_union(l))]
-        # Specks join the neighbour they share most of their edge with
+        # Specks join the neighbour they share most of their edge with. One around a large town stays, however small: sieges show there
+        town=[Point(*s) for s in seeds if SIZE.get(s,0)>=z.get('town',99)]
         while len(P)>1:
-            s=min(range(len(P)),key=lambda i:P[i][0].area)
-            if km2(P[s][0])>=z['least_km2']: break
+            l=[i for i in range(len(P)) if km2(P[i][0])<z['least_km2'] and not(km2(P[i][0])>2 and any(P[i][0].contains(t) for t in town))]
+            if not l: break
+            s=min(l,key=lambda i:P[i][0].area)
             p,_=P.pop(s);n=max(range(len(P)),key=lambda i:P[i][0].buffer(1e-6).intersection(p.boundary).length if P[i][0].distance(p)<1e-6 else -1)
             P[n][0]=unary_union([P[n][0],p.buffer(1e-7)]).buffer(0)
         # Neighbours that ended up with the same history are one piece

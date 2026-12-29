@@ -49,12 +49,12 @@ if sys.argv[1]=='articles':
     ev=json.load(open(RAW/'battles.json'))['events'];f=RAW/'battle_articles.json';T=json.load(open(f)) if f.exists() else {}
     todo=[a for a in dict.fromkeys(b['article'] for b in sorted(ev.values(),key=lambda b:-b['fame']) if b.get('article')) if a not in T]
     while todo:
-        ch=todo[:20];q=wiki(prop='revisions',rvprop='content',rvslots='main',redirects=1,titles='|'.join(ch));m=q['query'];to={t:t for t in ch}
+        ch=todo[:50];q=wiki(prop='revisions',rvprop='content',rvslots='main',redirects=1,titles='|'.join(ch));m=q['query'];to={t:t for t in ch}
         for k in('normalized','redirects'):
             for x in m.get(k,[]): to={t:(x['to'] if v==x['from'] else v) for t,v in to.items()}
         got={p['title']:p['revisions'][0]['slots']['main']['content'] for p in m['pages'] if 'revisions' in p};miss={p['title'] for p in m['pages'] if p.get('missing')}
         have=[t for t in ch if to[t] in got or to[t] in miss];T.update({t:got.get(to[t],'') for t in have})
-        todo=todo[20:]+[t for t in ch if t not in have]
-        if len(todo)%100<20: json.dump(T,open(f,'w'),ensure_ascii=False)
-        print(len(todo),'left',flush=True);time.sleep(4)
+        todo=todo[50:]+[t for t in ch if t not in have]
+        json.dump(T,open(f,'w'),ensure_ascii=False)
+        print(len(todo),'left',flush=True);time.sleep(6)
     json.dump(T,open(f,'w'),ensure_ascii=False)

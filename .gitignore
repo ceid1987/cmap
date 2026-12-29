@@ -14,3 +14,5 @@ __pycache__/
 data/*/reference-maps/
 docs/style-reference.jpg
 app/data/*/sources.json
+app/data/*/battles.json
+app/data/*/battles/

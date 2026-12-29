@@ -64,6 +64,22 @@ test('text in the data has no em dashes, and every conflict has a source',()=>{
   for(const c of A.conflicts){assert.ok(c.source);assert.doesNotMatch(c.name+c.sides+c.summary+(c.note??''),/—/,c.id)}
   for(const r of A.control)assert.doesNotMatch(r.note??'',/—/);
 });
+test('every battle has a place, dates, a known conflict and its works, and no em dashes',async()=>{
+  const B=JSON.parse(await readFile(new URL('data/mena/battles.json',root))),ids=new Set(A.conflicts.map(c=>c.id)),[[x0,y0],[x1,y1]]=A.bounds;assert.ok(B.length>400);
+  for(const b of B){assert.ok(ids.has(b.conflict),b.name);assert.ok(b.from<=b.to&&b.at[0]>=x0&&b.at[0]<=x1&&b.at[1]>=y0&&b.at[1]<=y1,b.name);assert.ok(b.article);assert.doesNotMatch(JSON.stringify({...b,works:0}),/—|\{\{|\[\[|<ref/,b.name)}
+  assert.ok(B.filter(b=>b.works.length>1).length>B.length*.9);
+});
+test('zooming in anywhere opens conflicts into battles, with towns and roads, and a battle names its sources',async()=>{
+  const{page,errors}=await open('#1942');assert.equal(await page.evaluate(()=>atlas.events()),0);
+  await page.evaluate(()=>atlas.zoomTo([29.4,30.9],14));await page.waitForFunction(()=>atlas.events()>0);
+  await page.waitForFunction(()=>[...document.querySelectorAll('.city text')].some(t=>t.textContent==='Alexandria'));
+  await page.evaluate(()=>[...document.querySelectorAll('g.s')].find(g=>/El Alamein/.test(g.getAttribute('aria-label'))).dispatchEvent(new MouseEvent('click',{bubbles:true})));
+  for(let i=0;i<4&&!await page.locator('#sheet .src').count();i++){await page.locator('#sheet button.row').first().click();await page.waitForTimeout(900)}
+  await page.waitForFunction(()=>document.querySelectorAll('#sheet .src a').length>2&&/Outcome/.test(document.querySelector('#sheet').textContent));
+  await page.click('#sheet button[data-c]');await page.waitForFunction(()=>/Battles and attacks/.test(document.querySelector('#sheet').textContent));
+  await page.locator('#sheet details.all summary').click();await page.waitForFunction(()=>document.querySelectorAll('#sheet details.all button.row').length>8);
+  assert.deepEqual(errors,[]);await page.close();
+});
 test('old links to the Lebanon map still work',async()=>{const page=await browser.newPage();for(const u of['#june-1986','lebanon/index.html#june-1986']){await page.goto('about:blank');await page.goto(base+u);await page.waitForFunction(()=>window.atlas?.detail()?.date==='1986-06')}await page.close()});
 test('no sideways overflow on phone or desktop',async()=>{for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('#1980',size);await page.click('#date');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}});
 
