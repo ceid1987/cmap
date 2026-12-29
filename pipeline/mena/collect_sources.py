@@ -102,6 +102,24 @@ for f in zones:
             if score>best.get(key(w),(0,))[0]: best[key(w)]=(score,w)
     for name,url in json.load(open(R/'data'/f['detail']/'conflict.json')).get('sources',[]) if 'detail' in f else []: best[name]=(4,{'title':name,'by':name,'year':'','url':url})
     keep('zones',f['source'],f['source'],[w for _,w in sorted(best.values(),key=lambda x:-x[0])[:5]])
+# What is still thin: every work an article cites counts for the conflict it is about, and the articles of battles are read too (battles.py)
+B=R/'raw/mena/battle_articles.json'
+if B.exists():
+    from cites import work
+    more={a:t for a,t in json.load(open(B)).items() if t and a not in full};full.update(more);HIT.clear();old,thin=thin,[]
+    for kind,k,art,_ in old:
+        l=out[kind][k]
+        if kind=='conflicts':
+            have={key(w) for w in l}
+            for m in re.finditer(r'\{\{\s*(?:cite|citation)\b(?:[^{}]|\{\{[^{}]*\}\})*\}\}',full.get(art) or '',re.S|re.I):
+                w=work(m[0])
+                if w and key(w) and key(w) not in have and len(l)<3: have.add(key(w));l.append(w)
+        elif kind=='relations':
+            a,_,b,y=k.split('|');r=next(r for r in rel if (r['side'],r['relation'],r['other'],r['from'])==tuple(k.split('|')));ys=near(r['from'],r['to']);l=elsewhere(art,l,ys if y!='1900' else near(r['to'] or '1914'),[pat(a),pat(b)])
+        elif kind=='control':
+            r=next(r for r in ctl if '|'.join((r['area'],r['state'],r['from']))==k);l=elsewhere(art,l,near(r['from'][:4],r['to'][:4]),[place(r['area']),*([] if r['state']=='none' else [pat(r['state'])])])
+        out[kind][k]=l
+        if len(l)<2: thin.append((kind,k,art,len(l)))
 json.dump(out,open(D/'sources.json','w'),ensure_ascii=False,indent=0)
 n=sum(map(len,out.values()));print(n,'records,',n-len(thin),'with two or more independent works,',len(thin),'with fewer')
 json.dump(thin,open(R/'raw/mena/thin.json','w'),ensure_ascii=False)

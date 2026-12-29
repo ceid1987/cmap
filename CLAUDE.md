@@ -19,6 +19,7 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - `app/lebanon/`: only a redirect, for old links
 - `app/flags/`: flags. SVG files are from flag-icons (MIT) or drawn here, WebP files are from Wikimedia Commons and must be credited (`credits.html`, written by `pipeline/mena/build_flags.py`)
 - `data/lebanon-1975-1990/`: a detail map: `conflict.json` (dates, battles, troops, movements, fronts), `control.csv` (one row per town, one column per date), `towns.json` (shapes, same order) and `ground.json` (roads, built-up areas). Sides are the ids of `data/mena/states.json`
+- `app/data/mena/ground.json`: towns, roads, built-up areas. `battles.json` and `battles/` are generated and load when zoomed in
 - `pipeline/`: scripts that build the map data
 - `app/pwa/`: install prompt and app icons. `app/vendor/`: D3, TopoJSON and Inter, served locally so the app works offline
 - `scripts/`: site build, service worker template, icon maker
@@ -39,7 +40,10 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - Panels have no box: a strong vignette darkens the map behind them, like the legend. Buttons are frosted glass (`--glass`, `--glass-on` in `app/atlas.css`).
 - Year by year map: tap selects a region, double tap the country, press and hold all land of the same holder. The panel offers the same three levels as buttons.
 - Year by year map: land shows the flag of whoever holds it (state, colonial power, faction or militia) at 25% opacity. One flag covers each connected stretch of land with the same holder. A second copy appears only where the holder's land does not touch. A fainter flag is a protectorate, stripes mean contested, a plain colour means no flag is known. Never invent a flag. Detail maps follow the same rules.
-- Level of detail follows the zoom: countries, then sharper lines and province names, then a detail map, then town names. A detail map is a folder in `data/` named under `details` in `region.json`. Outside its dates it shows the region's holders.
+- Level of detail follows the zoom, everywhere: countries and conflicts, then province names and the best known battles, then sharper lines, roads, towns and all battles. Once a conflict's battles show, its own icon goes. Thresholds are `NEARER`, `FINE` and `SHOWN` in `app/atlas.js`. Lebanon 1975 to 1990 also has a detail map with its own dates, troops and movements. A detail map is a folder in `data/` named under `details` in `region.json`. Outside its dates it shows the region's holders.
+- Front lines are never drawn by hand. They come from town by town maps through `data/mena/zones.json` and `pipeline/mena/extents.py`. When one looks wrong, add a known town to `checkpoints.csv` and fix the rule, not the shape.
+- `battles.json`, `fighting.json`, `extents.json` and `sources.json` are made by scripts. Fix the script or `combatants.json`, not the file. Colour a massacre by its victims only when the article names them, never by who did it.
+- A country's own flag stays on land another country occupies when `states.json` lists that country under `keepsFlag` (the Palestinian territories). Assad's Syria and the new Syria are two sides with their own flags.
 - Land that changes hands flows (3.2 s, `app/flow.js`): along the movement arrows on a detail map, from the border or the side's seat on the region map. Going back in time plays it in reverse. Fast scrolling and reduced motion skip it.
 - Flags are for land only. Icons use plain basic colours taken from the flags: half and half for two sides, the victims' colour for massacres, genocides and assassinations, the land's colour for more than two sides. Two sides never get the same colour.
 - Check on a 390 px phone and on desktop. Respect reduced motion. Touch targets are at least 24 px, 44 px for main controls.

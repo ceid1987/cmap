@@ -5073,6 +5073,11 @@
 "Module:Syrian Civil War detailed map",
 985609781,
 "2020-10-26"
+],
+[
+"Module:Syrian Civil War overview map",
+996043846,
+"2020-12-24"
 ]
 ],
 "2021": [
@@ -5080,6 +5085,11 @@
 "Module:Syrian Civil War detailed map",
 1059181206,
 "2021-12-07"
+],
+[
+"Module:Syrian Civil War overview map",
+1051252086,
+"2021-10-22"
 ]
 ],
 "2022": [
@@ -5087,12 +5097,22 @@
 "Module:Syrian Civil War detailed map",
 1121402070,
 "2022-11-12"
+],
+[
+"Module:Syrian Civil War overview map",
+1121391785,
+"2022-11-12"
 ]
 ],
 "2023": [
 [
 "Module:Syrian Civil War detailed map",
 1177925227,
+"2023-09-30"
+],
+[
+"Module:Syrian Civil War overview map",
+1177924901,
 "2023-09-30"
 ]
 ],
@@ -6336,23 +6356,6 @@
 "occupied"
 ],
 [
-2016,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/7": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
 2015,
 "is",
 "occupied"
@@ -6368,51 +6371,29 @@
 "own"
 ]
 ],
+"SYR/Dar`a/7": [
+[
+2014,
+"opposition",
+"contested"
+],
+[
+2015,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
 "SYR/Dar`a/8": [
-[
-2014,
-"opposition",
-"contested"
-],
-[
-2015,
-"opposition",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/9": [
-[
-2014,
-"opposition",
-"contested"
-],
-[
-2015,
-"opposition",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/10": [
 [
 2014,
 "syria-assad",
@@ -6444,9 +6425,53 @@
 "own"
 ]
 ],
+"SYR/Dar`a/9": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2016,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/10": [
+[
+2014,
+"opposition",
+"contested"
+],
+[
+2015,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
 "SYR/Dar`a/11": [
 [
 2014,
+"opposition",
+"occupied"
+],
+[
+2016,
 "opposition",
 "contested"
 ],
@@ -6469,8 +6494,8 @@
 "SYR/Dar`a/12": [
 [
 2014,
-"syria-assad",
-"own"
+"opposition",
+"contested"
 ],
 [
 2017,
@@ -6495,23 +6520,6 @@
 "own"
 ],
 [
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/14": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2015,
-"opposition",
-"contested"
-],
-[
 2017,
 "opposition",
 "occupied"
@@ -6527,24 +6535,31 @@
 "own"
 ]
 ],
-"SYR/Dar`a/15": [
+"SYR/Dar`a/14": [
 [
 2014,
 "opposition",
 "occupied"
 ],
 [
-2015,
+2018,
 "syria-assad",
 "own"
 ],
 [
-2016,
+2020,
 "opposition",
-"occupied"
+"contested"
 ],
 [
-2018,
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/15": [
+[
+2014,
 "syria-assad",
 "own"
 ],
@@ -6561,7 +6576,7 @@
 "occupied"
 ],
 [
-2016,
+2015,
 "opposition",
 "contested"
 ],
@@ -6593,6 +6608,16 @@
 "own"
 ],
 [
+2016,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
 2024,
 "syria-new",
 "own"
@@ -6601,16 +6626,21 @@
 "SYR/Dar`a/18": [
 [
 2014,
-"syria-assad",
-"own"
-],
-[
-2015,
 "opposition",
 "occupied"
 ],
 [
 2018,
+"syria-assad",
+"own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2021,
 "syria-assad",
 "own"
 ],
@@ -6627,22 +6657,7 @@
 "occupied"
 ],
 [
-2015,
-"opposition",
-"contested"
-],
-[
 2016,
-"al-qaeda",
-"occupied"
-],
-[
-2017,
-"opposition",
-"occupied"
-],
-[
-2018,
 "syria-assad",
 "own"
 ],
@@ -6655,16 +6670,11 @@
 "SYR/Dar`a/20": [
 [
 2014,
-"syria-assad",
-"own"
-],
-[
-2015,
 "opposition",
 "occupied"
 ],
 [
-2018,
+2015,
 "syria-assad",
 "own"
 ],
@@ -6677,16 +6687,11 @@
 "SYR/Dar`a/21": [
 [
 2014,
-"opposition",
-"occupied"
+"syria-assad",
+"own"
 ],
 [
-2016,
-"opposition",
-"contested"
-],
-[
-2017,
+2015,
 "opposition",
 "occupied"
 ],
@@ -6704,17 +6709,12 @@
 "SYR/Dar`a/22": [
 [
 2014,
-"opposition",
-"occupied"
+"syria-assad",
+"own"
 ],
 [
-2016,
+2015,
 "opposition",
-"contested"
-],
-[
-2017,
-"is",
 "occupied"
 ],
 [
@@ -6731,8 +6731,40 @@
 "SYR/Dar`a/23": [
 [
 2014,
+"opposition",
+"contested"
+],
+[
+2015,
+"opposition",
+"occupied"
+],
+[
+2018,
 "syria-assad",
 "own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/24": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2016,
+"opposition",
+"contested"
 ],
 [
 2017,
@@ -6750,42 +6782,20 @@
 "own"
 ]
 ],
-"SYR/Dar`a/24": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2015,
-"is",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"israel",
-"occupied"
-],
-[
-2025,
-"syria-new",
-"own"
-]
-],
 "SYR/Dar`a/25": [
 [
 2014,
-"syria-assad",
-"own"
+"opposition",
+"occupied"
 ],
 [
-2015,
+2016,
 "opposition",
+"contested"
+],
+[
+2017,
+"is",
 "occupied"
 ],
 [
@@ -6806,12 +6816,12 @@
 "own"
 ],
 [
-2015,
+2017,
 "opposition",
 "occupied"
 ],
 [
-2016,
+2018,
 "syria-assad",
 "own"
 ],
@@ -6828,39 +6838,7 @@
 "occupied"
 ],
 [
-2016,
-"al-qaeda",
-"occupied"
-],
-[
-2017,
-"opposition",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/28": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
 2015,
-"opposition",
-"contested"
-],
-[
-2017,
 "is",
 "occupied"
 ],
@@ -6880,24 +6858,41 @@
 "own"
 ]
 ],
-"SYR/Dar`a/29": [
+"SYR/Dar`a/28": [
 [
 2014,
-"opposition",
-"occupied"
+"syria-assad",
+"own"
 ],
 [
 2015,
 "opposition",
-"contested"
-],
-[
-2016,
-"is",
 "occupied"
 ],
 [
 2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/29": [
+[
+2014,
+"syria-assad",
+"own"
+],
+[
+2015,
+"opposition",
+"occupied"
+],
+[
+2016,
 "syria-assad",
 "own"
 ],
@@ -6942,6 +6937,48 @@
 ],
 [
 2015,
+"opposition",
+"contested"
+],
+[
+2017,
+"is",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"israel",
+"occupied"
+],
+[
+2025,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/32": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2015,
+"opposition",
+"contested"
+],
+[
+2016,
+"is",
+"occupied"
+],
+[
+2018,
 "syria-assad",
 "own"
 ],
@@ -6951,7 +6988,110 @@
 "own"
 ]
 ],
-"SYR/Dar`a/32": [
+"SYR/Dar`a/33": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2016,
+"al-qaeda",
+"occupied"
+],
+[
+2017,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/34": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2015,
+"opposition",
+"contested"
+],
+[
+2016,
+"al-qaeda",
+"occupied"
+],
+[
+2017,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/35": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/36": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2015,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/37": [
 [
 2014,
 "opposition",
@@ -6968,7 +7108,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/33": [
+"SYR/Dar`a/38": [
 [
 2014,
 "syria-assad",
@@ -6995,7 +7135,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/34": [
+"SYR/Dar`a/39": [
 [
 2014,
 "opposition",
@@ -7012,7 +7152,19 @@
 "own"
 ]
 ],
-"SYR/Dar`a/35": [
+"SYR/Dar`a/40": [
+[
+2014,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/41": [
 [
 2014,
 "syria-assad",
@@ -7034,7 +7186,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/36": [
+"SYR/Dar`a/42": [
 [
 2014,
 "opposition",
@@ -7056,7 +7208,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/37": [
+"SYR/Dar`a/43": [
 [
 2014,
 "syria-assad",
@@ -7078,7 +7230,24 @@
 "own"
 ]
 ],
-"SYR/Dar`a/38": [
+"SYR/Dar`a/44": [
+[
+2014,
+"syria-assad",
+"own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/45": [
 [
 2014,
 "opposition",
@@ -7100,7 +7269,29 @@
 "own"
 ]
 ],
-"SYR/Dar`a/39": [
+"SYR/Dar`a/46": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2016,
+"syria-assad",
+"own"
+],
+[
+2020,
+"opposition",
+"contested"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/47": [
 [
 2014,
 "opposition",
@@ -7117,7 +7308,39 @@
 "own"
 ]
 ],
-"SYR/Dar`a/40": [
+"SYR/Dar`a/48": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2015,
+"opposition",
+"contested"
+],
+[
+2016,
+"al-qaeda",
+"occupied"
+],
+[
+2017,
+"opposition",
+"occupied"
+],
+[
+2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Dar`a/49": [
 [
 2014,
 "opposition",
@@ -7144,7 +7367,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/41": [
+"SYR/Dar`a/50": [
 [
 2014,
 "syria-assad",
@@ -7156,7 +7379,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/42": [
+"SYR/Dar`a/51": [
 [
 2014,
 "opposition",
@@ -7183,24 +7406,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/43": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/44": [
+"SYR/Dar`a/52": [
 [
 2014,
 "syria-assad",
@@ -7212,19 +7418,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/45": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dar`a/46": [
+"SYR/Dar`a/53": [
 [
 2014,
 "syria-assad",
@@ -7246,7 +7440,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/47": [
+"SYR/Dar`a/54": [
 [
 2014,
 "syria-assad",
@@ -7268,7 +7462,7 @@
 "own"
 ]
 ],
-"SYR/Dar`a/48": [
+"SYR/Dar`a/55": [
 [
 2014,
 "opposition",
@@ -14012,6 +14206,11 @@
 "Module:Syrian Civil War detailed map",
 985609781,
 "2020-10-26"
+],
+[
+"Module:Syrian Civil War overview map",
+996043846,
+"2020-12-24"
 ]
 ],
 "2021": [
@@ -14019,6 +14218,11 @@
 "Module:Syrian Civil War detailed map",
 1059181206,
 "2021-12-07"
+],
+[
+"Module:Syrian Civil War overview map",
+1051252086,
+"2021-10-22"
 ]
 ],
 "2022": [
@@ -14026,12 +14230,22 @@
 "Module:Syrian Civil War detailed map",
 1121402070,
 "2022-11-12"
+],
+[
+"Module:Syrian Civil War overview map",
+1121391785,
+"2022-11-12"
 ]
 ],
 "2023": [
 [
 "Module:Syrian Civil War detailed map",
 1177925227,
+"2023-09-30"
+],
+[
+"Module:Syrian Civil War overview map",
+1177924901,
 "2023-09-30"
 ]
 ],
@@ -14421,39 +14635,12 @@
 "own"
 ],
 [
-2020,
-"opposition",
-"occupied"
-],
-[
 2024,
 "syria-new",
 "own"
 ]
 ],
 "SYR/Homs (Hims)/19": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2016,
-"opposition",
-"occupied"
-],
-[
-2017,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Homs (Hims)/20": [
 [
 2014,
 "syria-assad",
@@ -14475,7 +14662,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/21": [
+"SYR/Homs (Hims)/20": [
 [
 2014,
 "is",
@@ -14492,7 +14679,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/22": [
+"SYR/Homs (Hims)/21": [
 [
 2014,
 "syria-assad",
@@ -14524,10 +14711,37 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/23": [
+"SYR/Homs (Hims)/22": [
 [
 2014,
 "al-qaeda",
+"occupied"
+],
+[
+2015,
+"syria-assad",
+"own"
+],
+[
+2016,
+"is",
+"occupied"
+],
+[
+2017,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Homs (Hims)/23": [
+[
+2014,
+"is",
 "occupied"
 ],
 [
@@ -14554,16 +14768,11 @@
 "SYR/Homs (Hims)/24": [
 [
 2014,
-"is",
+"al-qaeda",
 "occupied"
 ],
 [
 2015,
-"syria-assad",
-"own"
-],
-[
-2016,
 "is",
 "occupied"
 ],
@@ -14581,8 +14790,8 @@
 "SYR/Homs (Hims)/25": [
 [
 2014,
-"al-qaeda",
-"occupied"
+"syria-assad",
+"own"
 ],
 [
 2015,
@@ -14607,7 +14816,7 @@
 "own"
 ],
 [
-2015,
+2016,
 "is",
 "occupied"
 ],
@@ -14625,11 +14834,6 @@
 "SYR/Homs (Hims)/27": [
 [
 2014,
-"syria-assad",
-"own"
-],
-[
-2016,
 "is",
 "occupied"
 ],
@@ -14647,7 +14851,17 @@
 "SYR/Homs (Hims)/28": [
 [
 2014,
+"syria-assad",
+"own"
+],
+[
+2015,
 "is",
+"occupied"
+],
+[
+2016,
+"opposition",
 "occupied"
 ],
 [
@@ -14668,24 +14882,14 @@
 "own"
 ],
 [
-2015,
-"is",
-"occupied"
-],
-[
 2016,
-"opposition",
+"is",
 "occupied"
 ],
 [
 2017,
 "syria-assad",
 "own"
-],
-[
-2020,
-"opposition",
-"occupied"
 ],
 [
 2024,
@@ -14694,28 +14898,6 @@
 ]
 ],
 "SYR/Homs (Hims)/30": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2016,
-"is",
-"occupied"
-],
-[
-2017,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Homs (Hims)/31": [
 [
 2014,
 "syria-assad",
@@ -14737,7 +14919,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/32": [
+"SYR/Homs (Hims)/31": [
 [
 2014,
 "syria-assad",
@@ -14759,7 +14941,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/33": [
+"SYR/Homs (Hims)/32": [
 [
 2014,
 "syria-assad",
@@ -14767,6 +14949,28 @@
 ],
 [
 2016,
+"is",
+"occupied"
+],
+[
+2017,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Homs (Hims)/33": [
+[
+2014,
+"syria-assad",
+"own"
+],
+[
+2015,
 "is",
 "occupied"
 ],
@@ -14788,34 +14992,12 @@
 "own"
 ],
 [
-2015,
-"is",
-"occupied"
-],
-[
-2017,
-"syria-assad",
-"own"
-],
-[
 2024,
 "syria-new",
 "own"
 ]
 ],
 "SYR/Homs (Hims)/35": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Homs (Hims)/36": [
 [
 2014,
 "al-qaeda",
@@ -14837,7 +15019,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/37": [
+"SYR/Homs (Hims)/36": [
 [
 2014,
 "syria-assad",
@@ -14854,7 +15036,7 @@
 "own"
 ]
 ],
-"SYR/Homs (Hims)/38": [
+"SYR/Homs (Hims)/37": [
 [
 2014,
 "opposition",
@@ -14862,6 +15044,33 @@
 ],
 [
 2018,
+"syria-assad",
+"own"
+],
+[
+2024,
+"syria-new",
+"own"
+]
+],
+"SYR/Homs (Hims)/38": [
+[
+2014,
+"al-qaeda",
+"occupied"
+],
+[
+2015,
+"opposition",
+"occupied"
+],
+[
+2016,
+"is",
+"occupied"
+],
+[
+2017,
 "syria-assad",
 "own"
 ],
@@ -14880,15 +15089,15 @@
 [
 2015,
 "opposition",
-"occupied"
-],
-[
-2016,
-"is",
-"occupied"
+"contested"
 ],
 [
 2017,
+"opposition",
+"occupied"
+],
+[
+2018,
 "syria-assad",
 "own"
 ],
@@ -14901,7 +15110,7 @@
 "SYR/Homs (Hims)/40": [
 [
 2014,
-"al-qaeda",
+"opposition",
 "occupied"
 ],
 [
@@ -14926,33 +15135,6 @@
 ]
 ],
 "SYR/Homs (Hims)/41": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2015,
-"opposition",
-"contested"
-],
-[
-2017,
-"opposition",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Homs (Hims)/42": [
 [
 2014,
 "opposition",
@@ -14989,11 +15171,6 @@
 "SYR/Hasaka (Al Haksa)/0": [
 [
 2014,
-"is",
-"occupied"
-],
-[
-2015,
 "sdf",
 "occupied"
 ],
@@ -15006,6 +15183,11 @@
 "SYR/Hasaka (Al Haksa)/1": [
 [
 2014,
+"is",
+"occupied"
+],
+[
+2015,
 "sdf",
 "occupied"
 ],
@@ -15320,28 +15502,6 @@
 "SYR/Hasaka (Al Haksa)/18": [
 [
 2014,
-"sdf",
-"occupied"
-],
-[
-2020,
-"syria-assad",
-"own"
-],
-[
-2024,
-"sdf",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
-"SYR/Hasaka (Al Haksa)/19": [
-[
-2014,
 "syria-assad",
 "own"
 ],
@@ -15366,7 +15526,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/20": [
+"SYR/Hasaka (Al Haksa)/19": [
 [
 2014,
 "syria-assad",
@@ -15383,9 +15543,26 @@
 "own"
 ]
 ],
+"SYR/Hasaka (Al Haksa)/20": [
+[
+2014,
+"sdf",
+"occupied"
+],
+[
+2026,
+"syria-new",
+"own"
+]
+],
 "SYR/Hasaka (Al Haksa)/21": [
 [
 2014,
+"syria-assad",
+"own"
+],
+[
+2015,
 "sdf",
 "occupied"
 ],
@@ -15398,8 +15575,8 @@
 "SYR/Hasaka (Al Haksa)/22": [
 [
 2014,
-"syria-assad",
-"own"
+"is",
+"occupied"
 ],
 [
 2015,
@@ -15416,23 +15593,6 @@
 [
 2014,
 "is",
-"occupied"
-],
-[
-2015,
-"sdf",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
-"SYR/Hasaka (Al Haksa)/24": [
-[
-2014,
-"is",
 "contested"
 ],
 [
@@ -15446,7 +15606,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/25": [
+"SYR/Hasaka (Al Haksa)/24": [
 [
 2014,
 "syria-assad",
@@ -15478,7 +15638,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/26": [
+"SYR/Hasaka (Al Haksa)/25": [
 [
 2014,
 "is",
@@ -15495,7 +15655,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/27": [
+"SYR/Hasaka (Al Haksa)/26": [
 [
 2014,
 "is",
@@ -15517,7 +15677,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/28": [
+"SYR/Hasaka (Al Haksa)/27": [
 [
 2014,
 "sdf",
@@ -15529,7 +15689,7 @@
 "contested"
 ],
 [
-2020,
+2024,
 "sdf",
 "occupied"
 ],
@@ -15539,7 +15699,7 @@
 "own"
 ]
 ],
-"SYR/Hasaka (Al Haksa)/29": [
+"SYR/Hasaka (Al Haksa)/28": [
 [
 2014,
 "sdf",
@@ -15624,23 +15784,6 @@
 "occupied"
 ],
 [
-2016,
-"sdf",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
-"SYR/Ar Raqqah/4": [
-[
-2014,
-"is",
-"occupied"
-],
-[
 2017,
 "sdf",
 "occupied"
@@ -15661,29 +15804,24 @@
 "own"
 ]
 ],
-"SYR/Ar Raqqah/5": [
+"SYR/Ar Raqqah/4": [
 [
 2014,
-"syria-assad",
-"own"
-],
-[
-2015,
-"sdf",
+"is",
 "occupied"
 ],
 [
 2016,
-"syria-assad",
-"own"
+"sdf",
+"occupied"
 ],
 [
-2024,
+2026,
 "syria-new",
 "own"
 ]
 ],
-"SYR/Ar Raqqah/6": [
+"SYR/Ar Raqqah/5": [
 [
 2014,
 "is",
@@ -15706,6 +15844,28 @@
 ],
 [
 2026,
+"syria-new",
+"own"
+]
+],
+"SYR/Ar Raqqah/6": [
+[
+2014,
+"syria-assad",
+"own"
+],
+[
+2015,
+"sdf",
+"occupied"
+],
+[
+2016,
+"syria-assad",
+"own"
+],
+[
+2024,
 "syria-new",
 "own"
 ]
@@ -16094,33 +16254,6 @@
 "SYR/Ar Raqqah/25": [
 [
 2014,
-"is",
-"occupied"
-],
-[
-2015,
-"sdf",
-"occupied"
-],
-[
-2019,
-"sdf",
-"contested"
-],
-[
-2024,
-"sdf",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
-"SYR/Ar Raqqah/26": [
-[
-2014,
 "syria-assad",
 "own"
 ],
@@ -16145,7 +16278,7 @@
 "own"
 ]
 ],
-"SYR/Ar Raqqah/27": [
+"SYR/Ar Raqqah/26": [
 [
 2014,
 "is",
@@ -16165,6 +16298,33 @@
 2020,
 "sdf",
 "contested"
+],
+[
+2024,
+"sdf",
+"occupied"
+],
+[
+2026,
+"syria-new",
+"own"
+]
+],
+"SYR/Ar Raqqah/27": [
+[
+2014,
+"is",
+"occupied"
+],
+[
+2017,
+"sdf",
+"occupied"
+],
+[
+2019,
+"syria-assad",
+"own"
 ],
 [
 2024,
@@ -16409,6 +16569,18 @@
 "SYR/Aleppo/11": [
 [
 2014,
+"opposition",
+"occupied"
+],
+[
+2026,
+"syria-new",
+"own"
+]
+],
+"SYR/Aleppo/12": [
+[
+2014,
 "is",
 "occupied"
 ],
@@ -16423,36 +16595,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/12": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
 "SYR/Aleppo/13": [
-[
-2014,
-"opposition",
-"occupied"
-],
-[
-2016,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Aleppo/14": [
 [
 2014,
 "opposition",
@@ -16469,7 +16612,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/15": [
+"SYR/Aleppo/14": [
 [
 2014,
 "is",
@@ -16492,6 +16635,23 @@
 ],
 [
 2026,
+"syria-new",
+"own"
+]
+],
+"SYR/Aleppo/15": [
+[
+2014,
+"opposition",
+"occupied"
+],
+[
+2016,
+"syria-assad",
+"own"
+],
+[
+2024,
 "syria-new",
 "own"
 ]
@@ -16607,38 +16767,6 @@
 "SYR/Aleppo/20": [
 [
 2014,
-"opposition",
-"occupied"
-],
-[
-2015,
-"is",
-"occupied"
-],
-[
-2016,
-"syria-assad",
-"own"
-],
-[
-2020,
-"sdf",
-"contested"
-],
-[
-2024,
-"opposition",
-"occupied"
-],
-[
-2026,
-"syria-new",
-"own"
-]
-],
-"SYR/Aleppo/21": [
-[
-2014,
 "is",
 "occupied"
 ],
@@ -16663,7 +16791,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/22": [
+"SYR/Aleppo/21": [
 [
 2014,
 "opposition",
@@ -16690,7 +16818,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/23": [
+"SYR/Aleppo/22": [
 [
 2014,
 "is",
@@ -16712,14 +16840,19 @@
 "own"
 ]
 ],
-"SYR/Aleppo/24": [
+"SYR/Aleppo/23": [
 [
 2014,
-"sdf",
+"opposition",
 "occupied"
 ],
 [
-2018,
+2015,
+"is",
+"occupied"
+],
+[
+2016,
 "syria-assad",
 "own"
 ],
@@ -16739,7 +16872,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/25": [
+"SYR/Aleppo/24": [
 [
 2014,
 "opposition",
@@ -16771,11 +16904,21 @@
 "own"
 ]
 ],
-"SYR/Aleppo/26": [
+"SYR/Aleppo/25": [
 [
 2014,
+"sdf",
+"occupied"
+],
+[
+2018,
 "syria-assad",
 "own"
+],
+[
+2020,
+"sdf",
+"contested"
 ],
 [
 2024,
@@ -16788,7 +16931,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/27": [
+"SYR/Aleppo/26": [
 [
 2014,
 "syria-assad",
@@ -16805,7 +16948,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/28": [
+"SYR/Aleppo/27": [
 [
 2014,
 "is",
@@ -16822,7 +16965,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/29": [
+"SYR/Aleppo/28": [
 [
 2014,
 "is",
@@ -16839,7 +16982,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/30": [
+"SYR/Aleppo/29": [
 [
 2014,
 "syria-assad",
@@ -16851,7 +16994,7 @@
 "own"
 ]
 ],
-"SYR/Aleppo/31": [
+"SYR/Aleppo/30": [
 [
 2014,
 "is",
@@ -16868,7 +17011,7 @@
 "own"
 ],
 [
-2020,
+2021,
 "sdf",
 "contested"
 ],
@@ -17056,6 +17199,11 @@
 "SYR/Idlib/10": [
 [
 2014,
+"al-qaeda",
+"occupied"
+],
+[
+2015,
 "opposition",
 "occupied"
 ],
@@ -17068,11 +17216,6 @@
 "SYR/Idlib/11": [
 [
 2014,
-"al-qaeda",
-"occupied"
-],
-[
-2017,
 "opposition",
 "occupied"
 ],
@@ -17085,13 +17228,8 @@
 "SYR/Idlib/12": [
 [
 2014,
-"opposition",
+"al-qaeda",
 "occupied"
-],
-[
-2016,
-"opposition",
-"contested"
 ],
 [
 2017,
@@ -17107,11 +17245,16 @@
 "SYR/Idlib/13": [
 [
 2014,
-"al-qaeda",
+"opposition",
 "occupied"
 ],
 [
-2015,
+2016,
+"opposition",
+"contested"
+],
+[
+2017,
 "opposition",
 "occupied"
 ],
@@ -17741,21 +17884,16 @@
 "SYR/Dayr Az Zawr/17": [
 [
 2014,
-"is",
-"occupied"
-],
-[
-2017,
-"sdf",
-"occupied"
-],
-[
-2020,
 "syria-assad",
 "own"
 ],
 [
-2024,
+2015,
+"is",
+"occupied"
+],
+[
+2016,
 "sdf",
 "occupied"
 ],
@@ -17773,16 +17911,16 @@
 ],
 [
 2015,
-"is",
-"occupied"
-],
-[
-2016,
 "sdf",
 "occupied"
 ],
 [
-2026,
+2016,
+"syria-assad",
+"own"
+],
+[
+2024,
 "syria-new",
 "own"
 ]
@@ -17817,16 +17955,11 @@
 "SYR/Dayr Az Zawr/20": [
 [
 2014,
-"syria-assad",
-"own"
-],
-[
-2015,
-"sdf",
+"is",
 "occupied"
 ],
 [
-2016,
+2018,
 "syria-assad",
 "own"
 ],
@@ -17839,11 +17972,21 @@
 "SYR/Dayr Az Zawr/21": [
 [
 2014,
+"syria-assad",
+"own"
+],
+[
+2015,
+"sdf",
+"occupied"
+],
+[
+2016,
 "is",
 "occupied"
 ],
 [
-2018,
+2017,
 "syria-assad",
 "own"
 ],
@@ -17861,11 +18004,6 @@
 ],
 [
 2017,
-"sdf",
-"occupied"
-],
-[
-2020,
 "syria-assad",
 "own"
 ],
@@ -17888,8 +18026,8 @@
 ],
 [
 2015,
-"sdf",
-"occupied"
+"",
+""
 ],
 [
 2016,
@@ -17910,21 +18048,21 @@
 "SYR/Dayr Az Zawr/24": [
 [
 2014,
+"syria-assad",
+"own"
+],
+[
+2017,
 "is",
 "occupied"
 ],
 [
-2017,
+2018,
 "syria-assad",
 "own"
 ],
 [
 2024,
-"sdf",
-"occupied"
-],
-[
-2026,
 "syria-new",
 "own"
 ]
@@ -17956,77 +18094,6 @@
 2014,
 "syria-assad",
 "own"
-],
-[
-2015,
-"",
-""
-],
-[
-2016,
-"is",
-"occupied"
-],
-[
-2017,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dayr Az Zawr/27": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2017,
-"is",
-"occupied"
-],
-[
-2018,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dayr Az Zawr/28": [
-[
-2014,
-"syria-assad",
-"own"
-],
-[
-2024,
-"syria-new",
-"own"
-]
-],
-"SYR/Dayr Az Zawr/29": [
-[
-2014,
-"is",
-"occupied"
-],
-[
-2017,
-"syria-assad",
-"own"
-],
-[
-2020,
-"sdf",
-"occupied"
 ],
 [
 2024,

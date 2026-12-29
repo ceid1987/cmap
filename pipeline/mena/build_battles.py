@@ -118,7 +118,7 @@ def hurt(raw,date,killer):
     t=clean(raw);best=None
     for p,s in VIC:
         m=p.search(t);s=current(s[1:],date) if s[0]=='@' else s
-        if m and s!=killer and (best is None or m.start()<best[0]): best=(m.start(),s)
+        if m and s!=killer and killer not in C['camps'].get(s,()) and (best is None or m.start()<best[0]): best=(m.start(),s)
     return best and best[1]
 # ---- One event
 KIND=[(r'naval battle|sinking','naval-battle'),(r'chemical','chemical-attack'),(r'amphibious|landing','amphibious-landing'),(r'siege|blockade','siege'),(r'drone','drone-strike'),(r'missile|rocket','missile-strike'),(r'air.?strike|airstrike|aerial|air raid|strike\b','air-strike'),(r'shelling|bombardment','shelling'),(r'suicide|bomb','bombing'),(r'assassinat|targeted killing','assassination'),(r'hostage|kidnap|hijack','hostage-taking'),(r'ambush','ambush'),(r'massacre|mass murder|mass shooting|genocide|ethnic|pogrom|war crime|execution|murder','massacre'),(r'coup','coup'),(r'protest|demonstration|riot|strike action','protest'),(r'uprising|rebellion|revolt|mutiny','uprising'),(r'displace|evacuat|expulsion|exodus','displacement'),(r'ceasefire|truce','ceasefire'),(r'battle|offensive|clash|raid|operation|attack|skirmish|capture|assault|campaign|incursion|invasion|fall of|incident|combat','battle')]
@@ -138,7 +138,7 @@ def dates(b,text):
     if own_: return own_[0],own_[-1],bool(re.search(r'\d{1,2}\s+(%s)|(%s)\s+\d{1,2}\b(?!\d)'%('|'.join(MON),'|'.join(MON)),t)),full
     l=full or ds
     return (l[0],l[-1],bool(full),full) if l else (None,None,False,full)
-out=[];left=[];fix=collections.Counter();unknown=collections.Counter()
+full=J(RAW/'articles.json');seenText={full[a][:3000] for a in {c['source'] for c in conf.values()} if full.get(a)};out=[];left=[];fix=collections.Counter();unknown=collections.Counter()
 grid=collections.defaultdict(list)
 for e in GED: grid[int(e[0]*4),int(e[1]*4)].append(e)
 def deaths(at,a,b,r=15):
@@ -148,6 +148,11 @@ def deaths(at,a,b,r=15):
             for e in grid.get((int(at[0]*4)+i,int(at[1]*4)+j),()):
                 if e[2]<=b and e[3]>=a and (e[3][:7]>e[2][:7])<=(b[:7]>a[:7]) and km(at,e[:2])<=r: n+=e[4];k+=1
     return n,k
+flat=lambda x:re.sub(r'\W','',x.lower())
+LANDS={v['name']:k for k,v in own.items()};LANDS.update({'Israel':'ISR','Gaza Strip':'PSX','West Bank':'PSX','Palestine':'PSX'})
+AREA=re.compile(r'(?i)(?:'+'|'.join([re.escape(v['name']) for v in own.values()]+['israel','palestine','state of palestine','west bank and gaza strip','.*mandat.*','.*empire.*','.*kingdom.*','middle east','north africa','levant','mediterranean sea','red sea','arabian peninsula','arabia','kurdistan.*','(french|ottoman|british) .*','.*desert','.*region'])+')')
+# Pages about a side of a war, not about something that happened in one place
+TOPIC=re.compile(r'(?i)(?:in|during) the (?:\d{4} )?\S*[ ]?(?:gaza|iran|iraq|civil)\S* war|preterm|\bpolicy\b|prisoner exchange|\bcampaign plan\b')
 def drop(b,w): left.append([w,b['name'],b.get('article','')])
 listed={c['source'] for c in conf.values()}
 for b in B['events'].values():
@@ -155,6 +160,7 @@ for b in B['events'].values():
     if re.fullmatch(r'Q\d+',b['name']) or not art: drop(b,'no article');continue
     if art in listed or b['id'] in byItem: drop(b,'is a conflict of its own');continue
     if not t: drop(b,'article not here yet');continue
+    if TOPIC.search(art): drop(b,'not an event');continue
     if any(SKIP.search(x) for x in b['types']) and not any(re.search('battle|massacre|siege|attack|airstrike',x) for x in b['types']): drop(b,'not an event');continue
     lead=clean(t);I=template(lead,r'infobox (?:military|civilian|terror|bomb|event|air|massacre|uprising|civil|operation|news|protest|aircraft|war|pogrom)|warbox')
     cs=[c for w in b['of'] for c in byItem[w]]
@@ -169,17 +175,26 @@ for b in B['events'].values():
     if a and w and km(a,w)>30: fix['places differ']+=1;left.append([f'places differ by {km(a,w):.0f} km, article used',b['name'],[a,w]])
     at=a or w
     if not at:
-        words=[x for x in [b.get('place',''),*re.split(r'[,;(]',plain(I.get('place') or I.get('location') or ''))[:2]] if x]
-        for x in words:
-            q=PL.get(re.sub(r'\W','',re.sub(r'^(near|in|around)\s+| (city|town|village)$','',x.strip(),flags=re.I).lower()))
-            if q: at=list(q);rough=True;break
-        if not at and b.get('near') and not re.search(r'governorate|province|district|region|gulf|sea\b|desert|mountain|peninsula|river|strait|palestine|state of|empire|mandate|kingdom|'+'|'.join(v['name'] for v in own.values()),b.get('place','x'),re.I): at=b['near'];rough=True
+        said=plain(I.get('place') or I.get('location') or '');near=b.get('near') if b.get('place') and not AREA.fullmatch(b['place']) else None
+        # The middle of a province or a stretch of sea will do, marked as approximate, unless the article speaks of several countries
+        if near and re.search(r'(?i)governorate|province|district|strip|bank|gulf|sea\b|peninsula',b['place']) and flat(b['place'])[:6] not in flat(re.split(r'[;,]',said)[0]) and len({v for k,v in LANDS.items() if re.search(r'\b'+k+r'\b',said)})>1: near=None
+        # Towns named by the article, then by its title, then by Wikidata. A town of that name far from the rest does not count
+        named=set() if re.search(r'(?i)ottoman|mandat|french|british|empire|vilayet',said) else {v for k,v in LANDS.items() if re.search(r'\b'+k+r'\b',said)}
+        title=re.search(r'(?i)\b(?:battle|siege|capture|fall|raid|attack|attacks|bombing|massacre|recapture|liberation|occupation|bombardment) (?:of|on|in|at) (?:the )?([^,(]+)',art)
+        for x in [*re.split(r'[,;(]',said)[:2],title[1] if title else re.sub(r'(?i)\s*\(.*|\b(battle|siege|offensive|massacre|clashes|airstrikes?|bombings?|attacks?|\d{4}|january|february|march|april|may|june|july|august|september|october|november|december)\b','',art),b.get('place','')]:
+            x=re.sub(r"^(near|in|around)\s+|^city of | (city|town|village|camp|refugee camp)$",'',x.strip(),flags=re.I)
+            if AREA.fullmatch(x) or not (q:=PL.get(flat(x))): continue
+            if near and km(q,near)>120: continue
+            i=LT.query(Point(q),predicate='intersects');z=F[i[0]][1] if len(i) else None
+            if named and z not in named: continue
+            at=list(q);rough=True;break
+        if not at and near: at=near;rough=True
     if not at: drop(b,'no place');continue
     if not(bounds[0][0]<at[0]<bounds[1][0] and bounds[0][1]<at[1]<bounds[1][1]): drop(b,'outside the region');continue
     i=LT.query(Point(at),predicate='intersects');cc=F[i[0]][1] if len(i) else None
     if not cc and (abroad:=WT.query(Point(at),predicate='intersects')).size: drop(b,'in a country not shown');continue
     if not cc and LT.geometries[LT.nearest(Point(at))].distance(Point(at))>3: drop(b,'far from any land shown');continue
-    ty=' '.join(b['types'])+' '+plain(I.get('type',''),' ');kind=next((k for p,k in KIND if re.search(p,b['name'],re.I) and k!='battle'),None) or next((k for p,k in KIND if re.search(p,ty,re.I) and (k not in('bombing','massacre') or 'battle' not in b['types'])),None) or 'battle'
+    ty=' '.join(b['types'])+' '+plain(I.get('type',''),' ');kind=next((k for p,k in KIND if re.search(p,art+' '+b['name'],re.I) and k!='battle'),None) or next((k for p,k in KIND if re.search(p,ty,re.I) and (k not in('bombing','massacre') or 'battle' not in b['types'])),None) or 'battle'
     if kind=='massacre' and re.search(r'^(battle|siege|capture|fall)',b['name'],re.I): kind='battle'
     sides=c.get('between') or c.get('victims') or [];p1,p2=I.get('combatant1',''),I.get('combatant2','')
     s1,s2=who(p1,d0,sides),who(p2,d0,sides)
@@ -187,7 +202,9 @@ for b in B['events'].values():
     for s,p in((s1,p1),(s2,p2)):
         if p and not s: unknown[plain(p)[:50]]+=1
     text=lambda k:plain(I.get(k,''),'; ')
+    also=[q for q in fit if q!=c['id']]
     r={'id':b['id'],'name':tidy(re.sub(r'\s*\([^)]*\)$','',art)),'type':kind,'at':[round(at[0],3),round(at[1],3)],'from':d0,'to':d1,'conflict':c['id'],'article':art,'fame':b['fame']}
+    if also: r['also']=also
     if rough: r['rough']=1
     if not exact or d0==d1 and d0[8:]=='01' and not I.get('date'): r['about']=1
     if s1 and s2: r['between']=[s1,s2]
@@ -207,17 +224,22 @@ for b in B['events'].values():
     for x in st:
         if s and len(s)+len(x)>420: break
         s+=(' ' if s else '')+x
+    # A page that was merged into another one opens with something else
+    words=[w for w in re.findall(r'[^\W\d_]{4,}',re.sub(r'\(.*','',art)) if not re.match(r'(?i)battle|siege|attack|operation|offensive|massacre|bombing|raid|airstrike|strike|killing|first|second|third|fourth|campaign|clash|january|february|march|april|june|july|august|september|october|november|december|suicide|shooting|murder|assassin|incident|capture|fall|northern|southern|eastern|western|north|south|east|west',w)]
+    if words and not any(w.lower()[:5] in plain(lead[:4000],' ').lower() for w in words) or t[:3000] in seenText: drop(b,'page is about something else now');continue
+    seenText.add(t[:3000])
     if len(s)>40 and '{' not in s and '|' not in s: r['text']=s if len(s)<620 else s[:600].rsplit(' ',1)[0]+' ...'
     # No sides in the article's box: those of the conflict, when the article's opening names both
     if 'between' not in r and not p1 and kind!='massacre' and len(c.get('between') or [])==2:
         q=' '.join([s,r.get('by',''),r.get('target','')])
         if all(re.search(N.get(x) or re.escape(states[x]['name']),q,re.I) for x in c['between']): r['between']=c['between']
     if kind=='massacre':
-        killer=who(I.get('perpetrators') or I.get('perpetrator') or I.get('perps') or p1,d0,sides);v=hurt(I.get('target') or '',d0,None) or hurt(I.get('victims') or '',d0,None)
+        killer=who(I.get('perpetrators') or I.get('perpetrator') or I.get('perps') or ('' if p2 else p1),d0,sides);v=hurt(I.get('target') or '',d0,None) or hurt(I.get('victims') or '',d0,None)
         for m in re.finditer(r'\b(?:massacre|killings?|murders?|execution|pogrom|slaughter|deaths?|shooting|attack) (?:of|against|on)\b(.{0,80})|\bkill(?:ed|ing)\b(.{0,60})',s,re.I): v=v or hurt(re.split(r'\b(?:by|during|when)\b',m[1] or m[2])[0],d0,killer)
         if killer: v=v or hurt((st or [''])[0],d0,killer)
         # Civilians killed by whoever governs the place do not get its colour
         if not v and killer and cc and killer==current(cc,d0): v='civilians'
+        if v=='jewish' and d0>='1948-05-14' and cc in('ISR','PSX'): v='israel'
         if v: r['victims']=[v]
     seen={}
     for _,l,_ in parse(t):

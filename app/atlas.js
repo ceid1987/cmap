@@ -237,8 +237,8 @@ const STILL=new Set(['massacre','assassination','displacement','mass-grave','fam
 const conflictItem=c=>({kind:'conflict',id:c.id,type:c.type,name:c.name,at:c.at,cs:fills(c),live:!STILL.has(c.type)});
 // Battles, raids and other places with fighting, in every conflict. They load when the map is zoomed in, or with the panel of a conflict
 let EV=null,askedE=false;const evOf=new Map(),MORE={};
-function fetchEvents(){if(askedE)return;askedE=true;load(DIR+'battles.json').then(l=>{
-  EV=l.map(([type,name,x,y,from,to,c,w,sides,f],id)=>({kind:'event',id,type,name,at:[x,y],from,to,c:A.conflicts[c].id,w,...(sides.length&&{[f&1?'victims':'between']:sides}),about:f&2,rough:f&4,live:!STILL.has(type),xy:proj([x,y])}));
+function fetchEvents(){if(askedE)return;askedE=true;load(DIR+'battles.json').then(({where,list})=>{
+  EV=list.map(([type,name,x,y,from,to,c,w,sides,f,also],id)=>({kind:'event',id,type,name,at:[x,y],from,to,c:A.conflicts[c].id,of:[c,...also].map(i=>A.conflicts[i].id),part:where[A.conflicts[c].id],w,...(sides.length&&{[f&1?'victims':'between']:sides}),about:f&2,rough:f&4,live:!STILL.has(type),xy:proj([x,y])}));
   symbols();if(open?.kind==='conflict')show('conflict',open.id,true)}).catch(()=>{askedE=false})}
 function eventsIn(y){let l=evOf.get(y);if(!l&&EV){l=EV.filter(e=>yr(e.from)<=y&&yr(e.to)>=y).sort((a,b)=>b.w-a.w);evOf.set(y,l)}return l??[]}
 const NEARER=2.6; // from this zoom on, conflicts open up into their battles
@@ -248,7 +248,7 @@ function eventsShown(L){if(T.k<NEARER||!EV)return[];const own=L?new Set(L.snapsh
 // What a detail map marks on its date: battles first, then who was stationed where
 function marks(L){const s=L.snapshots[snap(L)];return[...s.battles.map((b,i)=>({kind:'battle',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b),live:!STILL.has(b.type)})),...s.deployments.map((b,i)=>({kind:'post',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b)}))]}
 function symbols(){
-  const out=[],L=shown(),n=L?snap(L):0,evs=eventsShown(L),near=T.k>5?new Set(eventsIn(year).map(e=>e.c)):null,room=W*H/9500,items=active(year).filter(c=>(!L||geoms[cellOf(c)]?.properties.c!==L.country)&&!near?.has(c.id)).map(conflictItem);if(L)items.unshift(...marks(L));items.push(...evs);if(T.k>NEARER*.75)fetchEvents();
+  const out=[],L=shown(),n=L?snap(L):0,evs=eventsShown(L),near=T.k>5?new Set(eventsIn(year).flatMap(e=>e.of)):null,room=W*H/9500,items=active(year).filter(c=>(!L||geoms[cellOf(c)]?.properties.c!==L.country)&&!near?.has(c.id)).map(conflictItem);if(L)items.unshift(...marks(L));items.push(...evs);if(T.k>NEARER*.75)fetchEvents();
   for(const c of items){const p=T.apply(proj(c.at));if(p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>H+60)continue;const h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(c.kind==='conflict'?27:29));h?h.m.push(c):(c.kind!=='event'||out.length<room)&&out.push({p,m:[c]})}
   for(const o of out)o.key=o.m.map(c=>c.kind+(c.kind==='conflict'||c.kind==='event'?'':L.id+n)+c.id).join();
   const j=SYM.selectAll('g.s').data(out,o=>o.key).join(e=>{const g=e.append('g').attr('class','s in').attr('tabindex',0).attr('role','button').attr('aria-label',o=>o.m.map(c=>c.name).join(', '));
@@ -520,11 +520,11 @@ const KM=6371,DVIEW={
 };
 const sidesOf=(who,cs,victims)=>who.length?`<div class="sides">${who.map((s,i)=>{const n=`<i style="background:${cs[i]}"></i>${victims?'Victims: ':''}${esc(S[s].name)}`;return S[s].group?`<span>${n}</span>`:`<button data-s="${s}">${n}${GO}</button>`}).join('')}</div>`:'';
 // The battles of a conflict by date, the best known first in view
-function battlesOf(c){fetchEvents();if(!EV)return'';const l=EV.filter(e=>e.c===c.id),named=l.filter(e=>!/^Fighting( at |$)/.test(e.name)),now=named.filter(e=>yr(e.from)<=year&&yr(e.to)>=year),top=[...now.length?now:named].sort((a,b)=>b.w-a.w).slice(0,8).sort((a,b)=>a.from<b.from?-1:1),row=e=>markRow(null,e),rest=named.length-top.length;
+function battlesOf(c){fetchEvents();if(!EV)return'';const l=EV.filter(e=>e.of.includes(c.id)),named=l.filter(e=>!/^Fighting( at |$)/.test(e.name)),now=named.filter(e=>yr(e.from)<=year&&yr(e.to)>=year),top=[...now.length?now:named].sort((a,b)=>b.w-a.w).slice(0,8).sort((a,b)=>a.from<b.from?-1:1),row=e=>markRow(null,e),rest=named.length-top.length;
   if(!l.length)return'';const more=l.length-named.length;
   return`<h3>Battles and attacks${now.length&&now.length<named.length?` in ${year}`:''}</h3>${top.map(row).join('')}${rest>0?`<details class="all" data-all="${c.id}"><summary>All ${many(named.length)} by date${GO}</summary></details>`:''}${more?`<p class="dim">${top.length?`Zoom in to see ${many(more)} more places`:`Zoom in to see ${many(more)} places`} with deaths in fighting, year by year.</p>`:''}`}
 const openEvent=i=>{const e=EV[i];if(year<yr(e.from)||year>yr(e.to))go(yr(e.from));fly(e.at,Math.max(T.k,9));show('event',i)};
-$('shBody').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.all||d.children.length>1)return;d.insertAdjacentHTML('beforeend',EV.filter(q=>q.c===d.dataset.all&&!/^Fighting( at |$)/.test(q.name)).map(q=>markRow(null,q)).join(''))},true);
+$('shBody').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.all||d.children.length>1)return;d.insertAdjacentHTML('beforeend',EV.filter(q=>q.of.includes(d.dataset.all)&&!/^Fighting( at |$)/.test(q.name)).map(q=>markRow(null,q)).join(''))},true);
 const VIEW={...DVIEW,
   country(c){const L=shown();if(L?.country===c)return`<h2 id="shT">${esc(A.countries[c])}</h2>${levels('country')}<h3>Who held it: ${L.snapshots[snap(L)].label}</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}`;
     const all=PICK.country(c),m=d3.groups(all,i=>at(i,year).slice(1,3).join());
@@ -535,8 +535,8 @@ const VIEW={...DVIEW,
   area(i){const g=geoms[i],c=g.properties.c,r=at(i,year),rec=A.control[r[3]],runs=[];
     for(const q of A.runs[i]){const l=runs.at(-1);if(l&&String(l.slice(1,3))===String(q.slice(1,3)))continue;runs.push(q)}
     return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. ${rec.zone?sources('zones',rec.source,rec.source,rec):sources('control',[rec.area,rec.state,rec.from].join('|'),rec.source)}</p>`:''}${split(i)}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
-  event(id){const e=EV[id],f=MORE[e.c],d=f?.[id],who=e.victims??e.between??[],c=A.conflicts.find(c=>c.id===e.c),p=d?.names;e.cs??=fills(e);
-    if(!f)load(`${DIR}battles/${e.c}.json`).then(m=>{MORE[e.c]=m;if(open?.kind==='event'&&open.id===id)show('event',id,true)}).catch(()=>{});
+  event(id){const e=EV[id],f=MORE[e.part],d=f?.[id],who=e.victims??e.between??[],c=A.conflicts.find(c=>c.id===e.c),p=d?.names;e.cs??=fills(e);
+    if(!f)load(`${DIR}battles/${e.part}.json`).then(m=>{MORE[e.part]=m;if(open?.kind==='event'&&open.id===id)show('event',id,true)}).catch(()=>{});
     const n=(a,b,w)=>a===b?many(a):`${many(a)} ${w} ${many(b)}`,line=(t,v)=>v?`<p><b>${t}</b> ${esc(v)}</p>`:'',toll=t=>`the Uppsala Conflict Data Program counts about ${t}`;
     return`<h2 id="shT">${esc(e.name)}</h2><p class="dim">${p?`${e.from===e.to?day(e.from):`${day(e.from)} to ${day(e.to)}`}`:when(e)}${d?.place?`. ${esc(d.place)}`:''}</p>${sidesOf(who,e.cs,!!e.victims)}${!d?'<p class="dim">Loading</p>':p?`
       <p>${p[1]==='Civilians'?`Attacks on civilians by ${esc(p[0])}`:`${esc(p[0])} against ${esc(p[1])}`}. ${toll(`${many(d.best)} death${d.best===1?'':'s'} in ${n(d.n,d.n,'')} event${d.n===1?'':'s'} here in ${d.year}`).replace('the Upp','The Upp')}${d.low<d.high?`, with estimates from ${many(d.low)} to ${many(d.high)}`:''}.${d.civ?` ${many(d.civ)} of them ${d.civ===1?'was a civilian':'were civilians'}.`:''}</p>

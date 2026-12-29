@@ -109,17 +109,20 @@ const links=[...relations.map(r=>({a:r.side,b:r.other,kind:r.relation,from:+r.fr
 // Works behind each record (collect_sources.py), in a file of their own that loads with the first panel
 const proof=await read('sources.json').catch(()=>({})),brief=l=>l.map(w=>[w.by,w.title,w.year,w.url]);
 if(!arg('out'))await writeFile(path.join(out,'sources.json'),JSON.stringify(Object.fromEntries(Object.entries(proof).map(([k,o])=>[k,Object.fromEntries(Object.entries(o).filter(([,l])=>l.length).map(([q,l])=>[q,brief(l)]))]))));
-// Battles (build_battles.py): a list that loads when the map is zoomed in, and per conflict a file with the text behind the panels
+// Battles (build_battles.py): a list that loads when the map is zoomed in, and files with the text behind the panels
 const events=await read('battles.json').catch(()=>[]),fighting=await read('fighting.json').catch(()=>[]),ids=conflicts.map(c=>c.id);
 if(!arg('out')&&(events.length||fighting.length)){
   const list=[],more={},add=(r,type,name,weight)=>{const w=`event ${name}`,sides=r.victims??r.between??[];need(ids.includes(r.conflict),`${w}: unknown conflict ${r.conflict}`);need(type in kit.icons,`${w}: no icon ${type}`);need(isDate(r.from)&&isDate(r.to)&&r.to>=r.from,`${w}: bad dates`);for(const s of sides)need(states[s],`${w}: unknown side ${s}`);
-    list.push([type,name,...r.at,r.from,r.to,ids.indexOf(r.conflict),weight,sides,(r.victims?1:0)|(r.about?2:0)|(r.rough?4:0)]);return more[r.conflict]??={}};
-  for(const r of events){const{id,name,type,at,from,to,conflict,fame,between,victims,...rest}=r;add(r,type,name,fame)[list.length-1]=rest}
+    list.push([type,name,...r.at,r.from,r.to,ids.indexOf(r.conflict),weight,sides,(r.victims?1:0)|(r.about?2:0)|(r.rough?4:0),(r.also??[]).map(c=>ids.indexOf(c))]);return more[r.conflict]??={}};
+  for(const r of events){const{id,name,type,at,from,to,conflict,fame,between,victims,also,...rest}=r;add(r,type,name,fame)[list.length-1]=rest}
   for(const r of fighting){const{at,from,to,conflict,between,year,...rest}=r;add(r,'battle',r.where?`Fighting at ${r.where}`:'Fighting',Math.log2(r.best))[list.length-1]={...rest,year}}
   if(bad.length){console.error(bad.join('\n'));process.exit(1)}
   await rm(path.join(out,'battles'),{recursive:true,force:true});await mkdir(path.join(out,'battles'),{recursive:true});
-  await writeFile(path.join(out,'battles.json'),JSON.stringify(list.map(r=>r.map(v=>typeof v==='number'?+v.toFixed(3):v))));
-  for(const[k,v]of Object.entries(more))await writeFile(path.join(out,'battles',k+'.json'),JSON.stringify(v));
+  // The texts go to twelve files of similar size, each conflict in one of them
+  const parts=Array.from({length:12},()=>({size:0,o:{}})),where={};
+  for(const[k,v]of Object.entries(more).sort((a,b)=>Object.keys(b[1]).length-Object.keys(a[1]).length)){const p=parts.reduce((a,b)=>b.size<a.size?b:a);p.size+=JSON.stringify(v).length;Object.assign(p.o,v);where[k]=parts.indexOf(p)}
+  await writeFile(path.join(out,'battles.json'),JSON.stringify({where,list:list.map(r=>r.map(v=>typeof v==='number'?+v.toFixed(3):v))}));
+  await Promise.all(parts.map((p,i)=>writeFile(path.join(out,'battles',i+'.json'),JSON.stringify(p.o))));
   console.log(`${region}: ${events.length} battles, ${fighting.length} more places with fighting`);
 }
 const file=arg('out')??path.join(out,'atlas.json');

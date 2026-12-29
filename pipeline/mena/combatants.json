@@ -2,6 +2,30 @@
 "about": "Names of sides as they appear in the infoboxes of battle articles. @XXX is whoever governs that country on the date.",
 "patterns": [
 [
+"(?i)al.aqsa martyrs|tanzim|force 17",
+"fatah"
+],
+[
+"(?i)popular resistance comm|\\bPFLP\\b|\\bDFLP\\b|popular front for the lib|palestinian (joint|militant|gunm|suicide|arabs|attack)",
+"palestinians"
+],
+[
+"(?i)mutawakkilite|royalis",
+"imamate"
+],
+[
+"(?i)yemen arab republic|^\\W*yemen republic",
+"north-yemen"
+],
+[
+"(?i)south(ern)? yemen|people's democratic republic of yemen",
+"south-yemen"
+],
+[
+"(?i)kuva|turkish national movement|turkish nationalists|ankara government",
+"@TUR"
+],
+[
 "(?i)DFNS|democratic federation of northern|autonomous administration of north|syrian kurdistan|syriac union",
 "sdf"
 ],
@@ -86,7 +110,7 @@
 "sdf"
 ],
 [
-"(?i)syrian opposition|free syrian|syrian national (army|coalition)|islamic front|ahrar|tahrir al.sham|army of conquest|jaysh al.islam|southern front|syrian revolution|syrian rebel|failaq|sham legion|fatah halab|mujahideen shura|deir ez-zor military",
+"(?i)syrian opposition|free syrian|syrian national (army|coalition)|islamic front|ahrar|tahrir al.sham|syrian salvation|syrian liberation front|army of conquest|jaysh al.islam|southern front|syrian revolution|syrian rebel|failaq|sham legion|fatah halab|mujahideen shura|deir ez-zor military",
 "opposition"
 ],
 [
@@ -174,7 +198,7 @@
 "@YEM"
 ],
 [
-"(?i)saudi|nejd|ikhwan|\\bKSA\\b",
+"(?i)saudi|nejd|ikhwan|\\bKSA\\b|emirate of riyadh",
 "saudi"
 ],
 [
@@ -246,7 +270,7 @@
 "mauritania"
 ],
 [
-"(?i)polisario|sahrawi",
+"(?i)polisario|sahrawi|\\bSADR\\b",
 "polisario"
 ],
 [
@@ -359,39 +383,39 @@
 },
 "victims": [
 [
-"(?i)\\bjew(s|ish)\\b",
+"(?i)\\bjew(s|ish)\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "jewish"
 ],
 [
-"(?i)palestinians?\\b",
+"(?i)palestinians?\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "palestinians"
 ],
 [
-"(?i)\\bgazans?\\b",
+"(?i)\\bgazans?\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "palestinians"
 ],
 [
-"(?i)\\bisraelis?\\b",
+"(?i)\\bisraelis?\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "israel"
 ],
 [
-"(?i)turkish.cypriots?",
+"(?i)turkish.cypriots?(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "turkish-cypriots"
 ],
 [
-"(?i)greek.cypriots?",
+"(?i)greek.cypriots?(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "greek-cypriots"
 ],
 [
-"(?i)armenians?\\b",
+"(?i)armenians?\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "armenians"
 ],
 [
-"(?i)assyrians?\\b|syriacs?\\b|chaldean",
+"(?i)assyrians?\\b|syriacs?\\b|chaldean(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "assyrians"
 ],
 [
-"(?i)kurd(s|ish)\\b",
+"(?i)kurd(s|ish)\\b(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "kurds"
 ],
 [
@@ -399,7 +423,7 @@
 "yazidis"
 ],
 [
-"(?i)algerians?\\b|algerian (muslim|civil)",
+"(?i)algerians?\\b|algerian (muslim|civil)(?![- ](?:gunm|milit|terror|suicide|bomber|attack|fight|sniper|police|authorit|secur|prime|territor|islamic|armed|forces?|air|army|soldier who|insurg|rocket|border police|defen[cs]e|operativ|assailant|perpetrat|settlers|citizen from|government|city|town|village of|commando|groups?|national|liberation|central))",
 "algerians"
 ],
 [
@@ -410,5 +434,48 @@
 "(?i)protest[eo]rs|demonstrators|rebels",
 "people"
 ]
+],
+"camps": {
+"palestinians": [
+"hamas",
+"pij",
+"fatah",
+"palestinians",
+"palestinians"
+],
+"israel": [
+"israel",
+"jewish-forces",
+"sla"
+],
+"jewish": [
+"israel",
+"jewish-forces"
+],
+"kurds": [
+"pkk",
+"sdf",
+"kurdistan",
+"kurds"
+],
+"lebanese-christians": [
+"lebanese-forces",
+"marada"
+],
+"algerians": [
+"fln"
+],
+"armenians": [
+"armenia"
+],
+"greek-cypriots": [
+"cyprus",
+"greek-cypriots",
+"greece"
+],
+"turkish-cypriots": [
+"turkey",
+"northern-cyprus"
 ]
+}
 }
