@@ -1,0 +1,52 @@
+{
+  "palette": {
+    "blue": "#75AAFF",
+    "red": "#FF7276",
+    "violet": "#B6A0FF",
+    "teal": "#58D6C0",
+    "neutral": "#C5CDD5",
+    "amber": "#FFC460"
+  },
+  "movementStyles": {
+    "advance": {
+      "name": "Advance",
+      "width": 7,
+      "head": "filled",
+      "dash": null,
+      "description": "Confirmed advance"
+    },
+    "retreat": {
+      "name": "Retreat",
+      "width": 4.5,
+      "head": "open",
+      "dash": "10 7",
+      "description": "Withdrawal / retreat"
+    },
+    "redeployment": {
+      "name": "Redeployment",
+      "width": 4.5,
+      "head": "hollow",
+      "dash": null,
+      "description": "Non-combat movement"
+    },
+    "planned": {
+      "name": "Planned / reported",
+      "width": 3.2,
+      "head": "hollow",
+      "dash": "3 6",
+      "description": "Unconfirmed or intended movement"
+    },
+    "rapid-advance": {
+      "name": "Rapid advance",
+      "width": 5.2,
+      "head": "double",
+      "dash": null,
+      "description": "Optional alternate advance marker"
+    }
+  },
+  "outline": {
+    "color": "#10171E",
+    "extraWidth": 3.6
+  },
+  "notes": "Widths are in SVG/CSS pixels for a reference scale. Use faction colour for arrows."
+}

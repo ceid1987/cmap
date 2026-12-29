@@ -1,0 +1,26 @@
+# Conflict Atlas
+
+Interactive map of armed conflicts through time. Scroll a timeline and see who held what, who fought whom, and why. Today it covers Lebanon, 1975 to 1990, as a hand-built prototype. The goal is every conflict, worldwide, across periods and levels of detail, driven by data instead of hand-written code. Personal educational project by Carl.
+
+Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a proposal, not a decision: agree it with Carl first.
+
+## Commands
+- `npm install && npx playwright install chromium`
+- `npm run dev`: serve the prototype on http://localhost:8080
+- `npm test`: smoke tests
+- `pip install -r requirements.txt && npm run sources && npm run build:lebanon`: rebuild the Lebanon data into `build/` and compare it with `app/`
+
+## Layout
+- `app/`: the working prototype. One HTML file plus `map.json` (localities and holders) and `base.json` (backdrop)
+- `data/lebanon-1975-1990/`: the same content as clean data. `control.csv` has one row per locality and one column per date
+- `pipeline/`: scripts that build the map data
+- `icons/`: Carl's icon kit
+- `docs/`: decisions, proposal, roadmap
+
+## Rules
+- Nothing about a specific conflict belongs in engine code. Sides, colours, dates, routes and labels are data.
+- Every historical claim needs a source and a confidence level. Never invent a date, place, casualty figure or holder. If it is unknown, record it as unknown.
+- Keep neutral. Show disputed names, borders and claims as disputed. No national flags or party emblems.
+- Land held by a country's own government is uncoloured. Colour means someone else holds it. Hatching means contested.
+- Check on a 390 px phone and on desktop. Respect reduced motion. Touch targets are at least 24 px, 44 px for main controls.
+- Never use em dashes in text written for Carl or shown in the app.

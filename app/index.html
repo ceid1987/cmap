@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Lebanon war map</title>
+<meta name="claude:search" content="Full-screen animated charcoal map of Lebanon during the 1975 to 1990 civil war. Slide through ten dates to see areas of control, moving troop arrows, pulsing battles and active front lines, then tap any village, zone, battle or base for its details and who held it over time. A historical atlas or territorial control map with sources.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--ink:#f2f2f0;--dim:#adadaa;--line:#333;--sea:#0a0a0b;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--sea)}
+body{color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+p,h1,h2,h3,ul{margin:0}
+button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:none;border:0;padding:0;min-height:44px;min-width:44px;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+:focus-visible{outline:2px solid #fff;outline-offset:2px}html:not(.kbd) :focus-visible,#svg .s:focus{outline:none}.kbd #svg .s:focus{outline:2px solid #fff}
+/* One look for every round icon button */
+.ib{display:grid;place-items:center;width:44px;height:44px;flex:none}
+.ib>span{display:grid;place-items:center;width:var(--d,40px);height:var(--d,40px);border-radius:50%;background:#1b1b1dd9;border:1px solid #56565a;transition:background .2s,border-color .2s,color .2s,transform .2s}
+.ib .ic{width:20px;height:20px}
+.ic{display:block;flex:none;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ib:active>span{transform:scale(.92)}.ib:disabled{cursor:default}.ib:disabled>span{opacity:.32}
+@media(hover:hover){.ib:not(:disabled):hover>span{background:#333336;border-color:#8a8a90}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#cv{position:fixed;inset:0;width:100%;height:100%}
+#svg{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#svg text{font-family:Inter,sans-serif;font-weight:600;paint-order:stroke;stroke:#111;stroke-width:3px;stroke-linejoin:round;fill:#ececea;pointer-events:none}
+.hit{cursor:pointer}
+#info{position:fixed;right:6px;top:calc(6px + var(--st));--d:28px}
+#info svg{display:block;width:25px;height:25px;fill:currentColor}
+#info circle,#info rect{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.4,1.4,.5,1),opacity .2s}
+#info[aria-expanded=true] rect{transform:translateY(-2.1px) rotate(90deg) scaleY(1.4)}
+#info[aria-expanded=true] circle{transform:translateY(5.5px) scale(0);opacity:0}
+#info[aria-expanded=true]>span{background:#ececea;border-color:#ececea;color:#111}
+#shade{position:fixed;right:0;top:0;width:min(430px,92vw);height:300px;pointer-events:none;opacity:0;transition:opacity .45s ease,height .5s cubic-bezier(.2,.75,.25,1);background:radial-gradient(ellipse 100% 100% at 100% 0,#0a0a0bf0 0,#0a0a0be0 35%,#0a0a0ba6 58%,#0a0a0b4d 79%,#0a0a0b00 100%)}
+#shade.on{opacity:1}
+#legend{position:fixed;right:14px;top:calc(52px + var(--st));display:grid;justify-items:end;pointer-events:none;font-size:13.5px;font-weight:500;line-height:1.2;text-shadow:0 0 3px #000,0 0 3px #000,0 1px 5px #000}
+#legend[hidden]{display:none}
+#legend>*{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-height:28px;padding:0;color:var(--ink)}
+#legend button{pointer-events:auto;min-width:0;font:500 13.5px/1.2 Inter,sans-serif;text-shadow:inherit;white-space:nowrap}
+#legend button[aria-pressed=true]{text-decoration:underline;text-underline-offset:3px}
+#legend i{flex:none;width:14px;height:14px;border-radius:3px;margin:0 4px}
+#legend svg{flex:none;width:22px;height:22px;margin:0 -1px;overflow:visible}
+.row .mi{width:26px;height:26px;margin:0 -1px}.row i{justify-self:center}
+#legend hr{width:22px;min-height:0;height:1px;margin:5px 0;border:0;background:#777}
+#legend button:active{opacity:.7}
+@media(max-width:759px){#legend{font-size:12.5px}#legend button{font-size:12.5px}#legend>*{min-height:26px;gap:6px}#legend hr{margin:3px 0}#legend i{width:12px;height:12px;margin:0 5px}}
+#bar{position:fixed;left:0;right:0;bottom:0;padding:44px 12px calc(10px + var(--sb));background:linear-gradient(#0a0a0b00,#0a0a0bd9 38%,#0a0a0b 70%);display:grid;grid-template:"d d d" auto "p s n" 44px/44px minmax(0,1fr) 44px;gap:4px 10px;align-items:center;justify-content:center;pointer-events:none}
+#bar>*{pointer-events:auto}#prev{grid-area:p}#next{grid-area:n}
+#date{grid-area:d;justify-self:center;max-width:100%;padding:2px 14px;border-radius:10px;text-align:center;transition:background .2s}
+#date b{display:block;font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.015em}
+#date small{display:inline-flex;align-items:center;gap:5px;font-size:14px;font-weight:500;line-height:1.35;color:#c4c4c1}
+#date .ic{width:14px;height:14px;transition:transform .25s}#date[aria-expanded=true] .ic{transform:rotate(180deg)}
+#date:active{background:#ffffff14}@media(hover:hover){#date:hover{background:#ffffff12}}
+#ticks{grid-area:s;display:flex;justify-content:space-between;padding:0 8px;pointer-events:none!important}
+#ticks i{width:4px;height:4px;border-radius:50%;background:#77777c;transition:background .2s}#ticks i.on{background:#0a0a0b}
+#rail{grid-area:s;height:6px;border-radius:3px;pointer-events:none!important;background:linear-gradient(#ececea,#ececea) 0/calc(10px + (100% - 20px)*var(--p,0)) 100% no-repeat #3b3b3f;transition:background-size .2s}
+#t{grid-area:s;width:100%;height:44px;margin:0;background:none;appearance:none;-webkit-appearance:none;cursor:pointer;position:relative}
+#t::-webkit-slider-runnable-track{height:20px;background:none}#t::-moz-range-track{height:20px;background:none}
+#t::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px #0a0a0b;transition:transform .15s}
+#t::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 4px #0a0a0b}
+#t:active::-webkit-slider-thumb{transform:scale(1.15)}#t:focus-visible{outline:0}#t:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #0a0a0b,0 0 0 5px #fff}#t:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #0a0a0b,0 0 0 5px #fff}
+@media(min-width:760px){#bar{grid-template-columns:44px minmax(0,620px) 44px}}
+/* Detail panel: bottom sheet on phones, side panel on wider screens */
+#sheet{position:fixed;left:8px;right:8px;bottom:calc(136px + var(--sb));max-height:44%;display:flex;flex-direction:column;overflow:hidden;background:#141416;border:1px solid #3c3c40;border-radius:16px;box-shadow:0 12px 40px #000a}
+#sheet[hidden]{display:none}
+#shTop{position:relative;flex:none;display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:8px;align-items:start;padding:20px 8px 10px 16px;touch-action:none}
+#shTop::before{content:"";position:absolute;left:50%;top:7px;width:36px;height:4px;margin-left:-18px;border-radius:2px;background:#5a5a5f}
+#shTop h2{font-size:19px;font-weight:700;line-height:1.25;letter-spacing:-.01em;overflow-wrap:anywhere}#shTop p{font-size:14px;line-height:1.4;margin-top:3px}
+#x{margin-top:-8px;--d:32px}#x .ic{width:16px;height:16px}
+#shBody{overflow-y:auto;overscroll-behavior:contain;padding:2px 16px 16px;-webkit-overflow-scrolling:touch}
+#shBody>p:first-child{margin-top:0}
+@media(min-width:760px){#sheet{right:auto;left:12px;top:calc(12px + var(--st));bottom:auto;width:368px;max-height:calc(100% - 170px)}#shTop{padding-top:16px;touch-action:auto}#shTop::before{display:none}}
+#sheet h3{font-size:15px;font-weight:600;line-height:1.35;margin:20px 0 6px}
+#sheet p{margin-top:8px}.dim{color:var(--dim)}
+.row{display:grid;grid-template-columns:24px minmax(0,1fr) 16px;gap:12px;align-items:center;width:100%;min-height:48px;text-align:left;border-top:1px solid #2b2b2f;padding:8px 0;transition:background .15s}
+.row i{width:16px;height:16px;border-radius:4px}.row span span{display:block;color:var(--dim);font-size:13.5px;font-weight:400}
+.row .ic{color:#85858a}.row:active{background:#ffffff14}@media(hover:hover){.row:hover{background:#ffffff0d}.row:hover .ic{color:#fff}}
+#sheet ul{padding-left:18px}#sheet a{color:inherit;text-underline-offset:2px}#sheet li{margin:6px 0}#sheet li::marker{color:#77777c}
+details{margin-top:16px;border-top:1px solid #2b2b2f}summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
+summary::-webkit-details-marker{display:none}summary .ic{color:#85858a;transition:transform .2s}details[open] summary .ic{transform:rotate(90deg)}
+#hint{position:fixed;left:16px;top:calc(16px + var(--st));max-width:46vw;font-size:13.5px;line-height:1.4;color:#c4c4c1;text-shadow:0 0 4px #000;pointer-events:none;transition:opacity .5s}#hint.off{opacity:0}
+@keyframes ring{from{transform:scale(.35);opacity:1}to{transform:scale(2.1);opacity:0}}
+@keyframes hot{0%,100%{transform:scale(1)}45%{transform:scale(1.08)}}
+@keyframes shot{0%,70%,100%{opacity:0}74%,84%{opacity:1}}
+@keyframes march{to{stroke-dashoffset:-24}}
+@keyframes march2{to{stroke-dashoffset:-17}}
+@keyframes burn{0%,100%{stroke-opacity:.95}50%{stroke-opacity:.35}}
+@keyframes come{from{opacity:0}to{opacity:1}}
+.ring{animation:ring 1.7s ease-out infinite}.ring.b{animation-delay:.85s}.core{animation:hot 1.2s ease-in-out infinite}
+.shot{animation:shot 1.5s infinite}.shot.b{animation-delay:.5s}.shot.c{animation-delay:1s}
+.flow{animation:march .8s linear infinite}.flow.retreat{animation-name:march2}.front{animation:burn 1.3s ease-in-out infinite,march 1.6s linear infinite}
+.come{animation:come .6s ease-out}.late{animation:come .7s 2.8s ease-out both}
+.still *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.shot,.ring.b{opacity:0}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ic-battle" viewBox="0 0 64 64"><path d="M32 4 39 15 52 12 52 25 61 32 52 39 52 52 39 49 32 60 25 49 12 52 12 39 3 32 12 25 12 12 25 15Z" fill="currentColor" stroke="#10171E" stroke-width="4" stroke-linejoin="round"/><path d="M32 10 37 19 47 17 47 27 55 32 47 37 47 47 37 45 32 54 27 45 17 47 17 37 9 32 17 27 17 17 27 19Z" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="1.1"/><path d="M20 19 39 38 M44 19 25 38" stroke="#142128" stroke-width="4.4" stroke-linecap="round"/><path d="m35 41 8-8m-22 0 8 8M36 44l3-3m-11 3-3-3" stroke="#142128" stroke-width="3.1" stroke-linecap="round"/></symbol><symbol id="ic-troops" viewBox="0 0 64 64"><path d="M32 4 60 32 32 60 4 32Z" fill="currentColor" stroke="#10171E" stroke-width="4" stroke-linejoin="round"/><path d="M32 10 54 32 32 54 10 32Z" fill="none" stroke="#FFFFFF" stroke-opacity=".48" stroke-width="1.2" stroke-linejoin="round"/><g fill="#142128"><circle cx="32" cy="24" r="4.4"/><circle cx="22.5" cy="28.5" r="3.4"/><circle cx="41.5" cy="28.5" r="3.4"/><path d="M24 39v-4a8 8 0 0 1 16 0v4Z M16.5 40v-3a6 6 0 0 1 7-5.9c-1.1 1.9-1.8 4.1-1.8 6.4V40Z M47.5 40v-3a6 6 0 0 0-7-5.9c1.1 1.9 1.8 4.1 1.8 6.4V40Z"/></g><path d="M23 44h18" stroke="#142128" stroke-width="2.8" stroke-linecap="round"/></symbol><symbol id="ic-base" viewBox="0 0 64 64"><path d="M8 8h12v9h6V8h12v9h6V8h12v37L32 59 8 45Z" fill="currentColor" stroke="#10171E" stroke-width="4" stroke-linejoin="round"/><path d="M13 13v29l19 11 19-11V13" fill="none" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="1.2" stroke-linejoin="round"/><path d="M19 27h26v17H19Z M24 23h16v4H24Z" fill="#142128" stroke="#142128" stroke-width="2" stroke-linejoin="round"/><path d="M29 36h6v9h-6Z" fill="currentColor"/><path d="M24 31h3m10 0h3" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></symbol></svg>
+<h1 class="sr">Lebanon civil war map, 1975 to 1990</h1>
+<canvas id="cv" aria-hidden="true"></canvas>
+<svg id="svg" role="img" aria-label="Map of areas of control and fighting on the selected date"></svg>
+<div id="shade" aria-hidden="true"></div>
+<button id="info" class="ib" aria-label="Show legend" aria-expanded="false" aria-controls="legend"><span><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="7" r="1.6"/><rect x="11.2" y="10.6" width="2.6" height="8" rx="1.3"/></svg></span></button>
+<div id="legend" hidden></div>
+<section id="sheet" role="dialog" aria-labelledby="shT" tabindex="-1" hidden><div id="shTop"><div id="shT"></div><button id="x" class="ib" aria-label="Close"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div><div id="shBody"></div></section>
+<p id="hint">Tap a place, battle or arrow for details. Pinch or scroll to zoom.</p>
+<nav id="bar" aria-label="Timeline"><button id="date" aria-expanded="false" aria-label="About this date"><small><span id="what">Loading map…</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></small><b id="when" aria-live="polite"></b></button><button id="prev" class="ib" aria-label="Previous date"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span></button><div id="rail" aria-hidden="true"></div><div id="ticks" aria-hidden="true"></div><input id="t" type="range" min="0" max="9" step="1" value="1" aria-label="Date"><button id="next" class="ib" aria-label="Next date"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg></span></button></nav>
+<template id="src"><p class="dim">Each of about 1,600 localities has one holder per date, set by aligning reference maps with real boundaries. Lines are approximate, small enclaves are missing, and control was often shared. Internal borders are today's. Moving colours show direction, not the real day-by-day pace. They travel town by town, faster along today's main roads and slower across district borders, as a stand-in for real terrain. Main roads and built-up areas are today's. Symbols, arrows and battles mark general areas, and arrows show direction, not exact routes.</p><ul class="dim">
+<li><a href="https://commons.wikimedia.org/wiki/File:The_partition_of_Lebanon.png">The Partition of Lebanon, June 1986</a>, CIA map 708029</li>
+<li>Wikimedia Commons maps for <a href="https://commons.wikimedia.org/wiki/File:Civil_war_Lebanon_map_1976a.gif">1976</a>, <a href="https://commons.wikimedia.org/wiki/File:Civil_war_Lebanon_map_1983a.gif">1983</a> and <a href="https://commons.wikimedia.org/wiki/File:The_situation_in_Lebanon_1990.png">1990</a></li>
+<li><a href="https://apps.dtic.mil/sti/pdfs/ADA214283.pdf">Lebanon: A Country Study</a>, Library of Congress</li>
+<li><a href="https://merip.org/1990/01/primer-lebanons-15-year-war-1975-1990/">Primer: Lebanon's 15-Year War</a>, MERIP, 1990</li>
+<li><a href="https://en.wikipedia.org/wiki/Syrian_intervention_in_the_Lebanese_Civil_War">Syrian intervention in the Lebanese Civil War</a>, Wikipedia</li>
+<li><a href="https://www.jta.org/archive/idf-redeployed-to-new-defense-line">Israeli redeployment to the Awali, 1983</a>, JTA</li>
+<li>Boundaries: OCHA/CDR localities via <a href="https://github.com/Guille1799/lebanon-geo-dashboard">lebanon-geo-dashboard</a>; neighbours, roads and built-up areas from Natural Earth</li>
+
+<li>Battle dates and places come from the sources above and general histories of the war, and have not each been checked against a second source</li></ul></template>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson@3.0.2/dist/topojson.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const F={
+gv:['Lebanese state and army','#b8bec6'],lf:['Lebanese Front / Lebanese Forces','#3f7fe8'],ma:['Marada, with Syrian backing','#1fb5a6'],
+sy:['Syrian army and allies','#c9453c'],pl:['PLO and Lebanese allies','#d77fb0'],il:['Israeli army','#9a7bf0'],sl:['Haddad / South Lebanon Army, Israeli-backed','#c9b4ff'],
+un:['UN force (UNIFIL)','#6fc3ea'],ps:['Druze PSP','#f0862b'],am:['Amal','#3d9b4c'],hz:['Shia canton: Hezbollah, Islamic Amal','#f2cf3b'],
+co:['Contested or mixed','#6d6d6a'],ao:["Aoun's army",'#f3ead0']};
+const T={sy:['Syrian','#FF7276'],il:['Israeli','#B6A0FF'],pl:['Palestinian','#ff9fd0'],un:['UN','#7fd3ff'],mn:['Multinational Force','#C5CDD5']};
+// Deployments: [side, longitude, latitude, name, detail]
+const camps=[['pl',35.375,33.542,'Ain el-Hilweh','Largest Palestinian camp, near Sidon'],['pl',35.218,33.237,'Rashidieh','Palestinian camp near Tyre'],['pl',35.962,34.512,'Nahr al-Bared','Palestinian camp north of Tripoli']];
+const S=[
+{y:'April 1975',w:'The war begins',x:'On paper the state holds the country. In practice the PLO already runs its own zone in the Arqoub, in the far southeast, and has armed bases in the refugee camps.',
+c:'Low confidence.',b:'No control map was found for this date. It shows the formal situation plus the PLO zone that grew out of the 1969 Cairo Agreement.',
+e:[['13 Apr 1975','Gunmen attack a bus of Palestinians in Ain el-Remmaneh, the event usually taken as the start of the war'],['Late 1975','Battle of the Hotels; Beirut splits into east and west']],
+d:[...camps,['pl',35.55,33.877,'Tel al-Zaatar','Palestinian camp in East Beirut'],['pl',35.80,33.37,'Arqoub','PLO zone known as Fatahland']]},
+{y:'November 1976',w:'Syria steps in',x:'Syria entered against the PLO and its leftist allies, then stayed under an Arab League mandate. Christian militias hold the mountain north of Beirut, and the PLO and its allies hold the south.',
+c:'Medium confidence.',b:'Based on a 1976 control map. West Beirut and Tripoli were changed to Syrian control, as the Library of Congress study describes for November.',
+e:[['1 Jun 1976','About 12,000 Syrian troops cross the border'],['Aug 1976','Tel al-Zaatar falls to Christian militias after a siege'],['Oct 1976','Riyadh summit creates the mostly Syrian Arab Deterrent Force']],
+d:[...camps,['sy',35.95,33.86,'Bekaa Valley','Largest Syrian concentration'],['sy',35.70,33.79,'Beirut to Damascus road','Syrian units guarding the main supply route'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['sy',35.485,33.885,'West Beirut','Syrian troops in the Arab Deterrent Force']],
+a:[['sy',[36.2,33.62],[35.93,33.74],[35.80,33.81]],['sy',[36.12,34.76],[36.05,34.62],[35.95,34.50]]]},
+{y:'Late 1978',w:'Israel’s first invasion, and the UN arrives',x:'Israel invaded up to the Litani, then handed a border strip to Saad Haddad’s militia. UNIFIL deployed behind it. In the north, the Marada broke with the other Christian militias.',
+c:'Medium to low confidence.',b:'Built from the 1976 map, with the border strip and UN area taken from the 1983 one. Marada is drawn as Zgharta district only.',
+e:[['14 Mar 1978','Israel launches Operation Litani with about 25,000 troops'],['19 Mar 1978','UN Security Council creates UNIFIL'],['13 Jun 1978','Phalangists kill Tony Frangieh at Ehden; Marada turns to Syria'],['Jul to Oct 1978','Syrian guns bombard East Beirut']],
+d:[...camps,['un',35.14,33.115,'Naqoura','UNIFIL headquarters'],['un',35.40,33.20,'UNIFIL area','About 7,000 troops from 14 countries at first'],['sy',35.95,33.86,'Bekaa Valley','Main Syrian deployment'],['sy',35.485,33.885,'West Beirut','Syrian troops'],['sy',35.92,34.455,'Tripoli','Syrian troops']],
+a:[['il',[35.20,32.98],[35.24,33.12],[35.27,33.24]],['il',[35.62,33.10],[35.60,33.26],[35.54,33.34]]]},
+{y:'August 1982',w:'Israel besieges Beirut',x:'Israel drove to Beirut in a week and surrounded the PLO in the west of the city. Syria was pushed back in the Bekaa but kept the north and east.',
+c:'Medium confidence.',b:'Based on a 1983 control map, with West Beirut and nearby suburbs shown as the besieged PLO pocket.',
+e:[['6 Jun 1982','Israel invades'],['11 Jun 1982','Israeli and Syrian ceasefire'],['21 Aug to 1 Sep','PLO fighters leave Beirut under international supervision'],['14 Sep 1982','President-elect Bachir Gemayel is assassinated'],['16 to 18 Sep','Phalangist militiamen massacre civilians in Sabra and Shatila, in an area ringed by Israeli troops']],
+d:[['pl',35.498,33.868,'Sabra and Shatila','Besieged PLO area'],['pl',35.962,34.512,'Nahr al-Bared','Palestinian camp'],['il',35.56,33.838,'Baabda','Israeli forces around Beirut'],['il',35.47,33.70,'Damour coast','Israeli coastal advance'],['il',35.77,33.58,'Lake Qaraoun','Israeli front in the Bekaa'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters, now behind Israeli lines']],
+a:[['il',[35.16,32.99],[35.25,33.33],[35.47,33.79]],['il',[35.56,33.12],[35.55,33.45],[35.63,33.72]],['il',[35.72,33.20],[35.70,33.42],[35.79,33.60]]]},
+{y:'Mid 1983',w:'Three armies, one weak state',x:'The PLO has left Beirut. Israel holds the south and the Chouf, Syria the north and east, and the Lebanese army holds the capital with Western troops beside it.',
+c:'Medium to high confidence.',b:'Taken from a 1983 control map. The state-held area around Beirut was added by hand.',
+e:[['18 Apr 1983','Suicide bombing of the US embassy in Beirut'],['17 May 1983','Israeli and Lebanese withdrawal agreement, never carried out']],
+d:[['mn',35.49,33.825,'Beirut airport','US Marines'],['mn',35.505,33.872,'West Beirut','French and Italian troops'],['il',35.60,33.70,'Chouf','Israeli troops; 20,000 to 25,000 in all of Lebanon'],['il',35.77,33.58,'Lake Qaraoun','Israeli front in the Bekaa'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.98,34.40,'North','Syrian troops around Tripoli'],['pl',35.87,34.46,'Beddawi','Palestinian camp and PLO base'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']]},
+{y:'March 1984',w:'The Mountain War and the fall of West Beirut',x:'Israel pulled back to the Awali river. The Druze PSP drove the Lebanese Forces out of most of the Chouf and Aley, then Amal and the PSP took West Beirut from the army.',
+c:'Medium to low confidence.',b:'Built from the 1983 map plus written accounts. The coast south of Damour is drawn as Lebanese Forces until 1985, and West Beirut as Amal, though the PSP shared it.',
+e:[['3 to 4 Sep 1983','Israel withdraws to the Awali; the Mountain War starts'],['23 Oct 1983','Truck bombs kill 241 US and 58 French troops in Beirut'],['Dec 1983','Arafat and PLO loyalists leave Tripoli'],['6 Feb 1984','Amal and the PSP take West Beirut; Western troops leave soon after']],
+d:[['il',35.43,33.57,'Awali line','Israeli defence line north of Sidon'],['il',35.77,33.56,'Lake Qaraoun','Israeli front in the Bekaa'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.98,34.40,'North','Syrian troops around Tripoli'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']]},
+{y:'June 1986',w:'A country of cantons',x:'Israel has left most of the south but keeps a border strip with the South Lebanon Army. The rest is split into Christian, Druze and Shia cantons, with Syria around them.',
+c:'Highest confidence here.',b:'Traced from a CIA map dated June 1986. That map names communities, not militias, so the militia names are added here. Two changes were made by hand: Marada in Zgharta, and Zahle city as Syrian-held.',
+e:[['Feb to Jun 1985','Israel withdraws in stages to a security zone'],['May 1985','War of the Camps: Amal besieges Palestinian camps'],['Oct 1985','Syrian troops enter Tripoli'],['Jan 1986','Geagea ousts Hobeika from the Lebanese Forces over a Syrian-backed deal']],
+d:[...camps,['il',35.59,33.35,'Marjayoun','South Lebanon Army headquarters, with Israeli support'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']]},
+{y:'December 1988',w:'Two governments',x:'Syrian troops are back in West Beirut, and Hezbollah has beaten Amal in the southern suburbs. After Gemayel’s term ended, Aoun and Hoss each lead a rival government.',
+c:'Medium confidence.',b:'The 1986 map, updated for West Beirut and the southern suburbs from written accounts.',
+e:[['Feb 1987','About 7,000 Syrian troops return to West Beirut'],['May 1988','Hezbollah defeats Amal in the southern suburbs'],['Sep 1988','Gemayel names Aoun prime minister; Hoss’s government refuses to go']],
+d:[...camps,['sy',35.485,33.885,'West Beirut','Syrian troops, back since February 1987'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['il',35.59,33.35,'Marjayoun','South Lebanon Army headquarters, with Israeli support'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']]},
+{y:'Mid 1990',w:'The Christian area turns on itself',x:'Aoun rejected the Taif Agreement and fought both Syria and the Lebanese Forces. The Christian canton is now split between them.',
+c:'Medium confidence.',b:'The split comes from a 1990 control map. The rest carries over from 1986 and 1988.',
+e:[['14 Mar 1989','Aoun declares a war of liberation against Syria'],['22 Oct 1989','Taif Agreement'],['31 Jan 1990','Fighting starts between Aoun’s army and the Lebanese Forces']],
+d:[...camps,['sy',35.485,33.885,'West Beirut','Syrian troops'],['sy',35.93,33.85,'Bekaa Valley','About 40,000 Syrian troops in all of Lebanon'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['il',35.59,33.35,'Marjayoun','South Lebanon Army headquarters, with Israeli support'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']]},
+{y:'Late October 1990',w:'Syria defeats Aoun',x:'A Syrian air and ground attack ended Aoun’s hold on Baabda. His area passed to President Hrawi’s government, backed by Syrian troops. Most militias disarmed in 1991, but not Hezbollah or the South Lebanon Army.',
+c:'Medium confidence.',b:'The mid 1990 map, with Aoun’s area moved to the state.',
+e:[['13 Oct 1990','Syrian forces take the presidential palace; Aoun shelters in the French embassy'],['2000','Israel leaves the south'],['2005','Syria leaves Lebanon']],
+d:[...camps,['sy',35.56,33.835,'Baabda','Syrian troops at the presidential palace'],['sy',35.485,33.885,'West Beirut','Syrian troops'],['sy',35.93,33.85,'Bekaa Valley','Main Syrian deployment'],['sy',35.92,34.455,'Tripoli','Syrian troops'],['il',35.59,33.35,'Marjayoun','South Lebanon Army headquarters, with Israeli support'],['un',35.14,33.115,'Naqoura','UNIFIL headquarters']],
+a:[['sy',[35.74,33.80],[35.66,33.80],[35.575,33.83]]]}];
+
+// Short zone labels and a description of each side
+const Z={gv:['Lebanese state','The official government and army. Real authority was often limited to a small area, and the army split along sectarian lines in 1976 and 1984.'],
+lf:['Lebanese Forces','Mostly Maronite Christian militias, led by the Phalange and united under Bachir Gemayel. Allied with Israel for much of the war. Samir Geagea led them from 1986.'],
+ma:['Marada','The Frangieh family’s Christian militia from Zgharta. It broke with the Phalange in 1978 and stayed close to Syria.'],
+sy:['Syria','Syrian troops and allied groups. Syria entered in 1976 and changed local allies several times, keeping influence over all sides.'],
+pl:['PLO','Palestinian fighters, mainly Yasser Arafat’s Fatah, with leftist and Muslim Lebanese allies.'],
+il:['Israel','The Israeli army. It invaded in 1978 and 1982, and stayed in the south until 2000.'],
+sl:['South Lebanon Army','An Israeli-backed militia, led by Saad Haddad and then by Antoine Lahad from 1984.'],
+un:['UN force','UNIFIL peacekeepers, sent in March 1978. They patrolled the area but did not govern it.'],
+ps:['Druze PSP','The Progressive Socialist Party militia, led by Walid Jumblatt. It dominated the Chouf and Aley after 1983.'],
+am:['Amal','Shia movement founded by Musa al-Sadr and led by Nabih Berri from 1980. Backed by Syria.'],
+hz:['Hezbollah area','Shia areas where Hezbollah and Islamic Amal grew with Iranian support. Syrian troops were present in the Bekaa too.'],
+co:['Contested','No single group was firmly in charge, or several shared the area.'],
+ao:['Aoun’s army','Lebanese army units loyal to General Michel Aoun, who rejected the Taif Agreement. Iraq supplied them with arms.']};
+// Movements: [side, points, title, detail, 1 when a withdrawal]
+const A=[[],
+[['sy',[[36.2,33.62],[35.93,33.74],[35.80,33.81]],'Syrian advance, eastern route','June 1976. Syrian armour enters the Bekaa and pushes along the road to Beirut.'],['sy',[[36.12,34.76],[36.05,34.62],[35.95,34.50]],'Syrian advance, northern route','June 1976. A second force crosses into Akkar.']],
+[['il',[[35.20,32.98],[35.24,33.12],[35.27,33.24]],'Israeli advance, west','March 1978, Operation Litani. Israel pushes toward the river, stopping short of Tyre.'],['il',[[35.62,33.10],[35.60,33.26],[35.54,33.34]],'Israeli advance, east','March 1978. Israel advances through Marjayoun toward the Litani.']],
+[['il',[[35.16,32.99],[35.25,33.33],[35.47,33.79]],'Israeli coastal advance','From 6 June 1982. Past Tyre and Sidon to the edge of Beirut.'],['il',[[35.56,33.12],[35.55,33.45],[35.63,33.72]],'Israeli central advance','June 1982. Through Jezzine into the Chouf, toward the Beirut to Damascus road.'],['il',[[35.72,33.20],[35.70,33.42],[35.79,33.60]],'Israeli eastern advance','June 1982. Against Syrian forces in the Bekaa.'],['pl',[[35.49,33.905],[35.36,33.98],[35.16,34.0]],'PLO evacuation','21 August to 1 September 1982. PLO fighters leave Beirut, mostly by sea.',1]],
+[['mn',[[35.16,33.78],[35.34,33.80],[35.48,33.83]],'Multinational Force','US, French and Italian troops, later joined by a small British unit. They returned in September 1982 after the Sabra and Shatila massacre.']],
+[['il',[[35.545,33.80],[35.50,33.69],[35.43,33.59]],'Israeli pullback','3 to 4 September 1983. Israel leaves the Chouf and digs in along the Awali river.',1],['ps',[[35.68,33.70],[35.66,33.76],[35.64,33.80]],'PSP offensive','September 1983. Druze fighters move on Bhamdoun and the Aley ridge.'],['pl',[[35.83,34.46],[35.68,34.52],[35.45,34.52]],'Arafat leaves Tripoli','December 1983. PLO loyalists leave by sea after fighting Syrian-backed Palestinian dissidents.',1]],
+[['il',[[35.42,33.55],[35.40,33.38],[35.42,33.19]],'Israeli withdrawal','February to June 1985. A staged retreat from Sidon, then Nabatieh and Tyre, to the border strip.',1],['sy',[[36.02,34.55],[35.93,34.50],[35.86,34.45]],'Syrian troops enter Tripoli','October 1985. They enforce a ceasefire after heavy shelling of the city.']],
+[['sy',[[35.84,33.81],[35.68,33.79],[35.51,33.865]],'Syrian return to Beirut','February 1987. About 7,000 troops move in to stop fighting between Amal and the PSP with its allies.']],
+[],
+[['sy',[[35.76,33.80],[35.67,33.795],[35.575,33.83]],'Final assault on Baabda','13 October 1990. Syrian ground forces, backed by air strikes, overrun Aoun’s area.']]];
+// Fighting around each date: [longitude, latitude, name, when, who, what]
+const B=[
+[[35.533,33.868,'Ain el-Remmaneh','13 April 1975','Phalange and Palestinians','A church shooting is followed by an attack on a bus of Palestinians. Fighting spreads across Beirut.'],[35.494,33.901,'Battle of the Hotels','October 1975 to March 1976','Phalange and allies against leftist and Palestinian fighters','The two sides fight for the high-rise hotels on the seafront.']],
+[[35.537,33.903,'Karantina','January 1976','Christian militias against Palestinian and leftist forces','The militias take the district and kill many civilians.'],[35.455,33.728,'Damour','January 1976','Palestinian and leftist forces against Christian militias','The town falls, and many of its Christian civilians are killed or expelled.'],[35.556,33.876,'Tel al-Zaatar','June to August 1976','Christian militias against Palestinians','The camp falls on 12 August after a siege of 52 days. Many civilians are killed.'],[35.655,33.806,'Bhamdoun front','October 1976','Syrian army against the PLO and leftists','A Syrian offensive in the mountains, just before the Riyadh summit.']],
+[[35.43,33.12,'Bint Jbeil sector','March 1978','Israel against the PLO','One of the main axes of Operation Litani.'],[35.965,34.305,'Ehden','13 June 1978','Phalange against Marada','Phalangist fighters kill Tony Frangieh, his wife and daughter. The Christian camp splits for good.'],[35.524,33.886,'Achrafieh','July to October 1978','Syrian army against Christian militias','Weeks of Syrian shelling of East Beirut, ended by a UN-backed ceasefire.']],
+[[35.532,33.324,'Beaufort Castle','6 to 7 June 1982','Israel against the PLO','Israel takes the hilltop fortress above the Litani.'],[35.39,33.547,'Ain el-Hilweh','June 1982','Israel against Palestinian fighters','Days of house-to-house fighting in and around the camp.'],[35.60,33.545,'Jezzine','June 1982','Israel against Syria','Israeli forces take the town from Syrian units.'],[35.86,33.65,'Sultan Yacoub','10 to 11 June 1982','Israel against Syria','Syrian forces trap an Israeli battalion overnight, just before the ceasefire.'],[35.50,33.872,'Siege of West Beirut','June to August 1982','Israel against the PLO and Syrian units','About ten weeks of siege and bombardment, ended by the PLO’s evacuation.']],
+[[35.478,33.902,'US embassy bombing','18 April 1983','Claimed by Islamic Jihad','A suicide car bomb kills 63 people.'],[35.60,33.805,'Aley and Souk el-Gharb','From early 1983','Lebanese Forces against the PSP','Clashes behind Israeli lines, months before the Mountain War.'],[35.88,33.80,'Bekaa','From mid 1983','Arafat loyalists against Syrian-backed dissidents','A revolt inside Fatah turns into open fighting.']],
+[[35.655,33.806,'Bhamdoun','5 to 7 September 1983','PSP against the Lebanese Forces','The PSP captures the town, a turning point in the Mountain War.'],[35.563,33.793,'Souk el-Gharb','September 1983 onward','Lebanese army against the PSP and allies','The army holds the ridge above Baabda, helped by US naval gunfire.'],[35.562,33.697,'Deir el-Qamar','September to December 1983','PSP siege of a Lebanese Forces enclave','Thousands of Christians are trapped until a negotiated evacuation.'],[35.497,33.831,'Barracks bombings','23 October 1983','Suicide attacks on Western troops','Two truck bombs kill 241 US and 58 French personnel.'],[35.845,34.443,'Tripoli','November to December 1983','Arafat loyalists against Syrian-backed dissidents','The last stand of Arafat’s forces in the north.'],[35.49,33.888,'West Beirut uprising','6 February 1984','Amal and the PSP against the Lebanese army','The army splits and loses the west of the city.']],
+[[35.498,33.866,'War of the Camps','From May 1985','Amal against Palestinian fighters','Amal, backed by Syria, besieges Sabra, Shatila and Burj el-Barajneh.'],[35.43,33.555,'East of Sidon','March to April 1985','Lebanese Forces against Muslim and Palestinian militias','The Lebanese Forces withdraw, and Christian villages empty.'],[35.845,34.443,'Tripoli','September to October 1985','Islamist Tawheed against pro-Syrian militias','Syrian shelling helps end it, and Syrian troops move in.'],[35.526,33.89,'East Beirut','15 January 1986','Geagea and Gemayel supporters against Hobeika','Hobeika is driven out, and the Syrian-backed Tripartite Accord collapses.']],
+[[35.487,33.888,'West Beirut','February 1987','Amal against the PSP and leftist allies','Six days of street fighting bring Syrian troops back.'],[35.225,33.24,'Rashidieh','From late 1986','Amal against Palestinian fighters','The War of the Camps reaches the area around Tyre.'],[35.51,33.848,'Southern suburbs','May 1988','Hezbollah against Amal','Hezbollah takes most of the suburbs before Syria steps in.'],[35.50,33.47,'Iqlim al-Tuffah','From 1988','Hezbollah against Amal','The Shia conflict moves to the hills east of Sidon.']],
+[[35.563,33.793,'Souk el-Gharb','August 1989','Aoun’s army against Syria and its allies','Aoun’s troops hold off a major assault on the ridge.'],[35.53,33.872,'Ain el-Remmaneh','From 31 January 1990','Aoun’s army against the Lebanese Forces','Christian forces fight each other street by street.'],[35.64,33.965,'Kesrouan front','1990','Aoun’s army against the Lebanese Forces','The Christian area is cut in two around Nahr el-Kalb.'],[35.50,33.47,'Iqlim al-Tuffah','To mid 1990','Hezbollah against Amal','Heavy fighting for the hill villages continues.']],
+[[35.548,33.835,'Baabda palace','13 October 1990','Syria against Aoun’s army','Air strikes and a ground assault end Aoun’s government in hours.'],[35.61,33.812,'Dahr el-Wahsh','13 October 1990','Syria against Aoun’s army','One of the hardest fights of the final assault, on the road above Baabda.']]];
+// Pairs of zones that were actively fighting across their boundary
+const FR=[[],['lf-pl'],['lf-sy','pl-sl'],['il-sy','il-pl'],['il-sy'],['lf-ps','gv-ps','am-lf','am-gv'],['co-lf','am-gv','am-lf','gv-ps','am-sl'],['lf-sy','gv-ps','am-sl','gv-hz','hz-lf'],['ao-lf','ao-sy','ao-ps','ao-hz','am-sl'],['am-sl']];
+const slug=S.map(s=>s.y.toLowerCase().replace(/ /g,'-'));
+const cities=[['Beirut',35.50,33.893,1],['Tripoli',35.845,34.437,1],['Sidon',35.372,33.561,1],['Tyre',35.196,33.272,1],['Baalbek',36.209,34.006,1],['Zahle',35.902,33.846,2],['Jounieh',35.618,33.981,2],['Nabatieh',35.484,33.378,2],['Zgharta',35.895,34.397,2],['Jezzine',35.585,33.545,2],['Byblos',35.648,34.121,2],['Aley',35.60,33.81,3],['Hermel',36.385,34.394,2],['Damascus',36.292,33.513,1],['Homs',36.71,34.73,2],['Haifa',34.99,32.80,1]];
+const west=new Set(['Beirut','Sidon','Tyre','Jounieh','Byblos','Tripoli']);
+const lands=[['SYRIA',36.5,33.66],['ISRAEL',35.33,32.94],['Golan Heights',35.86,32.97],['Mediterranean',35.27,34.2],['WEST BANK',35.25,32.25],['JORDAN',36.1,32.2]];
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+const TC=s=>T[s]?T[s][1]:F[s][1],TN=s=>T[s]?T[s][0]:Z[s][0];
+const mix=c=>d3.interpolateRgb('#171717',c)(.65);
+const svg=d3.select('#svg'),root=svg.append('g'),L={};
+for(const n of['front','sel','arr','lab','vn','zn','sym'])L[n]=root.append('g');
+// Icon kit: point symbols and arrow styles
+const ic=(n,c,z=30)=>`<use href="#ic-${n}" x="${-z/2}" y="${-z/2}" width="${z}" height="${z}" style="color:${c}"/>`;
+const INK='#10171E',AMBER='#FFC460';
+const kind=d=>d[0]==='pl'||/headquarters/.test(d[4])?'base':'troops';
+const boom='<circle class="ring" r="15" fill="none" stroke="#FFC460" stroke-width="2"/><circle class="ring b" r="15" fill="none" stroke="#ff5a36" stroke-width="2"/><g stroke="#ffe9a8" stroke-width="2" stroke-linecap="round"><path class="shot" d="M-25-10L-17-7"/><path class="shot b" d="M25-6L17-4"/><path class="shot c" d="M-17 20L-12 14M18 18L13 13"/></g><g class="core">'+ic('battle',AMBER,32)+'</g>';
+const MOVE={advance:{w:7,n:'Advance'},retreat:{w:4.5,dash:'10 7',n:'Withdrawal'},redeploy:{w:4.5,n:'Deployment'}},moveOf=a=>a[4]?'retreat':a[0]==='mn'?'redeploy':'advance';
+const headOf=(m,c)=>m==='advance'?`<path d="M-3-9L14 0-3 9-1 0Z" fill="${c}" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round"/>`:m==='retreat'?`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M-2-8L12 0-2 8" stroke="${INK}" stroke-width="7"/><path d="M-2-8L12 0-2 8" stroke="${c}" stroke-width="3.5"/></g>`:`<g fill="${INK}" stroke-linejoin="round"><path d="M-2-8L12 0-2 8Z" stroke="${INK}" stroke-width="5.5"/><path d="M-2-8L12 0-2 8Z" stroke="${c}" stroke-width="2.7"/></g>`;
+const small=(h,z=34)=>`<svg class="mi" viewBox="${-z/2} ${-z/2} ${z} ${z}" aria-hidden="true">${h}</svg>`;
+let tr=null,DP=1,P={},zp={},wv={},raw=null;
+let topo,feats,geo,proj,path,W=0,H=0,k=1,cur=1,focus=null,sel=null,arrows=[],lastK=0;
+const at=(f,i)=>f.properties.c.split(' ')[i],esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const cache={},zones=i=>cache[i]??=Object.keys(F).map(c=>{const g=topojson.merge(topo,topo.objects.a.geometries.filter(g=>g.properties.c.split(' ')[i]===c));let best=null,ba=0;for(const p of g.coordinates){const q={type:'Polygon',coordinates:p},a=d3.geoArea(q);if(a>ba){ba=a;best=q}}
+ let ll=null;if(best){ll=d3.geoCentroid(best);if(!d3.geoContains(best,ll)){let bd=1e9,b0=ll;for(const f of feats)if(at(f,i)===c){const p=d3.geoCentroid(f),d=d3.geoDistance(p,b0);if(d<bd&&d3.geoContains(best,p)){bd=d;ll=p}}}}
+ return{c,g,ll,a:ba}}).filter(z=>z.ll);
+const zoom=d3.zoom().scaleExtent([.6,30]).on('start',()=>svg.classed('still',true)).on('zoom',e=>{root.attr('transform',e.transform);k=e.transform.k;scale()}).on('end',()=>{svg.classed('still',false);names()});
+svg.call(zoom).on('dblclick.zoom',null);
+const nss=(s,c,w)=>s.attr('fill','none').attr('vector-effect','non-scaling-stroke').attr('stroke-linejoin','round').attr('stroke',c).attr('stroke-width',w);
+const pin=(s,f)=>s.attr('transform',d=>{const p=proj(f(d));return`translate(${p})scale(${1/k})`});
+function scale(){
+ pin(L.lab.selectAll('g'),d=>[d[1],d[2]]).attr('display',d=>d[3]>(k>3.4?3:k>1.35?2:1)?'none':null);
+ pin(L.zn.selectAll('g'),d=>d.ll).attr('display',d=>Math.sqrt(d.a)*proj.scale()*k<Z[d.c][0].length*7.4||d.c==='gv'&&!cur||focus&&focus!==d.c?'none':null);
+ pin(L.vn.selectAll('g'),d=>d.ll);
+ if(Math.abs(Math.log(k/(lastK||.001)))>.12)symbols();else pin(L.sym.selectAll('g.s'),d=>d.ll);
+ paint();
+ L.arr.selectAll('.head').attr('transform',a=>`translate(${a.e})rotate(${a.r})scale(${1/k})`);if(calm.matches)tick(1700);
+}
+function symbols(){
+ lastK=k;const it=[...B[cur].map((b,i)=>({f:b,ll:[b[0],b[1]],id:'f'+i})),...S[cur].d.map((d,i)=>({d,ll:[d[1],d[2]],id:'d'+i}))],out=[];
+ for(const o of it){const p=proj(o.ll),h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])*k<29);h?h.m.push(o):out.push({p,ll:o.ll,m:[o],id:o.id})}
+ const j=L.sym.selectAll('g.s').data(out.map(o=>(o.key=cur+o.id+'x'+o.m.length,o)),o=>o.key).join('g').attr('class','s hit').attr('tabindex',0).attr('role','button').attr('aria-label',o=>o.m.map(m=>m.f?m.f[2]:m.d[3]).join(', '));
+ j.each(function(o){if(this.firstChild)return;const m=o.m[0];this.innerHTML='<circle r="22" fill="transparent"/>'+(m.f?boom:ic(kind(m.d),T[m.d[0]][1]))+(o.m.length>1?`<circle cx="15" cy="-14" r="9" fill="#fff" stroke="#10171E" stroke-width="1.5"/><text x="15" y="-9.5" text-anchor="middle" font-size="12" style="fill:#000;stroke:none">${o.m.length}</text>`:'')});
+ const hit=(e,o)=>{e.stopPropagation();o.m.length>1?(k<14?fly(o.ll,Math.min(20,k*2.6)):null,list(o.m)):one(o.m[0])};
+ L.zn.selectAll('g').select('text').attr('y',z=>{const q=proj(z.ll);return out.some(o=>{const x=proj(o.ll);return Math.abs(x[0]-q[0])*k<48&&Math.abs(x[1]-q[1])*k<22})?36:0});
+ L.lab.selectAll('g').filter(d=>d[3]).select('text').attr('x',d=>{const q=proj([d[1],d[2]]),w=west.has(d[0]),near=out.map(o=>{const x=proj(o.ll);return[(x[0]-q[0])*k,(x[1]-q[1])*k]}).filter(v=>Math.abs(v[1])<20&&Math.abs(v[0])<26),e=near.length?(w?Math.min(...near.map(v=>v[0]))-19:Math.max(...near.map(v=>v[0]))+19):0;return w?Math.min(-7,e):Math.max(7,e)});
+ j.on('click',hit).on('keydown',(e,o)=>{if(e.key==='Enter')hit(e,o)});pin(j,o=>o.ll);j.filter(o=>o.m.length>1).raise();
+}
+function names(){
+ if(!topo)return;let d=[];
+ if(k>6){const t=d3.zoomTransform(svg.node());for(const f of feats){const b=f.b??=path.bounds(f),x0=t.applyX(b[0][0]),x1=t.applyX(b[1][0]),y0=t.applyY(b[0][1]),y1=t.applyY(b[1][1]);if(x1<0||x0>W||y1<0||y0>H||x1-x0<f.properties.n.length*6.9||f.properties.n.startsWith('Disputed'))continue;d.push({f,ll:f.ll??=d3.geoCentroid(f)});if(d.length>60)break}}
+ pin(L.vn.selectAll('g').data(d,o=>o.f.properties.n+o.f.properties.d).join(e=>{const g=e.append('g');g.append('text').attr('text-anchor','middle').attr('font-size',12).attr('fill-opacity',.85).text(o=>o.f.properties.n);return g}),o=>o.ll);
+}
+function fly(ll,z){const p=proj(ll),up=innerWidth<760?H*.3:H*.45;svg.transition().duration(calm.matches?0:650).call(zoom.transform,d3.zoomIdentity.translate(W/2,up).scale(z).translate(-p[0],-p[1]))}
+function clear(ll){const t=d3.zoomTransform(svg.node()),y=t.applyY(proj(ll)[1]),lim=H*.42;if(innerWidth<760&&y>lim)svg.transition().duration(calm.matches?0:400).call(zoom.translateBy,0,(lim-y)/k)}
+// Base map and territory, drawn on canvas under the SVG
+const cv=$('cv'),cx=cv.getContext('2d'),fx=document.createElement('canvas'),fc=fx.getContext('2d');
+// Where outside forces come from when no arrow applies
+const HOME={sy:[[36.2,33.62],[36.12,34.76]],il:d3.range(35.08,35.7,.04).map(x=>[x,x<35.52?33.04:33.2]),un:[[35.14,33.12]]};
+const OUTSIDE=new Set(['sy','il','un']),ALLY={sl:'il'},ROAD=.5; // a column moves twice as fast along its road as it spreads sideways
+const P2=g=>new Path2D(path(g)||'');
+function base(){
+ const o=topo.objects.a;zp={};wv={};lp=[];P={};for(const n in raw)P[n]=P2(raw[n]);
+ P.leb=P2(topojson.merge(topo,o.geometries));P.vil=P2(topojson.mesh(topo,o,(a,b)=>a!==b));P.dis=P2(topojson.mesh(topo,o,(a,b)=>a!==b&&a.properties.d!==b.properties.d));P.out=P2(topojson.mesh(topo,o,(a,b)=>a===b));
+ const nb=topojson.feature(topo,topo.objects.n).features;P.nb=P2({type:'FeatureCollection',features:nb.filter(f=>f.properties.t!=='g')});P.gol=P2({type:'FeatureCollection',features:nb.filter(f=>f.properties.t==='g')});
+ feats.forEach(f=>f.xy=proj(f.ll??=d3.geoCentroid(f)));
+}
+const zpaths=i=>zp[i]??=zones(i).filter(z=>z.c!=='gv').map(z=>({c:z.c,p:P2(z.g)}));
+// Terrain stand-in: how slowly colour crosses each locality. Main roads speed it up, district borders hold it up,
+// and smooth noise over the map makes some stretches easier than others
+const rnd=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v)};
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=x-i,v=y-j,e=t=>t*t*(3-2*t),m=(a,b,t)=>a+(b-a)*t;return m(m(rnd(i,j),rnd(i+1,j),e(u)),m(rnd(i,j+1),rnd(i+1,j+1),e(u)),e(v))};
+let slow=null;
+function terrain(){if(slow)return slow;
+ const on=new Set(),bb=feats.map(f=>d3.geoBounds(f)),lines=g=>g.type==='LineString'?[g.coordinates]:g.coordinates;
+ for(const l of lines(raw.road1))for(let i=1;i<l.length;i++){const a=l[i-1],b=l[i],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/.012));for(let q=0;q<n;q++){const pt=[a[0]+(b[0]-a[0])*q/n,a[1]+(b[1]-a[1])*q/n];if(pt[0]<35||pt[0]>36.7||pt[1]<33||pt[1]>34.75)continue;const k=bb.findIndex((e,j)=>pt[0]>=e[0][0]&&pt[0]<=e[1][0]&&pt[1]>=e[0][1]&&pt[1]<=e[1][1]&&d3.geoContains(feats[j],pt));if(k>=0)on.add(k)}}
+ return slow=feats.map((f,n)=>{const[x,y]=f.ll;return(.45+1.5*noise(x*13,y*15)+.45*rnd(n,7))*(on.has(n)?.5:1)})}
+// Shortest travel time from timed seeds [x, y, delay] to every locality, town by town
+function travel(sd){
+ const c=terrain(),G=topo.objects.a.geometries,nb=topo.nb??=topojson.neighbors(G),n=feats.length,t=new Float64Array(n).fill(1e9),src=new Array(n),h=[],unit=W/130;
+ const add=(v,k)=>{let i=h.push([v,k])-1;while(i){const u=(i-1)>>1;if(h[u][0]<=h[i][0])break;[h[u],h[i]]=[h[i],h[u]];i=u}};
+ const pop=()=>{const o=h[0],e=h.pop();if(h.length){h[0]=e;let i=0;for(;;){let m=i;for(const q of[2*i+1,2*i+2])if(q<h.length&&h[q][0]<h[m][0])m=q;if(m===i)break;[h[m],h[i]]=[h[i],h[m]];i=m}}return o};
+ const near=new Map();for(const e of sd){let b=0,bd=1e9;for(let k=0;k<n;k++){const q=feats[k].xy,d=(q[0]-e[0])**2+(q[1]-e[1])**2;if(d<bd){bd=d;b=k}}const v=e[2]+Math.max(0,Math.sqrt(bd)-unit*2);if(v<(near.get(b)?.[0]??1e9))near.set(b,[v,e])}
+ const go=()=>{while(h.length){const[v,a]=pop();if(v>t[a])continue;for(const b of nb[a]){const p=feats[a].xy,q=feats[b].xy,w=(Math.hypot(p[0]-q[0],p[1]-q[1])+unit*.3)*c[b]+(G[a].properties.d!==G[b].properties.d?unit*2.2:0);if(v+w<t[b]){t[b]=v+w;src[b]=[(p[0]+q[0])/2,(p[1]+q[1])/2,w];add(v+w,b)}}}};
+ for(const[k,[v,e]]of near){t[k]=v;src[k]=[feats[k].xy[0],feats[k].xy[1],unit*2];add(v,k)}go();
+ for(let k=0;k<n;k++)if(t[k]===1e9){let v=1e9;const q=feats[k].xy;for(let m=0;m<n;m++)if(t[m]<1e9)v=Math.min(v,t[m]+Math.hypot(q[0]-feats[m].xy[0],q[1]-feats[m].xy[1]));t[k]=v;src[k]=[q[0],q[1],unit*2]}
+ return{t,src}}
+// Each locality in a step: when colour enters it, when it is full, and the side it enters from
+function steps(ns,sd){const{t,src}=travel(sd);return ns.map(n=>{const s=src[n],b=feats[n].b??=path.bounds(feats[n]),R=Math.max(...[[0,0],[0,1],[1,0],[1,1]].map(([i,j])=>Math.hypot(b[i][0]-s[0],b[j][1]-s[1])));return{q:lp[n]??=P2(feats[n]),x:s[0],y:s[1],R,a:t[n]-s[2]*.6,e:t[n]+s[2]*.9+W/200}}).sort((u,v)=>u.e-v.e)}
+let lp=[];
+// A ragged patch that grows to cover the whole locality, so no front is a clean arc
+const patch=(o,u)=>{o.w??=d3.range(28).map(i=>{const a=i/28*Math.PI*2;return .5+.9*noise(o.x*.7+Math.cos(a)*2.6,o.y*.7+Math.sin(a)*2.6)+.22*rnd(i,o.x)});
+ const q=new Path2D(),m=u*u;o.w.forEach((w,i)=>{const a=i/28*Math.PI*2,k=o.R*1.05*u*(w+(1-Math.min(1,w))*m)*(1-.15*(1-m)),x=o.x+Math.cos(a)*k,y=o.y+Math.sin(a)*k;i?q.lineTo(x,y):q.moveTo(x,y)});q.closePath();return q};
+// Draw everything the colour has reached by time v. f(path, part) paints one piece; part runs 0 to 1 inside towns being crossed
+function flood(g,v,f){
+ let n=0;while(n<g.st.length&&g.st[n].e<=v)n++;
+ if(!g.done||g.n>n){g.done=new Path2D();g.n=0}for(;g.n<n;g.n++)g.done.addPath(g.st[g.n].q);
+ if(n)f(g.done,1);
+ for(let i=n;i<g.st.length;i++){const o=g.st[i];if(o.a>=v)continue;const part=(v-o.a)/(o.e-o.a);fc.save();fc.clip(patch(o,part));f(o.q,part,o);fc.restore()}
+}
+// How colour moves between two dates, as a list of steps that start from timed seeds [x, y, delay]:
+// invaders spread along their arrows, home-grown factions radiate from the centre of their territory, retreats shrink back
+const ruler=document.createElementNS('http://www.w3.org/2000/svg','path');
+function road(a){ruler.setAttribute('d',d3.line().curve(d3.curveBasis)(a[1].map(proj)));const n=ruler.getTotalLength(),o=[];for(let q=0;q<=40;q++){const u=ruler.getPointAtLength(n*q/40);o.push([u.x,u.y,n*q/40*ROAD])}return o}
+function wave(i,j){return wv[i+'-'+j]??=(()=>{
+ const G=topo.objects.a.geometries,nb=topo.nb??=topojson.neighbors(G),N=feats.map((_,n)=>n),was=N.map(n=>at(feats[n],i)),now=N.map(n=>at(feats[n],j)),ch=N.filter(n=>was[n]!==now[n]);
+ const area=ns=>P2(topojson.merge(topo,ns.map(n=>G[n]))),xy=n=>[...feats[n].xy,0];
+ const span=st=>[Math.max(0,d3.min(st,o=>o.a)),d3.max(st,o=>o.e)];
+ const mid=ns=>{const c=[d3.mean(ns,n=>feats[n].xy[0]),d3.mean(ns,n=>feats[n].xy[1])];return[xy(ns[d3.minIndex(ns,n=>Math.hypot(feats[n].xy[0]-c[0],feats[n].xy[1]-c[1]))])]};
+ const push=c=>A[j].filter(a=>a[0]===c&&!a[4]),pulls=c=>(c==='il'||c==='sy')&&A[j].some(a=>a[0]===c&&a[4]);
+ const out=[],grow=(ns,sd,c,o)=>{const st=steps(ns,sd),[lo,hi]=span(st);out.push({p:area(ns),c,st,lo,hi,t0:0,t1:1,...o})};
+ const back=(ns,from,c,o)=>{let sd=N.filter(n=>now[n]===from).map(xy);if(!sd.length)sd=HOME[from]?HOME[from].map(q=>[...proj(q),0]):mid(ns);const st=steps(ns,sd),[lo,hi]=span(st);out.push({p:area(ns),c,from,st,lo,hi,t0:0,t1:1,shrink:1,...o})};
+ for(const[c,all]of d3.group(ch,n=>now[n])){
+  if(c==='gv'||c==='co'){for(const[f,ns]of d3.group(all,n=>was[n])){const atk=c==='gv'?['sy','il'].filter(x=>x!==f).flatMap(push):[];
+    if(atk.length)grow(ns,atk.flatMap(road),c,{side:atk[0][0],arrow:1});else if(f==='gv')grow(ns,mid(ns),c);else back(ns,f,c)}continue}
+  const left=new Set(OUTSIDE.has(c)||c==='sl'?[]:all.filter(n=>pulls(was[n])));
+  if(left.size)for(const[f,ns]of d3.group([...left],n=>was[n]))back(ns,f,'gv',{t1:.5});
+  const o=left.size?{t0:.42}:{},todo=new Set(all),seen=new Set(),far=[];
+  for(const n0 of all){if(seen.has(n0))continue;const comp=[],st=[n0];seen.add(n0);while(st.length){const n=st.pop();comp.push(n);for(const m of nb[n])if(now[m]===c&&!seen.has(m)){seen.add(m);st.push(m)}}
+   const neu=comp.filter(n=>todo.has(n)),old=comp.filter(n=>!todo.has(n));
+   if(old.length>=comp.length*.25)grow(neu,old.filter(n=>nb[n].some(m=>todo.has(m))).map(xy),c,o);
+   else if(push(c).length||push(ALLY[c]).length||HOME[c])far.push(...neu);
+   else grow(neu,mid(comp),c,o)}
+  if(far.length){const a=push(c).length?push(c):push(ALLY[c]);a.length?grow(far,a.flatMap(road),c,{side:c,arrow:1}):grow(far,HOME[c].map(q=>[...proj(q),0]),c)}
+ }
+ return out.sort((a,b)=>a.t0-b.t0)})()}
+let hatch=null;
+function fillOf(c){if(c!=='co')return F[c][1];
+ if(!hatch){const h=document.createElement('canvas');h.width=h.height=10;const g=h.getContext('2d');g.fillStyle='#4a4a48';g.fillRect(0,0,10,10);g.strokeStyle='#b5b5ae';g.lineWidth=2;g.beginPath();g.moveTo(-2,12);g.lineTo(12,-2);g.moveTo(-2,2);g.lineTo(2,-2);g.moveTo(8,12);g.lineTo(12,8);g.stroke();hatch=fc.createPattern(h,'repeat')}
+ hatch.setTransform(new DOMMatrix().scale(1/(k*DP)));return hatch}
+const reach=(g,pr)=>{const T=Math.max(0,Math.min(1,(pr-g.t0)/(g.t1-g.t0)));return g.shrink?g.hi+(g.lo-g.hi)*T:g.lo+(g.hi-g.lo)*T};
+function paint(){
+ if(!P.land)return;const t=d3.zoomTransform(svg.node()),set=c=>c.setTransform(DP*t.k,0,0,DP*t.k,DP*t.x,DP*t.y),w=v=>v/t.k;
+ cx.setTransform(1,0,0,1,0,0);cx.fillStyle='#0a0a0b';cx.fillRect(0,0,cv.width,cv.height);set(cx);cx.lineJoin=cx.lineCap='round';
+ const fill=(q,c)=>{cx.fillStyle=c;cx.fill(q)},line=(q,c,v)=>{cx.strokeStyle=c;cx.lineWidth=w(v);cx.stroke(q)};
+ fill(P.land,'#171717');fill(P.leb,'#191919');fill(P.urban,'#222');fill(P.lake,'#0a0a0b');
+ // Territory
+ fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);set(fc);
+ let pr=1;if(tr){const q=Math.min(1,(performance.now()-tr.t0)/3200);pr=d3.easeSinInOut(q);if(tr.back)pr=1-pr;tr.pr=pr;if(q>=1)tr=null}
+ const al=c=>focus&&focus!==c?.25:1;
+ for(const z of zpaths(tr?tr.lo:cur)){fc.globalAlpha=al(z.c);fc.fillStyle=fillOf(z.c);fc.fill(z.p)}
+ fc.globalAlpha=1;
+ if(tr)for(const g of tr.g){
+  if(pr<=g.t0)continue;const R=reach(g,pr),lit=(c,q)=>c==='co'?fillOf(c):q===1?F[c][1]:d3.interpolateRgb('#fff',F[c][1])(.62+.38*q);
+  const wipe=q=>{fc.globalCompositeOperation='destination-out';fc.fillStyle='#000';fc.fill(q);fc.globalCompositeOperation='source-over'},put=(q,c)=>{fc.fillStyle=c;fc.fill(q)};
+  if(g.shrink){wipe(g.p);if(g.c!=='gv')put(g.p,fillOf(g.c));if(pr<g.t1)flood(g,R,(q,u)=>put(q,lit(g.from,u)))}
+  else if(g.c!=='gv')flood(g,R,(q,u)=>put(q,lit(g.c,u)));
+  else flood(g,R,(q,u,o)=>{if(u<1&&g.side){put(q,lit(g.side,u));fc.clip(patch(o,Math.max(0,u*1.5-.5)))}wipe(q)})}
+ cx.setTransform(1,0,0,1,0,0);cx.globalAlpha=.5;cx.drawImage(fx,0,0);cx.globalAlpha=1;set(cx);
+ // Grey line work over the colour
+ line(P.vil,`rgba(255,255,255,${t.k>2.4?.13:.055})`,.6);line(P.road2,'rgba(255,255,255,.11)',.9);line(P.river,'#0a0a0b',1.6);line(P.road1,'rgba(255,255,255,.2)',1.6);line(P.dis,'rgba(255,255,255,.2)',.9);
+ const edge=(i,v)=>{if(v<=0)return;for(const z of zpaths(i)){cx.globalAlpha=v*.8*al(z.c);line(z.p,z.c==='co'?'#8d8d88':F[z.c][1],1.3)}cx.globalAlpha=1};
+ if(tr){edge(tr.lo,1-pr*6);edge(tr.hi,pr*6-5)}else edge(cur,1);
+ line(P.nb,'rgba(255,255,255,.5)',1.2);cx.setLineDash([w(5),w(4)]);line(P.gol,'rgba(255,255,255,.5)',1.2);cx.setLineDash([]);line(P.out,'rgba(255,255,255,.88)',1.7);
+}
+// Bottom sheet
+const GO='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6l6 6-6 6"/></svg>';
+let shOpen=false,shMode='',shFrom=null,shAnim=null;
+const wide=()=>innerWidth>=760,off=()=>wide()?'translateX(-24px)':'translateY(28px)';
+function show(h,mode=''){
+ const t=document.createElement('div'),s=$('sheet'),was=document.activeElement,byKey=document.documentElement.classList.contains('kbd')&&was&&was!==document.body&&was.matches(':focus-visible')&&!s.contains(was);t.innerHTML=h;
+ const a=t.querySelector('h2'),b=a.nextElementSibling;$('shT').replaceChildren(a,...(b&&b.matches('p.dim')?[b]:[]));$('shBody').replaceChildren(...t.childNodes);$('shBody').scrollTop=0;
+ shMode=mode;$('date').setAttribute('aria-expanded',mode==='story');seen();s.style.transform='';
+ if(!shOpen){shOpen=true;shAnim?.cancel();s.hidden=false;if(!calm.matches)shAnim=s.animate([{opacity:0,transform:off()},{opacity:1,transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.8,.25,1)'})}
+ else if(!calm.matches)for(const e of[$('shT'),$('shBody')])e.animate([{opacity:0},{opacity:1}],{duration:200,easing:'ease-out'});
+ if(byKey){shFrom=was;s.focus({preventScroll:true})}
+}
+function closeSheet(){
+ if(!shOpen)return;shOpen=false;shMode='';$('date').setAttribute('aria-expanded',false);const s=$('sheet'),from=s.style.transform||'none',end=()=>{if(!shOpen){s.hidden=true;s.style.transform=''}};
+ if(shFrom?.isConnected&&s.contains(document.activeElement))shFrom.focus({preventScroll:true});shFrom=null;shAnim?.cancel();
+ if(calm.matches)return end();shAnim=s.animate([{opacity:1,transform:from},{opacity:0,transform:wide()?off():'translateY(60px)'}],{duration:180,easing:'ease-in',fill:'forwards'});shAnim.finished.then(()=>{end();shAnim?.cancel()},()=>{});
+}
+$('x').onclick=()=>hide();
+{let y0=null,dy=0;const h=$('shTop'),s=$('sheet');h.onpointerdown=e=>{if(wide()||e.target.closest('button'))return;y0=e.clientY;dy=0;h.setPointerCapture(e.pointerId)};h.onpointermove=e=>{if(y0===null)return;dy=Math.max(0,e.clientY-y0);s.style.transform=`translateY(${dy}px)`};
+ h.onpointerup=h.onpointercancel=()=>{if(y0===null)return;y0=null;if(dy>64)hide();else if(dy){s.style.transform='';if(!calm.matches)s.animate([{transform:`translateY(${dy}px)`},{transform:'none'}],{duration:200,easing:'ease-out'})}}}
+// First-visit hint, gone after the first tap
+let hinted=false;try{hinted=!!localStorage.getItem('lebmap-hint')}catch{}
+if(hinted)$('hint').remove();
+function seen(){if(hinted)return;hinted=true;$('hint')?.classList.add('off');try{localStorage.setItem('lebmap-hint','1')}catch{}}
+$('ticks').innerHTML=S.map(()=>'<i></i>').join('');
+function hide(){closeSheet();sel=null;focus=null;L.sel.selectAll('*').remove();dim()}
+const mark=c=>`<i style="${c==='gv'?'background:#1c1c1c;border:1px solid #777':c==='co'?'background:repeating-linear-gradient(135deg,#8d8d88 0 2px,#3a3a38 2px 5px)':'background:'+mix(F[c][1])}"></i>`;
+const rowF=(b,i)=>`<button class="row" data-f="${i}">${small(ic('battle',AMBER,32))}<span>${b[2]}<span>${b[3]}</span></span>${GO}</button>`;
+const rowZ=c=>`<button class="row" data-z="${c}">${mark(c)}<span>${F[c][0]}</span>${GO}</button>`;
+function one(m){if(m.f){const b=m.f;show(`<h2>${b[2]}</h2><p class="dim">${b[3]}</p><p><b>${b[4]}</b></p><p>${b[5]}</p>`)}else{const d=m.d;show(`<h2>${d[3]}</h2><p class="dim">${T[d[0]][0]}, ${S[cur].y}</p><p>${d[4]}.</p>`)}clear(m.ll)}
+const list=ms=>show(`<h2>${ms.length} things here</h2>`+ms.map(m=>m.f?rowF(m.f,B[cur].indexOf(m.f)):`<button class="row" data-d="${S[cur].d.indexOf(m.d)}">${small(ic(kind(m.d),T[m.d[0]][1],32))}<span>${m.d[3]}<span>${T[m.d[0]][0]}</span></span>${GO}</button>`).join(''));
+function place(f){
+ sel=f;L.sel.selectAll('path').data([f]).join('path').attr('d',path).call(nss,'#fff',2.5);
+ const c=at(f,cur),runs=[];S.forEach((s,i)=>{const x=at(f,i),r=runs.at(-1);r&&r.c===x?r.b=i:runs.push({c:x,a:i,b:i})});
+ const me=d3.geoCentroid(f),near=B[cur].map((b,i)=>[b,i,d3.geoDistance(me,[b[0],b[1]])*6371]).filter(x=>x[2]<15).sort((a,b)=>a[2]-b[2]).slice(0,3);
+ show(`<h2>${esc(f.properties.n)}</h2><p class="dim">${esc(f.properties.d)} district</p><p><b>${S[cur].y}: ${F[c][0]}</b></p><p>${Z[c][1]}</p><h3>Who held it over time</h3>`+runs.map(r=>`<button class="row" data-i="${r.a}">${mark(r.c)}<span>${F[r.c][0]}<span>${S[r.a].y}${r.b>r.a?' to '+S[r.b].y:''}</span></span>${GO}</button>`).join('')+(near.length?'<h3>Fighting nearby</h3>'+near.map(x=>rowF(x[0],x[1])).join(''):''));clear(me)}
+function zone(c){focus=c;sel=null;L.sel.selectAll('*').remove();dim();show(`<h2>${F[c][0]}</h2><p class="dim">${S[cur].y}, highlighted on the map</p><p>${Z[c][1]}</p>`,'zone')}
+function story(){const s=S[cur];show(`<h2>${s.w}</h2><p class="dim">${s.y}</p><p>${s.x}</p><h3>What happened</h3><ul>${s.e.map(e=>`<li><b>${e[0]}:</b> ${e[1]}</li>`).join('')}</ul>${B[cur].length?'<h3>Fighting</h3>'+B[cur].map(rowF).join(''):''}<h3>Who held what</h3>${zones(cur).map(z=>rowZ(z.c)).join('')}<h3>How sure is this?</h3><p class="dim"><b>${s.c}</b> ${s.b}</p><details><summary>Method and sources${GO}</summary>${$('src').innerHTML}</details>`,'story')}
+// Legend: only what is on the map at the current date. Rows slide in and out as things appear and disappear
+let legOpen=false,legRun=0;
+const EASE='cubic-bezier(.2,.75,.25,1)';
+const rowIn=(e,delay,grow)=>{if(calm.matches)return;const h=e.offsetHeight;e.animate([{opacity:0,transform:'translateX(22px)',...(grow?{height:0,minHeight:0}:{})},{opacity:1,transform:'none',...(grow?{height:h+'px',minHeight:h+'px'}:{})}],{duration:360,delay,easing:EASE,fill:'backwards'})};
+const rowOut=(e,delay,shut)=>{if(calm.matches)return Promise.resolve();const h=e.offsetHeight;return e.animate([{opacity:1,transform:'none',height:h+'px',minHeight:h+'px'},{opacity:0,transform:'translateX(22px)',height:shut?0:h+'px',minHeight:shut?0:h+'px'}],{duration:shut?300:200,delay,easing:'ease-in',fill:'both'}).finished};
+function legend(first){
+ const l=$('legend');if(!legOpen||!geo)return;const t=document.createElement('div');t.innerHTML=legendRows();
+ const want=[...t.children],have=new Map([...l.children].map(e=>[e.dataset.k,e])),keys=new Set(want.map(e=>e.dataset.k));
+ for(const[k,e]of have)if(!keys.has(k)&&!e.out){e.out=true;rowOut(e,0,true).then(()=>{if(e.out)e.remove()},()=>{})}
+ $('shade').style.height=Math.round((want.length*(innerWidth<760?26:28)+60)*1.45)+'px';
+ let prev=null,n=0;
+ for(const w of want){let e=have.get(w.dataset.k);
+  if(e){if(e.out){e.out=false;e.getAnimations().forEach(a=>a.cancel())}
+   if(w.hasAttribute('aria-pressed'))e.setAttribute('aria-pressed',w.getAttribute('aria-pressed'));
+   if(e.src!==w.innerHTML){const old=e.querySelectorAll('svg').length;e.src=w.innerHTML;e.innerHTML=e.src;const v=e.querySelector('svg');if(v&&!old&&!calm.matches)v.animate([{opacity:0,transform:'scale(.2)'},{opacity:1,transform:'none'}],{duration:350,easing:EASE})}
+   if(!prev||prev.compareDocumentPosition(e)&4){}else prev.after(e)}
+  else{e=w;e.src=w.innerHTML;prev?prev.after(e):l.prepend(e);rowIn(e,first?n*28:n*70,!first);n++}
+  prev=e}
+}
+function legendRows(){
+ const s=S[cur],zs=new Set(zones(cur).map(z=>z.c)),kinds={},mv=new Set(A[cur].map(moveOf)),ln=(h,t)=>`<div data-k="${t}">${t}${h}</div>`,hr='<hr data-k="hr">';
+ for(const d of s.d)(kinds[d[0]]??=new Set()).add(kind(d));const icons=t=>[...kinds[t]].sort().reverse().map(n=>small(ic(n,T[t][1],32))).join('');
+ const label=t=>t==='mn'?T[t][0]:t==='pl'?'Palestinian camp or base':T[t][0]+(kinds[t].size>1?' troops, base':kinds[t].has('base')?' base':' troops');
+ return zones(cur).map(z=>`<button data-k="z${z.c}" data-c="${z.c}" aria-pressed="${focus===z.c}">${Z[z.c][0]}${kinds[z.c]?icons(z.c):''}${mark(z.c)}</button>`).join('')+hr
+ +Object.keys(T).filter(t=>kinds[t]&&!zs.has(t)).map(t=>ln(icons(t),label(t))).join('')
+ +(B[cur].length?ln(small(ic('battle',AMBER,32)),'Battle or attack'):'')
+ +(FR[cur].length?ln(small('<path d="M-15 0H15" stroke="#ff6a3d" stroke-width="5" stroke-dasharray="8 3.5"/>'),'Active front'):'')
+ +Object.keys(MOVE).filter(m=>mv.has(m)).map(m=>ln(small(`<path d="M-16 0H4" stroke="#ececea" stroke-width="${m==='advance'?6:4}"${m==='retreat'?' stroke-dasharray="6 4"':''}/><g transform="translate(3)">${headOf(m,'#ececea')}</g>`),MOVE[m].n)).join('')}
+$('info').onclick=async()=>{const l=$('legend'),run=++legRun;legOpen=!legOpen;$('info').setAttribute('aria-expanded',legOpen);$('info').setAttribute('aria-label',legOpen?'Hide legend':'Show legend');
+ l.style.pointerEvents=legOpen?'':'none';$('shade').classList.toggle('on',legOpen);
+ if(legOpen){l.replaceChildren();l.hidden=false;legend(true)}
+ else{const c=[...l.children];await Promise.allSettled(c.map((e,i)=>rowOut(e,(c.length-1-i)*16,false)));if(run===legRun)l.hidden=true}};
+$('legend').onclick=e=>{const b=e.target.closest('button');if(!b||b.out)return;if(focus===b.dataset.c)hide();else zone(b.dataset.c)};
+$('sheet').onclick=e=>{const b=e.target.closest('button.row');if(!b)return;const d=b.dataset;
+ if(d.f){const x=B[cur][d.f];fly([x[0],x[1]],Math.max(k,5));one({f:x,ll:[x[0],x[1]]})}else if(d.d){const x=S[cur].d[d.d];one({d:x,ll:[x[1],x[2]]})}else if(d.z)zone(d.z);else if(d.i){go(+d.i,sel)}};
+const dim=()=>{if(proj)scale();legend()};
+function draw(prev){
+ const i=cur,s=S[i],z=zones(i);
+ tr=null;if(prev!=null&&prev!==i&&!calm.matches)tr={g:wave(Math.min(prev,i),Math.max(prev,i)),lo:Math.min(prev,i),hi:Math.max(prev,i),back:prev>i,t0:performance.now()};
+ for(const n of['front','zn']){const e=L[n].attr('class',null).node();if(tr){e.getBoundingClientRect();L[n].attr('class','late')}}
+ L.front.selectAll('path').data(FR[i]).join('path').attr('class','front').attr('d',p=>{const[a,b]=p.split('-');return path(topojson.mesh(topo,topo.objects.a,(x,y)=>{if(x===y)return false;const m=x.properties.c.split(' ')[i],n=y.properties.c.split(' ')[i];return m===a&&n===b||m===b&&n===a}))}).call(nss,'#ff6a3d',3).attr('stroke-dasharray','8 4');
+ const line=d3.line().curve(d3.curveBasis);
+ L.arr.selectAll('*').remove();arrows=A[i].map(a=>{const g=L.arr.append('g').attr('class','hit come'),d=line(a[1].map(proj)),c=TC(a[0]);
+  const m=moveOf(a),st=MOVE[m];g.selectAll('.o').data([0]).join('path').attr('class','o').attr('d',d).call(nss,INK,st.w+3.6).attr('stroke-linecap','round');
+  const el=g.append('path').attr('d',d).call(nss,c,st.w).attr('stroke-linecap',st.dash?'butt':'round');
+  if(st.dash)el.attr('class','flow retreat').attr('stroke-dasharray',st.dash);
+  else g.append('path').attr('class','flow').attr('d',d).call(nss,'#fff',st.w*.45).attr('stroke-opacity',.55).attr('stroke-dasharray','6 18').attr('stroke-linecap','round');
+  g.append('path').attr('d',d).call(nss,'transparent',34).attr('pointer-events','stroke');
+  const n=el.node(),len=n.getTotalLength(),e=n.getPointAtLength(len),b=n.getPointAtLength(len*.9);
+  const o={n,len,side:a[0],back:a[4],e:[e.x,e.y],r:Math.atan2(e.y-b.y,e.x-b.x)*180/Math.PI};
+  g.append('g').datum(o).attr('class','head').html(headOf(m,c));
+  o.u=g.append('g').html(ic('troops',c,26));
+  g.on('click',ev=>{ev.stopPropagation();show(`<h2>${a[2]}</h2><p class="dim">${TN(a[0])}${{retreat:', withdrawal',redeploy:', deployment',advance:', advance'}[moveOf(a)]}</p><p>${a[3]}</p>`);clear(a[1][2])});return o});
+ L.zn.selectAll('g').data(z,d=>d.c).join(e=>{const g=e.append('g');g.append('text').attr('text-anchor','middle').attr('font-size',14);return g}).select('text').text(d=>Z[d.c][0]);
+ $('when').textContent=s.y;$('what').textContent=s.w;$('t').value=i;$('rail').style.setProperty('--p',i/(S.length-1));[...$('ticks').children].forEach((e,n)=>e.classList.toggle('on',n<=i));$('t').setAttribute('aria-valuetext',s.y);$('prev').disabled=!i;$('next').disabled=i===S.length-1;
+ lastK=0;scale();legend();
+}
+function tick(ms){arrows.forEach((a,j)=>{let t=(ms/3400+j*.3)%1,on=0;if(tr&&!tr.back&&!a.back){const g=tr.g.find(g=>g.arrow&&g.side===a.side||g.arrow&&ALLY[g.side]===a.side);if(g){t=Math.min(1,reach(g,tr.pr||0)/ROAD/a.len);on=1}}const p=a.n.getPointAtLength(a.len*t*.94);a.u.attr('transform',`translate(${p.x},${p.y})scale(${1/k})`).attr('opacity',on?1:Math.min(1,t*6,(1-t)*6))})}
+function size(){
+ const n=$('svg').getBoundingClientRect();W=Math.round(n.width);H=Math.round(n.height);if(!W||!H||!geo)return;
+ svg.attr('viewBox',`0 0 ${W} ${H}`);feats.forEach(f=>f.b=null);
+ const dp=Math.min(devicePixelRatio||1,2);DP=dp;for(const c of[cv,fx]){c.width=W*dp;c.height=H*dp}
+ const m=W<600?10:40;proj=d3.geoMercator().fitExtent([[m,64],[W-m,H-140]],geo);path=d3.geoPath(proj);
+ zoom.translateExtent([[-W*.7,-H*.6],[W*1.7,H*1.6]]);
+ const obj=topo.objects.a;
+ base();
+ L.lab.selectAll('g').data([...lands.map(l=>[...l,0]),...cities]).join('g').html(d=>d[3]?`<circle r="2.6" fill="#fff" stroke="#000"/><text x="${west.has(d[0])?-7:7}" y="4" text-anchor="${west.has(d[0])?'end':'start'}" font-size="${d[3]===1?15:13}">${d[0]}</text>`:`<text text-anchor="middle" font-size="14" fill-opacity=".65">${d[0]}</text>`);
+ draw();if(sel)L.sel.selectAll('path').attr('d',path);names();
+}
+function go(i,keep){i=Math.max(0,Math.min(S.length-1,i));if(i===cur)return;const p=cur,open=shOpen,mode=shMode,fc0=focus;cur=i;focus=null;history.replaceState(null,'','#'+slug[i]);if(!geo)return;draw(p);const f=keep||sel;if(open){if(mode==='story')story();else if(mode==='zone'&&zones(i).some(z=>z.c===fc0))zone(fc0);else f?place(f):hide()}}
+$('t').oninput=e=>{go(+e.target.value)};$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('date').onclick=()=>{if(shMode==='story')return hide();if(geo){focus=null;sel=null;story()}};
+addEventListener('keydown',e=>{if(e.key==='Escape')hide();if(e.target===$('t')||e.metaKey||e.ctrlKey||e.altKey)return;if(e.key==='+'||e.key==='=')svg.transition().duration(250).call(zoom.scaleBy,1.8);if(e.key==='-')svg.transition().duration(250).call(zoom.scaleBy,1/1.8);if(e.key==='0')svg.transition().duration(400).call(zoom.transform,d3.zoomIdentity);if(e.key==='ArrowLeft'){go(cur-1)}if(e.key==='ArrowRight'){go(cur+1)}});
+const find=e=>{const p=d3.pointer(e,root.node()),ll=proj.invert(p);return feats.find(f=>{const b=f.b??=path.bounds(f);return p[0]>=b[0][0]&&p[0]<=b[1][0]&&p[1]>=b[0][1]&&p[1]<=b[1][1]&&d3.geoContains(f,ll)})};
+svg.on('click',e=>{if(!geo)return;const f=find(e);if(focus){focus=null;dim()}f?place(f):hide()});
+const fromHash=()=>{const i=slug.indexOf(location.hash.slice(1));if(i>=0)geo?go(i):cur=i};
+addEventListener('keydown',e=>{if(e.key==='Tab')document.documentElement.classList.add('kbd')},true);addEventListener('pointerdown',()=>document.documentElement.classList.remove('kbd'),true);
+addEventListener('hashchange',fromHash);fromHash();$('when').textContent=S[cur].y;
+Promise.all(['map.json','base.json'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([t,b])=>{raw=b;topo=t;geo=topojson.feature(t,t.objects.a);feats=geo.features;
+ const ro=new ResizeObserver(size);ro.observe($('svg'));if(!calm.matches)d3.timer(ms=>{if(arrows.length)tick(ms);if(tr)paint()})}).catch(()=>{$('what').textContent='The map data did not load. Reload to try again.'});
+}
+</script></body></html>

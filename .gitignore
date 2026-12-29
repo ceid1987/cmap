@@ -1,0 +1,10 @@
+node_modules/
+raw/
+build/
+__pycache__/
+.DS_Store
+.env*
+
+# Kept local until their licences are checked (this repo is public). See docs/HANDOFF.md
+data/*/reference-maps/
+docs/style-reference.jpg
