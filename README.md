@@ -1,15 +1,26 @@
 # Conflict Atlas
 
-An interactive, animated map of conflicts through time. The current prototype covers the Lebanese Civil War, 1975 to 1990.
+An interactive, animated map of conflicts through time. The main map covers the Middle East and North Africa year by year, 1900 to today. A detailed map covers the Lebanese Civil War, 1975 to 1990.
 
 Live site: https://ceid1987.github.io/cmap/
 
 ## Run it
 1. `npm install && npx playwright install chromium`
 2. `npm run dev`, then open http://localhost:8080
-3. `npm test` runs the smoke and install tests
+3. `npm test` runs all tests
+
+`npm run dev` also shows conflicts that are still drafts. The live site shows only approved ones.
 
 `npm run preview` builds the site and serves it on http://localhost:8081 with offline support, as on the live site.
+
+## The year by year map
+Everything on it comes from `data/mena/`:
+- `control.csv`: who held what, from when to when, with a source and a confidence level. Later lines win over earlier ones
+- `conflicts.json`: the conflicts. `status` is `draft` until Carl approves it. `between` names two sides, `victims` names who suffered a massacre or similar, and neither means more than two sides
+- `states.json`: countries, armed groups and other sides, with the flags they used over time
+- `flags.json`: the basic colours of each flag. `areas.json`: named groups of provinces. `region.json`: title, years and view
+
+`npm run atlas` checks these files and builds the map data. `bash pipeline/mena/build_cells.sh` rebuilds the provinces from Natural Earth. `pipeline/mena/check_cliopatria.py` compares the control table with an independent dataset.
 
 ## Deploy
 Every push to `main` runs the tests, then publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). This needs one setting: in the repository, Settings > Pages > Source must be "GitHub Actions".
@@ -22,7 +33,7 @@ The icon is made from `icons/svg/battle.svg`. To change it, run `npm run icons` 
 ## Map symbols
 The map draws its symbols from `icons/`. To change one, replace its SVG under the same name and push. On your computer, restart `npm run dev` to see it.
 
-To use another symbol on the map, set its file name as the `type` of a battle, deployment or movement, for example `siege`. For now this lives in two places that must match: `data/lebanon-1975-1990/conflict.json`, and the tables in `app/index.html`.
+To use another symbol on the map, set its file name as the `type` of a battle, deployment or movement, for example `siege`. For now this lives in two places that must match: `data/lebanon-1975-1990/conflict.json`, and the tables in `app/lebanon/index.html`.
 
 Many symbols come from artists who must be credited. Keep `icons/README.md`, `icons/licenses/` and the credit line in the app's source list.
 

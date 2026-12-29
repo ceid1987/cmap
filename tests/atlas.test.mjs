@@ -1,0 +1,56 @@
+// Tests for the year by year map, with draft conflicts included. Set CHROME=/path/to/chrome to use an installed browser.
+import {test,before,after} from 'node:test';
+import assert from 'node:assert/strict';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {mkdtemp,readFile,rm} from 'node:fs/promises';
+import {chromium} from 'playwright';
+
+const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
+let server,browser,base,A,tmp;
+before(async()=>{
+  tmp=await mkdtemp(path.join(os.tmpdir(),'atlas-'));const file=path.join(tmp,'atlas.json');
+  execFileSync(process.execPath,[new URL('scripts/build-atlas.mjs',root).pathname,'--drafts','--out='+file]);const atlas=await readFile(file);A=JSON.parse(atlas);
+  server=http.createServer(async(q,r)=>{try{const f=q.url.split('?')[0].slice(1)||'index.html',b=f==='data/mena/atlas.json'?atlas:await readFile(new URL('app/'+f,root));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
+  await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/`;
+  browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
+});
+after(async()=>{await browser?.close();server?.close();await rm(tmp,{recursive:true,force:true})});
+const open=async(hash='',size={width:390,height:844})=>{const page=await browser.newPage({viewport:size}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>r.status()>=400&&errors.push(r.url()));await page.goto(base+hash);await page.waitForSelector('html[data-ready]');return{page,errors}};
+const cells=JSON.parse(await readFile(new URL('app/data/mena/cells.json',root))).objects.cells.geometries.map(g=>g.properties);
+const holder=(c,n,y)=>{const i=cells.findIndex(p=>p.c===c&&p.n===n);assert.ok(i>=0,n);return A.runs[i].findLast(r=>r[0]<=y).slice(1,3).join()};
+
+test('every year draws without errors',async()=>{
+  const{page,errors}=await open('#1900');
+  for(let y=1900;y<=2026;y++){assert.equal(await page.textContent('#when'),String(y));if(y<2026){await page.keyboard.press('ArrowRight');if(y%6===0)await page.evaluate(()=>new Promise(r=>requestAnimationFrame(r)))}}
+  assert.ok(await page.isDisabled('#next'));assert.deepEqual(errors,[]);await page.close();
+});
+test('scrolling the ruler changes the year',async()=>{
+  const{page}=await open('#1950');await page.waitForTimeout(250);
+  await page.evaluate(()=>document.querySelector('#ruler').scrollLeft+=14*10);await page.waitForFunction(()=>document.querySelector('#when').textContent==='1960');
+  await page.focus('#ruler');await page.keyboard.press('PageUp');await page.waitForFunction(()=>document.querySelector('#when').textContent==='1970');
+  assert.equal(await page.getAttribute('#ruler','aria-valuenow'),'1970');await page.waitForTimeout(400);assert.equal(new URL(page.url()).hash,'#1970');await page.close();
+});
+test('the year panel lists changes and conflicts, and a conflict opens',async()=>{
+  const{page}=await open('#1956');await page.click('#date');const t=await page.textContent('#sheet');assert.match(t,/Tunisia: own government, no longer under France/);assert.match(t,/Algerian War/);
+  await page.click('button.row:has-text("Algerian War")');assert.match(await page.textContent('#sheet'),/1 November 1954 to 19 March 1962/);
+  await page.keyboard.press('Escape');assert.ok(await page.isHidden('#sheet'));await page.close();
+});
+test('icons use two different colours for two sides, one for victims or many sides, and never a flag',async()=>{
+  for(const y of[1920,1956,1973,1983,2014,2026]){
+    const{page}=await open('#'+y);const got=await page.evaluate(()=>[...document.querySelectorAll('g.s')].filter(g=>!g.__data__.m[1]).map(g=>({id:g.__data__.m[0].id,fills:[...g.querySelectorAll('g[clip-path] rect')].map(r=>r.getAttribute('fill')),flags:g.querySelectorAll('image').length})));
+    for(const g of got){const c=A.conflicts.find(c=>c.id===g.id);assert.equal(g.flags,0);assert.equal(g.fills.length,c.between?2:c.victims?.length??1,g.id);assert.equal(new Set(g.fills).size,g.fills.length,`${g.id}: ${g.fills}`);for(const f of g.fills)assert.ok(Object.values(A.palette).includes(f),`${g.id}: ${f}`)}
+    await page.close();
+  }
+});
+test('control is right in years that are not in doubt',()=>{
+  for(const[c,n,y,want]of[['EGY','Al Qahirah',1910,'britain,protectorate'],['EGY','Al Qahirah',1922,'egypt,own'],['LBY','Benghazi',1951,'libya,own'],['SDS','Central Equatoria',2010,'sudan,rule'],['SDS','Central Equatoria',2011,'south-sudan,own'],['PSX','West Bank',1960,'jordan,occupied'],['PSX','West Bank',1967,'israel,occupied'],["EGY","Janub Sina'",1981,'israel,occupied'],["EGY","Janub Sina'",1982,'egypt,own'],['KWT','Kuwait',1990,'iraq,occupied'],['KWT','Kuwait',1991,'kuwait,own'],['IRQ','Ninawa',2015,'is,occupied'],['CYP','Northern Cyprus',1974,'turkey,occupied'],['TUR','Hatay',1938,'hatay,rule'],['TUR','Hatay',1939,'turkey,own'],['TUR','Izmir',1921,'greece,occupied']])assert.equal(holder(c,n,y),want,`${n} ${y}`);
+});
+test('text in the data has no em dashes, and every conflict has a source',()=>{
+  for(const c of A.conflicts){assert.ok(c.source);assert.doesNotMatch(c.name+c.sides+c.summary+(c.note??''),/—/,c.id)}
+  for(const r of A.control)assert.doesNotMatch(r.note??'',/—/);
+});
+test('old links to the Lebanon map still work',async()=>{const page=await browser.newPage();await page.goto(base+'#june-1986');await page.waitForURL('**/lebanon/index.html#june-1986');await page.waitForSelector('g.s');await page.close()});
+test('no sideways overflow on phone or desktop',async()=>{for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('#1980',size);await page.click('#date');assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}});

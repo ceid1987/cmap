@@ -1,4 +1,4 @@
-// Smoke tests for the prototype. Set CHROME=/path/to/chrome to use an installed browser.
+// Smoke tests for the detailed Lebanon map. Set CHROME=/path/to/chrome to use an installed browser.
 import {test,before,after} from 'node:test';
 import assert from 'node:assert/strict';
 import http from 'node:http';
@@ -16,7 +16,7 @@ after(async()=>{await browser?.close();server?.close()});
 
 async function open(hash='',size={width:390,height:844}){
   const page=await browser.newPage({viewport:size}),errors=[];page.on('pageerror',e=>errors.push(e.message));
-  await page.goto(base+'#'+hash);await page.waitForSelector('g.s');return{page,errors};
+  await page.goto(base+'lebanon/index.html#'+hash);await page.waitForSelector('g.s');return{page,errors};
 }
 
 test('every date loads without errors',async()=>{
@@ -38,7 +38,7 @@ test('no sideways overflow on phone or desktop',async()=>{
   for(const size of[{width:360,height:740},{width:1280,height:800}]){const{page}=await open('june-1986',size);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await page.close()}
 });
 test('data files agree with the map',async()=>{
-  const rows=(await readFile(new URL('data/lebanon-1975-1990/control.csv',root),'utf8')).trim().split('\n'),map=JSON.parse(await readFile(new URL('app/map.json',root)));
+  const rows=(await readFile(new URL('data/lebanon-1975-1990/control.csv',root),'utf8')).trim().split('\n'),map=JSON.parse(await readFile(new URL('app/lebanon/map.json',root)));
   assert.equal(rows.length-1,map.objects.a.geometries.length);
   const c=JSON.parse(await readFile(new URL('data/lebanon-1975-1990/conflict.json',root))),ids=new Set(c.sides.map(s=>s.id));
   assert.deepEqual(rows[0].split(',').slice(3),c.snapshots.map(s=>s.date));

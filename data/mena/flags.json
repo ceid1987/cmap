@@ -1,0 +1,218 @@
+{
+ "about": "Basic colours of each flag file in app/flags, most typical first. Measured from the files; black is left out because the drawings on the icons are dark.",
+ "palette": {
+  "red": "#e0393e",
+  "maroon": "#9c2f48",
+  "orange": "#f08a2c",
+  "yellow": "#f3c531",
+  "green": "#2fa05a",
+  "light blue": "#58b4ee",
+  "blue": "#2f66e0",
+  "white": "#f2f2ef",
+  "grey": "#8d9198"
+ },
+ "flags": {
+  "ae": [
+   "red",
+   "green",
+   "white"
+  ],
+  "bh": [
+   "red",
+   "white"
+  ],
+  "cy": [
+   "orange",
+   "white"
+  ],
+  "dz": [
+   "green",
+   "red",
+   "white"
+  ],
+  "eg-kingdom": [
+   "green",
+   "white"
+  ],
+  "eg": [
+   "red",
+   "yellow",
+   "white"
+  ],
+  "es": [
+   "yellow",
+   "red"
+  ],
+  "fr": [
+   "blue",
+   "red",
+   "white"
+  ],
+  "gb": [
+   "red",
+   "blue",
+   "white"
+  ],
+  "gr": [
+   "blue",
+   "white"
+  ],
+  "il": [
+   "blue",
+   "white"
+  ],
+  "iq-1959": [
+   "green",
+   "white"
+  ],
+  "iq-kingdom": [
+   "green",
+   "red",
+   "white"
+  ],
+  "iq": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ir-tricolour": [
+   "green",
+   "red",
+   "white"
+  ],
+  "ir": [
+   "green",
+   "red",
+   "white"
+  ],
+  "it": [
+   "green",
+   "red",
+   "white"
+  ],
+  "jo": [
+   "red",
+   "green",
+   "white"
+  ],
+  "kw": [
+   "green",
+   "red",
+   "white"
+  ],
+  "lb": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ly-green": [
+   "green"
+  ],
+  "ly": [
+   "red",
+   "green"
+  ],
+  "ma-red": [
+   "red"
+  ],
+  "ma": [
+   "red",
+   "green"
+  ],
+  "om-red": [
+   "red"
+  ],
+  "om": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ps": [
+   "green",
+   "red",
+   "white"
+  ],
+  "qa": [
+   "maroon",
+   "white"
+  ],
+  "red-white-black": [
+   "red",
+   "white"
+  ],
+  "ru": [
+   "blue",
+   "red",
+   "white"
+  ],
+  "sa": [
+   "green",
+   "white"
+  ],
+  "sd-1956": [
+   "blue",
+   "yellow",
+   "green"
+  ],
+  "sd": [
+   "red",
+   "green",
+   "white"
+  ],
+  "ss": [
+   "light blue",
+   "green",
+   "red",
+   "white"
+  ],
+  "sy-independence": [
+   "green",
+   "red",
+   "white"
+  ],
+  "sy": [
+   "green",
+   "red",
+   "white"
+  ],
+  "three-green-stars": [
+   "red",
+   "green",
+   "white"
+  ],
+  "tn": [
+   "red",
+   "white"
+  ],
+  "tr": [
+   "red",
+   "white"
+  ],
+  "uar": [
+   "red",
+   "white"
+  ],
+  "us": [
+   "blue",
+   "red",
+   "white"
+  ],
+  "ye-kingdom": [
+   "red",
+   "white"
+  ],
+  "ye-north": [
+   "red",
+   "white"
+  ],
+  "ye-south": [
+   "red",
+   "light blue",
+   "white"
+  ],
+  "ye": [
+   "red",
+   "white"
+  ]
+ }
+}

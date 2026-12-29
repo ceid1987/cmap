@@ -1,6 +1,6 @@
 # Conflict Atlas
 
-Interactive map of armed conflicts through time. Scroll a timeline and see who held what, who fought whom, and why. Today it covers Lebanon, 1975 to 1990, as a hand-built prototype. The goal is every conflict, worldwide, across periods and levels of detail, driven by data instead of hand-written code. Personal educational project by Carl.
+Interactive map of armed conflicts through time. Scroll a timeline and see who held what, who fought whom, and why. The main map covers the Middle East and North Africa year by year from 1900, compiled from data. Lebanon, 1975 to 1990, is a detailed hand-built map opened from it. The goal is every conflict, worldwide, across periods and levels of detail, driven by data instead of hand-written code. Personal educational project by Carl.
 
 Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a proposal, not a decision: agree it with Carl first.
 
@@ -9,11 +9,15 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - `npm run dev`: serve the prototype on http://localhost:8080
 - `npm test`: build, then smoke and PWA tests
 - `npm run build`: copy `app/` to `dist/` and add the service worker. `npm run preview` also serves it on http://localhost:8081
+- `npm run atlas`: check `data/mena/` and compile it, approved conflicts only. `npm run build:drafts` builds the site with drafts, for previews
 - `npm run icons`: redraw the app icons from the kit
 - `pip install -r requirements.txt && npm run sources && npm run build:lebanon`: rebuild the Lebanon data into `build/` and compare it with `app/`
 
 ## Layout
-- `app/`: the working prototype. One HTML file plus `map.json` (localities and holders) and `base.json` (backdrop)
+- `app/index.html`, `app/atlas.js`, `app/atlas.css`: the year by year map. `app/data/mena/cells.json` holds the provinces, `atlas.json` is generated
+- `data/mena/`: the facts behind it, described in `README.md`
+- `app/lebanon/`: the detailed prototype. One HTML file plus `map.json` (localities and holders) and `base.json` (backdrop)
+- `app/flags/`: flags, from flag-icons (MIT) or drawn here for older designs
 - `data/lebanon-1975-1990/`: the same content as clean data. `control.csv` has one row per locality and one column per date
 - `pipeline/`: scripts that build the map data
 - `app/pwa/`: install prompt and app icons. `app/vendor/`: D3, TopoJSON and Inter, served locally so the app works offline
@@ -28,7 +32,9 @@ Read `docs/HANDOFF.md` before changing anything. `docs/ARCHITECTURE.md` is a pro
 - Every push to `main` deploys. The repository is public: do not commit the ignored reference images.
 - Nothing about a specific conflict belongs in engine code. Sides, colours, dates, routes and labels are data.
 - Every historical claim needs a source and a confidence level. Never invent a date, place, casualty figure or holder. If it is unknown, record it as unknown.
-- Keep neutral. Show disputed names, borders and claims as disputed. No national flags or party emblems.
-- Land held by a country's own government is uncoloured. Colour means someone else holds it. Hatching means contested.
+- Carl approves each conflict before it goes live: new ones start as `"status": "draft"`. Work on a branch, not on `main`.
+- Keep neutral. Show disputed names, borders and claims as disputed. No party emblems.
+- Year by year map: land held by a country's own government shows its flag, transparent. Colour means someone else holds it, a pale colour is a protectorate, hatching means contested. The Lebanon map still leaves own land uncoloured.
+- Flags are for land only. Icons use plain basic colours taken from the flags: half and half for two sides, the victims' colour for massacres, genocides and assassinations, the land's colour for more than two sides. Two sides never get the same colour.
 - Check on a 390 px phone and on desktop. Respect reduced motion. Touch targets are at least 24 px, 44 px for main controls.
 - Never use em dashes in text written for Carl or shown in the app.

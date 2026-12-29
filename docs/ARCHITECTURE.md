@@ -1,5 +1,14 @@
 # Proposed architecture
 
+## Decided so far
+- Carl approves each conflict before it goes live (December 2026).
+- First region: Middle East and North Africa, 1900 to today, scrolled year by year.
+- Data files in Git, no database. Plain HTML and JavaScript, static hosting.
+- A year shows the situation on 31 December. Control is recorded per modern province, and split only where an old border needs it.
+- Cliopatria is a check on the control table, not the map itself. It agrees on 95% of province-years, and is wrong or coarse in much of the rest.
+
+The rest of this page is still a proposal.
+
 Status: proposal for discussion. Nothing here is built.
 
 ## Principle

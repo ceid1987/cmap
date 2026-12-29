@@ -7,7 +7,7 @@ const $=i=>document.getElementById(i),box=$('install'),KEY='conflict-atlas:insta
 const sw=navigator.serviceWorker,wait=ms=>new Promise(r=>setTimeout(r,ms));
 let reg=null,busy=false,ready=false,running=!!sw?.controller;
 const check=()=>reg?.update().catch(()=>{});
-sw?.register('sw.js').then(r=>{reg=r}).catch(()=>{});
+sw?.register(new URL('../sw.js',document.currentScript.src)).then(r=>{reg=r}).catch(()=>{});
 sw?.addEventListener('controllerchange',()=>{
   if(!running){running=true;return} // first visit, nothing to replace
   // Reload unnoticed if possible. Never pull the map away from someone using it: offer a button instead

@@ -1,0 +1,136 @@
+area,state,kind,from,to,confidence,source,note
+DZA,france,rule,1830-07-05,1962-07-05,high,French Algeria,
+TUN,france,protectorate,1881-05-12,1956-03-20,high,French protectorate of Tunisia,
+TUN,axis,occupied,1942-11-09,1943-05-13,high,Tunisian campaign,Allied forces held the west of the country
+MAR,france,protectorate,1912-03-30,1956-03-02,high,French protectorate in Morocco,Large areas stayed outside French control until 1934
+Northern Morocco,spain,protectorate,1912-11-27,1956-04-07,medium,Spanish protectorate in Morocco,The zone's southern edge is drawn at 35 degrees north as an approximation
+Northern Morocco,rif,contested,1921-09-18,1926-05-27,medium,Republic of the Rif,Spain kept Melilla and part of the west
+Western Sahara,spain,rule,1884-12-26,1976-02-26,medium,Spanish Sahara,Spanish control of the interior came only in the 1930s
+Western Sahara,morocco,contested,1976-02-26,,medium,Western Sahara conflict,The UN lists Western Sahara as a non-self-governing territory
+Southern Western Sahara,mauritania,contested,1976-02-26,1979-08-05,medium,Tiris al-Gharbiyya,
+East of the berm,polisario,contested,1976-02-27,,medium,Free Zone (region),The line of the Moroccan berm dates from the 1980s
+LBY,ottoman,rule,1835-05-28,1912-10-18,high,Ottoman Tripolitania,
+LBY,italy,contested,1911-10-05,1912-10-18,high,Italo-Turkish War,Italy held the main ports
+LBY,italy,rule,1912-10-18,1943-02-13,medium,Italian Libya,
+Tripolitania,italy,contested,1915-04-29,1924-06-01,low,Italian Tripolitania,Italy held little beyond the coast after 1915
+Cyrenaica,italy,contested,1912-10-18,1931-09-16,medium,Second Italo-Senussi War,Senussi resistance held much of the interior
+Fezzan,italy,contested,1914-12-01,1930-01-25,low,Fezzan,
+Cyrenaica,italy,contested,1940-12-09,1942-11-20,medium,Western Desert campaign,The front crossed Cyrenaica several times
+Cyrenaica,britain,occupied,1942-11-20,1951-12-24,high,British Military Administration (Libya),
+Tripolitania,britain,occupied,1943-01-23,1951-12-24,high,British Military Administration (Libya),
+Fezzan,france,occupied,1943-01-16,1951-12-24,high,French Military Territory of Fezzan-Ghadames,
+Cyrenaica,haftar,occupied,2014-08-04,,medium,Libyan civil war (2014–2020),
+Fezzan,haftar,contested,2019-02-01,,low,Libyan civil war (2014–2020),Loyalties of local forces shift
+EGY,britain,protectorate,1882-09-13,1922-02-28,high,History of Egypt under the British,Formally Ottoman until December 1914. British troops stayed after independence
+Sinai,israel,occupied,1956-10-29,1957-03-08,high,Suez Crisis,
+Sinai,israel,occupied,1967-06-08,1982-04-25,high,Israeli occupation of the Sinai Peninsula,The western part was returned by January 1980
+SDN,britain,rule,1899-01-19,1956-01-01,high,Anglo-Egyptian Sudan,Formally shared with Egypt
+South Sudan,britain,rule,1899-01-19,1956-01-01,high,Anglo-Egyptian Sudan,Formally shared with Egypt
+South Sudan,sudan,rule,1956-01-01,2011-07-09,high,South Sudan,Autonomous from 2005
+Darfur,darfur,rule,1898-01-01,1916-11-06,medium,Sultanate of Darfur,
+Khartoum and Gezira,rsf,contested,2023-04-15,2025-05-20,medium,Sudanese civil war (2023–present),
+Darfur,rsf,occupied,2023-11-04,,medium,Sudanese civil war (2023–present),
+North Darfur,rsf,contested,2023-04-15,2025-10-26,medium,Siege of El Fasher,
+North Darfur,rsf,occupied,2025-10-26,,medium,Siege of El Fasher,
+Kordofan,rsf,contested,2023-04-15,,medium,Kordofan campaign,
+ISR,ottoman,rule,1840-01-01,1918-09-25,high,Mutasarrifate of Jerusalem,
+West Bank,ottoman,rule,1840-01-01,1918-09-25,high,Mutasarrifate of Jerusalem,
+Gaza Strip,ottoman,rule,1840-01-01,1917-11-07,high,Mutasarrifate of Jerusalem,
+Southern Palestine,britain,occupied,1917-12-09,1948-05-14,high,Mandatory Palestine,
+ISR,britain,rule,1918-09-25,1948-05-14,high,Mandatory Palestine,
+West Bank,britain,rule,1918-09-25,1948-05-14,high,Mandatory Palestine,
+Gaza Strip,britain,rule,1917-11-07,1948-05-14,high,Mandatory Palestine,
+West Bank,jordan,occupied,1948-05-15,1967-06-07,high,Jordanian annexation of the West Bank,Annexed in 1950. Few states recognised it
+Gaza Strip,egypt,occupied,1948-05-15,1967-06-06,high,Administration of the Gaza Strip by Egypt,
+Gaza Strip,israel,occupied,1956-11-03,1957-03-08,high,Suez Crisis,
+West Bank,israel,occupied,1967-06-07,,high,Israeli occupation of the West Bank,The Palestinian Authority has run parts of it since 1994
+Gaza Strip,israel,occupied,1967-06-06,2005-09-12,high,Israeli occupation of the Gaza Strip,The Palestinian Authority ran most of it from 1994
+Gaza Strip,palestine,rule,2005-09-12,2007-06-14,high,Gaza Strip,
+Gaza Strip,hamas,rule,2007-06-14,2023-10-27,high,Hamas government in the Gaza Strip,Israel kept control of the airspace and coast and most crossings
+Gaza Strip,israel,contested,2023-10-27,,medium,Gaza war,"Since the October 2025 ceasefire Israel holds the land east of the Yellow Line, and Hamas the west"
+JOR,ottoman,rule,1867-01-01,1918-09-30,medium,Transjordan (region),
+JOR,arab-kingdom,occupied,1918-09-30,1920-07-25,medium,Occupied Enemy Territory Administration,
+JOR,britain,protectorate,1920-08-25,1946-05-25,medium,Emirate of Transjordan,
+LBN,ottoman,rule,1861-06-09,1918-10-08,high,Mount Lebanon Mutasarrifate,
+LBN,france,occupied,1918-10-08,1920-09-01,high,Occupied Enemy Territory Administration,
+LBN,france,rule,1920-09-01,1943-11-22,high,Greater Lebanon,
+LBN,none,contested,1975-04-13,1990-10-13,high,Lebanese Civil War,The detailed Lebanon map shows who held what
+Eastern and northern Lebanon,syria,occupied,1976-06-01,2005-04-26,high,Syrian occupation of Lebanon,
+Southern Lebanon,israel,occupied,1982-06-06,1985-06-10,high,1982 Lebanon War,
+Nabatieh,israel,occupied,1985-06-10,2000-05-24,medium,Israeli occupation of Southern Lebanon,The zone was a strip along the border
+Southern Lebanon,israel,contested,2026-03-16,,medium,2026 Lebanon war,Israel holds a zone inside the border
+SYR,ottoman,rule,1840-01-01,1918-10-26,high,Ottoman Syria,
+Syrian interior,arab-kingdom,occupied,1918-10-01,1920-07-25,high,Arab Kingdom of Syria,
+Syrian coast,france,occupied,1918-10-08,1920-07-25,medium,Occupied Enemy Territory Administration,
+SYR,france,rule,1920-07-25,1946-04-17,high,Mandate for Syria and the Lebanon,Under Vichy from 1940 until British and Free French forces took over in July 1941
+Golan Heights,israel,occupied,1967-06-10,,high,Israeli-occupied Golan Heights,"Annexed in 1981. The United States recognised this in 2019, most states do not"
+Golan buffer zone,israel,occupied,2024-12-08,,medium,Israeli invasion of Syria (2024–present),
+Central and southern Syria,opposition,contested,2012-02-01,2018-05-21,low,Syrian civil war,Control changed from town to town
+Southwestern Syria,opposition,contested,2012-07-01,2018-07-31,medium,2018 Southern Syria offensive,
+Aleppo,opposition,contested,2012-07-19,2024-12-08,medium,Syrian civil war,Several sides held parts of the province
+Idlib,opposition,contested,2012-07-01,2015-03-28,medium,Syrian civil war,
+Idlib,opposition,occupied,2015-03-28,2024-12-08,medium,Second Battle of Idlib,
+Hasakah,sdf,occupied,2013-11-12,2026-01-30,medium,Democratic Autonomous Administration of North and East Syria,Government forces kept a few pockets
+Raqqa,is,occupied,2014-01-13,2017-10-17,high,Raqqa campaign (2016–2017),
+Raqqa,sdf,occupied,2017-10-17,2026-01-18,medium,2026 northeastern Syria offensive,
+Deir ez-Zor,is,occupied,2014-07-14,2017-11-03,medium,Deir ez-Zor campaign (2017–2019),
+Deir ez-Zor,sdf,contested,2017-11-03,2026-01-18,medium,2026 northeastern Syria offensive,The government held the west bank of the Euphrates
+IRQ,ottoman,rule,1831-01-01,1918-11-14,high,Ottoman Iraq,
+Basra,britain,occupied,1914-11-22,1920-04-25,high,Mesopotamian campaign,
+Lower Tigris and Euphrates,britain,occupied,1915-07-25,1920-04-25,medium,Mesopotamian campaign,
+Central Iraq,britain,occupied,1917-03-11,1920-04-25,medium,Fall of Baghdad (1917),
+IRQ,britain,rule,1918-11-14,1932-10-03,high,Mandatory Iraq,
+Kurdistan Region,kurdistan,rule,1991-10-20,2003-04-09,medium,Kurdistan Region,Outside the Iraqi government's control after the 1991 uprising
+IRQ,coalition,occupied,2003-04-09,2004-06-28,high,Occupation of Iraq (2003–2011),
+Nineveh,is,occupied,2014-06-10,2017-07-10,high,Battle of Mosul (2016–2017),
+Anbar,is,contested,2014-01-04,2017-11-17,medium,War in Iraq (2013–2017),
+Saladin,is,contested,2014-06-11,2017-10-05,medium,War in Iraq (2013–2017),
+Northern Iran,soviet,occupied,1941-08-25,1946-05-09,high,Anglo-Soviet invasion of Iran,
+Southwestern Iran,britain,occupied,1941-08-25,1946-03-02,high,Anglo-Soviet invasion of Iran,
+Iranian Azerbaijan,azerbaijan-gov,rule,1945-12-12,1946-12-12,high,Azerbaijan People's Government,
+Khuzestan,iraq,contested,1980-09-22,1982-06-20,medium,Iran–Iraq War,Iraq held only part of the province
+Kars region,russia,rule,1878-07-13,1918-04-25,high,Kars Oblast,
+Kars and Ardahan,armenia,contested,1919-04-28,1920-10-30,medium,Turkish–Armenian War,
+Van region,russia,occupied,1915-08-01,1916-02-16,low,Caucasus campaign,Van changed hands several times in 1915
+Eastern Anatolia,russia,occupied,1916-02-16,1918-02-24,medium,Caucasus campaign,
+Istanbul and the Straits,allies,occupied,1918-11-13,1923-10-04,high,Occupation of Istanbul,
+Izmir region,greece,occupied,1919-05-15,1922-09-09,high,Occupation of Smyrna,
+Northwestern Anatolia,greece,occupied,1920-07-08,1922-09-18,medium,Greco-Turkish War (1919–1922),
+Kütahya and Eskişehir,greece,occupied,1921-07-19,1922-09-02,medium,Greco-Turkish War (1919–1922),
+Eastern Thrace,greece,occupied,1920-07-25,1922-10-15,high,Eastern Thrace,
+Antalya region,italy,occupied,1919-03-28,1921-07-05,medium,Italian occupation of Adalia,
+Cilicia,france,occupied,1918-12-17,1922-01-05,medium,Franco-Turkish War,
+Antep region,france,contested,1919-11-05,1921-12-25,medium,Siege of Aintab,
+Hatay,france,rule,1918-11-27,1938-09-07,medium,Sanjak of Alexandretta,
+Hatay,hatay,rule,1938-09-07,1939-07-23,high,Hatay State,Syria long disputed the later union with Turkey
+Cyprus,britain,protectorate,1878-07-12,1914-11-05,high,British Cyprus,
+Cyprus,britain,rule,1914-11-05,1960-08-16,high,British Cyprus,
+British bases on Cyprus,britain,rule,1960-08-16,,high,Akrotiri and Dhekelia,
+Northern Cyprus,turkey,occupied,1974-08-16,,high,Northern Cyprus,Declared independence in 1983. Only Turkey recognises it
+Hejaz,ottoman,rule,1840-01-01,1916-06-10,high,Hejaz vilayet,
+Hejaz,hejaz,rule,1916-06-10,1925-12-23,high,Kingdom of Hejaz,
+Medina,ottoman,rule,1916-06-10,1919-01-10,high,Siege of Medina,
+Asir,ottoman,rule,1871-01-01,1918-10-30,medium,Emirate of Asir,
+Asir,idrisid,contested,1918-10-30,1920-05-01,low,Emirate of Asir,
+Jizan,ottoman,rule,1871-01-01,1908-01-01,low,Emirate of Asir,
+Jizan,idrisid,rule,1908-01-01,1930-11-20,low,Emirate of Asir,
+Najran,none,contested,1900-01-01,1934-05-20,low,Saudi–Yemeni War (1934),
+Ha'il,rashid,rule,1836-01-01,1921-11-02,medium,Emirate of Jabal Shammar,
+Qassim,rashid,rule,1891-01-01,1906-04-13,medium,Battle of Rawdat Muhanna,
+Riyadh,rashid,rule,1891-01-24,1902-01-15,high,Battle of Riyadh (1902),
+Al-Hasa,ottoman,rule,1871-05-01,1913-05-09,high,Conquest of al-Hasa,
+North Yemen,ottoman,rule,1872-04-01,1918-10-30,high,Yemen vilayet,Imam Yahya controlled much of the highlands from 1911
+North Yemen,north-yemen,rule,1918-10-30,1990-05-22,high,Mutawakkilite Kingdom of Yemen,
+South Yemen,britain,protectorate,1839-01-19,1967-11-30,high,Aden Protectorate,
+South Yemen,south-yemen,rule,1967-11-30,1990-05-22,high,South Yemen,
+Houthi-held Yemen,houthi,occupied,2014-09-21,,medium,Yemeni civil war (2014–present),
+Yemen front line,houthi,contested,2015-03-22,,medium,Yemeni civil war (2014–present),
+Aden area,stc,occupied,2019-08-10,2026-01-07,medium,Southern Transitional Council,
+Inner Oman,imamate,rule,1913-05-01,1955-12-15,medium,Imamate of Oman,The Sultan recognised its autonomy in 1920
+Dhofar,dhofar-rebels,contested,1965-06-09,1976-01-01,medium,Dhofar War,
+KWT,britain,protectorate,1899-01-23,1961-06-19,high,Sheikhdom of Kuwait,
+KWT,iraq,occupied,1990-08-02,1991-02-28,high,Invasion of Kuwait,
+BHR,britain,protectorate,1861-05-31,1971-08-15,high,History of Bahrain,
+QAT,ottoman,rule,1871-12-01,1915-08-19,medium,History of Qatar,
+QAT,britain,protectorate,1916-11-03,1971-09-03,high,History of Qatar,
+ARE,britain,protectorate,1892-03-01,1971-12-02,high,Trucial States,

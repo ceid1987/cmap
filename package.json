@@ -3,14 +3,16 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "npm run kit && http-server app -p 8080 -c-1",
+    "dev": "npm run kit && node scripts/build-atlas.mjs --drafts && http-server app -p 8080 -c-1",
     "kit": "node scripts/build-kit.mjs",
-    "build": "npm run kit && node scripts/build-site.mjs",
+    "build": "npm run kit && npm run atlas && node scripts/build-site.mjs",
     "preview": "npm run build && http-server dist -p 8081 -c-1",
     "icons": "node scripts/make-icons.mjs",
     "sources": "bash pipeline/fetch_sources.sh",
     "build:lebanon": "bash pipeline/lebanon/build.sh",
-    "test": "npm run build && node --test tests/*.test.mjs"
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "atlas": "node scripts/build-atlas.mjs",
+    "build:drafts": "npm run kit && node scripts/build-atlas.mjs --drafts && node scripts/build-site.mjs"
   },
   "devDependencies": {
     "d3": "7.9.0",
