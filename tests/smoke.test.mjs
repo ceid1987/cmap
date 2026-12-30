@@ -25,7 +25,7 @@ const state=page=>page.evaluate(()=>window.atlas.detail());
 
 test('zooming in shows the detail map, zooming out the region again',async()=>{
   for(const size of[{width:390,height:844},{width:1280,height:800}]){
-    const{page,errors}=await open('1986',size);assert.equal(await state(page),null);assert.match(await page.textContent('#what'),/conflicts under way/);
+    const{page,errors}=await open('1986',size);assert.equal(await state(page),null);assert.match(await page.textContent('#what'),/ongoing conflicts/);
     const zoom=k=>page.evaluate(k=>{window.atlas.zoomTo([35.85,33.9],k)},k);
     await zoom(30);await page.waitForFunction(()=>window.atlas.detail()?.date==='1986-06');assert.match(await page.textContent('#what'),/June 1986: A country of cantons/);
     await zoom(1.5);await page.waitForFunction(()=>window.atlas.detail()===null);assert.equal(await page.locator('.front').count(),0);assert.deepEqual(errors,[]);await page.close();

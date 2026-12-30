@@ -448,7 +448,7 @@ function goDetail(id,i){const k=DET.findIndex(d=>d.id===id),d=DET[k];if(!d)retur
   if(i!=null)go(yr(d.stops[i][0]),false,{id,i});else if(year<d.years[0]||year>d.years[1])go(year<d.years[0]?d.years[0]:d.years[1])}
 function head(){
   const n=active(year).length,L=foc(),s=snap(L),d=L&&DET[L.k];$('when').textContent=year;
-  $('what').textContent=s>=0?yr(d.stops[s][0])===year?`${d.stops[s][1]}: ${L.snapshots[s].title}`:`Situation of ${d.stops[s][1]}`:n?`${n} conflict${n>1?'s':''} under way`:'No conflict listed';
+  $('what').textContent=s>=0?yr(d.stops[s][0])===year?`${d.stops[s][1]}: ${L.snapshots[s].title}`:`Situation of ${d.stops[s][1]}`:n?`${n} ongoing conflict${n>1?'s':''}`:'No ongoing conflict';
   ruler.setAttribute('aria-valuenow',year);ruler.setAttribute('aria-valuetext',`${year}, ${$('what').textContent}`);
   document.querySelector('#years .on')?.classList.remove('on');ticks[year-Y0].classList.add('on');$('prev').disabled=year===Y0&&!sub;$('next').disabled=year===Y1&&!sub;
 }
@@ -482,7 +482,7 @@ function levels(kind){const L=shown();if(town!=null&&L){const s=heldBy(town);ret
   if(spot==null)return'';const s=kind==='faction'?open.id:at(spot,year)[1];
   return`<div class="levels" role="group" aria-label="Select">${[['area','Region',regionName(spot)],['country','Country',A.countries[geoms[spot].properties.c]],...(S[s].group?[]:[['faction','Holder',S[s].name]])].map(([k,t,n])=>`<button data-k="${k}" aria-pressed="${k===kind}"><small>${t}</small>${esc(n)}</button>`).join('')}</div>`}
 const cellOf=c=>c.cell??=feats.findIndex(f=>d3.geoContains(f,c.at));
-const fights=l=>l.length?`<h3>Conflicts under way</h3>${l.map(cRow).join('')}`:'';
+const fights=l=>l.length?`<h3>Ongoing conflicts</h3>${l.map(cRow).join('')}`:'';
 // Rows of holders or places, each with how much of it
 const some=(l,n)=>{const m=[...new Set(l.map(main))];return l.length===n?'All of it':m.length>6?`Parts of ${m.length} regions, ${share(l,PICK.country(geoms[l[0]].properties.c))} of the country`:m.map(i=>esc(regionName(i))+(province(i).every(j=>l.includes(j))?'':` (${share(province(i).filter(j=>l.includes(j)),province(i))})`)).join(', ')};
 const share=(l,all)=>{const p=100*d3.sum(l,areaOf)/d3.sum(all,areaOf);return p<1?'under 1%':`${Math.round(p)}%`};
@@ -568,7 +568,7 @@ const VIEW={...DVIEW,
     return`<h2 id="shT">${esc(A.countries[c])}</h2>${levels('country')}<h3>Who held it in ${year}</h3>${m.sort((a,b)=>b[1].length-a[1].length).map(([,l])=>{const r=at(l[0],year);return`<div class="row">${swatch(r,c)}<span>${esc(holds(r,c))}<span>${some(l,all.length)}</span></span></div>`}).join('')}${groups(c)}${fights(active(year).filter(q=>geoms[cellOf(q)]?.properties.c===c))}`},
   faction(s){const L=shown(),n=L?L.feats.filter((_,i)=>heldBy(i)===s).length:0,m=d3.groups(PICK.faction(s),i=>geoms[i].properties.c);
     return`${levels('faction')}${S[s].about?`<p class="dim">${esc(S[s].about)}</p>`:''}${n?`<p><b>${L.snapshots[snap(L)].label}:</b> holds ${many(n)} of ${many(L.feats.length)} towns in ${esc(A.countries[L.country])}</p>`:''}${tied(s)}${m.length?'':'<!--'}<h3>Land held in ${year}</h3>${m.sort((a,b)=>b[1].length-a[1].length).map(([c,l])=>{const k=[...new Set(l.map(i=>at(i,year)[2]))];return`<div class="row">${swatch(at(l[0],year),c)}<span>${esc(A.countries[c])}<span>${some(l,PICK.country(c).length)}${k.length===1&&k[0]==='protectorate'?', protectorate':k.length===1&&k[0]==='contested'?', contested':k.includes('contested')?', partly contested':''}</span></span></div>`}).join('')}${m.length?'':'-->'}${fights(active(year).filter(c=>[...c.between??[],...c.victims??[]].includes(s)))}${pastLinks(s)}`},
-  year(){const cs=active(year);return`<h2 id="shT">${year}</h2>${cs.length?`<h3>Conflicts under way</h3>${cs.map(cRow).join('')}`:'<p class="dim">No conflict is listed for this year.</p>'}${METHOD()}`},
+  year(){const cs=active(year);return`<h2 id="shT">${year}</h2>${cs.length?`<h3>Ongoing conflicts</h3>${cs.map(cRow).join('')}`:'<p class="dim">No conflict is listed for this year.</p>'}${METHOD()}`},
   area(i){const g=geoms[i],c=g.properties.c,r=at(i,year),rec=A.control[r[3]],runs=[];
     for(const q of A.runs[i]){const l=runs.at(-1);if(l&&String(l.slice(1,3))===String(q.slice(1,3)))continue;runs.push(q)}
     return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. ${rec.zone?sources('zones',rec.source,rec.source,rec):sources('control',[rec.area,rec.state,rec.from].join('|'),rec.source)}</p>`:''}${split(i)}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
