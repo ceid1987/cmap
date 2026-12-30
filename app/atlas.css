@@ -127,12 +127,13 @@ summary::-webkit-details-marker{display:none}summary .ic{color:#85858a;transitio
 #back{position:absolute;z-index:1;left:8px;top:6px;display:flex;align-items:center;gap:4px;max-width:calc(100% - 60px);min-height:32px;padding:0 12px 0 6px;border-radius:16px;background:var(--glass);border:1px solid #ffffff3d;box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);font-size:13.5px;font-weight:600}
 #back[hidden]{display:none}#back .ic{flex:none;width:18px;height:18px}#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#back::after{content:"";position:absolute;inset:-6px}
 .routed{padding-top:40px}.routed #shHead{padding-top:8px}.of[hidden]{display:none}
+.routed.timed{padding-top:36px}.routed.timed #shHead{padding-top:0}
 .here{pointer-events:none}.here circle,.here path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 2px #000)}
-/* An event on the timeline of its conflict. The panel keeps its height, so that the timeline stays under the finger */
-.of{display:flex;align-items:center;gap:4px;max-width:calc(100% - 40px);min-height:28px;margin-top:-4px;font-size:14px;font-weight:600;color:#dededb;text-align:left}.of .ic{flex:none;width:14px;height:14px;color:#a9a9a6}.routed .of{max-width:100%}
+/* The timeline of a conflict, also with each of its events. The panel keeps its height, so that the timeline stays under the finger */
+.of{display:flex;align-items:center;height:26px;margin:-4px 0 4px;max-width:calc(100% - 40px);font-size:14px;font-weight:600;color:#dededb}.of button{display:flex;align-items:center;gap:4px;min-width:0;text-align:left}.of span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of .ic{flex:none;width:14px;height:14px;color:#a9a9a6}.routed .of{max-width:100%}
 #reel{display:flex;margin:4px -12px 0;padding:0 calc(50% - 11px);overflow-x:scroll;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior:contain;cursor:grab;touch-action:pan-x;-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
 #reel::-webkit-scrollbar{display:none}#reel.drag{scroll-snap-type:none;cursor:grabbing}
 #reel button{flex:none;width:46px;height:56px;padding-top:5px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;transition:opacity .15s}#reel svg{transition:transform .15s}
-#reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on{opacity:1}#reel .on svg{transform:scale(1.22)}
+#reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on,#reel.idle button{opacity:1}#reel .on svg{transform:scale(1.22)}
 .along{margin-top:0}.along svg{top:9px;height:26px}.along .base{fill:#ffffff38}.along output{color:#fff}
 @media(max-width:759px){.timed{height:max(46%,315px);max-height:none}}

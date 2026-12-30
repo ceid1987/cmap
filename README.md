@@ -31,7 +31,7 @@ To collect it all again (each step can be stopped and repeated, and the sites li
 
 5. `python3 -I pipeline/mena/outcomes.py`: how each conflict ended, from the summary box of its article, into `outcomes.json`
 
-The panel of an event shows its place on the timeline of its conflict, made from the same lists, so new events join it by themselves. Battles of a detail map join too: `scripts/build-atlas.mjs` reads their written dates (`scripts/when.mjs`) and matches them with an event that is already listed, by article or by day and place.
+The panel of a conflict has a timeline of its events, and the panel of an event shows its place on it. Both are made from the same lists, so new events join it by themselves. Battles of a detail map join too: `scripts/build-atlas.mjs` reads their written dates (`scripts/when.mjs`) and matches them with an event that is already listed, by article or by day and place.
 
 A new conflict in `conflicts.json` gets its battles from step 2 and its outcome from steps 4 and 5 without further work. What land changed hands in it is worked out on every build (`scripts/changes.mjs`) from its sides, dates and place. To see the changes that fit no conflict, run `node scripts/build-atlas.mjs --loose=1`. `pipeline/mena/combatants.json` holds the names by which articles call each side.
 

@@ -438,7 +438,7 @@ function go(y,scrolling,to=null){
   const from=moment(),n=performance.now(),fast=n-last<260;last=n;year=y;sub=to;
   fade=calm.matches||fast||document.hidden||!base?null:change(from,moment());
   if(!scrolling)line();head();symbols();later();legend();
-  if(open&&DOWN.has(open.kind)&&!(shown()&&(open.kind==='town'||open.kind==='story')))hide();else if(open&&open.kind!=='conflict')show(open.kind,open.id,true);
+  if(open&&DOWN.has(open.kind)&&!(shown()&&(open.kind==='town'||open.kind==='story')))hide();else if(open?.kind==='conflict')slide();else if(open)show(open.kind,open.id,true);
   address();
 }
 function address(){clearTimeout(hashT);hashT=setTimeout(()=>history.replaceState(history.state,'','#'+(sub?slug(DET.find(d=>d.id===sub.id).stops[sub.i][1]):year)),200)}
@@ -510,21 +510,27 @@ function pastLinks(s){const[a,b]=spanOf(s),n=b-a+1,m=d3.groups(linksOf(s),q=>q.w
 // with allies counted upward in green and opponents downward in red
 // Armed groups and movements at home in a country, active in the chosen year
 const groups=c=>{const l=Object.keys(S).filter(s=>S[s].base===c&&spanOf(s)[0]<=year&&spanOf(s)[1]>=year&&linksIn(s,year).length);return l.length?`<h3>Groups based here</h3>${l.map(s=>`<div class="ln">${factionButton(s)}</div>`).join('')}`:''};
-// An event shows where it is on the timeline of its conflict: a slider with every event, and a reel of icons to go through them one by one
-let line2=null;const dayNo=s=>Math.round(Date.parse(s+'T12:00Z')/864e5),REEL=46;
-const HEAD={event(id){if(!EV)return'';const e=EV[id],c=conflictOf(open.via),l=lineOf(c.id),all=l.includes(e)?l:[...l,e].sort(byDate),a=Math.min(dayNo(c.from),dayNo(all[0].from)),b=Math.max(dayNo(c.to||A.asOf),d3.max(all,q=>dayNo(q.from))),n=Math.max(1,b-a);line2={all,a,b};
-  const y=d=>new Date(d*864e5).getUTCFullYear(),bar=q=>{const x=(dayNo(q.from)-a)/n*1000,w=(Math.min(b,dayNo(q.to))-dayNo(q.from))/n*1000;return`<rect x="${x-1.5}" y="6" width="${Math.max(3,w)}" height="${w>3?6:14}" fill="${(q.cs??=fills(q))[0]}"/>`};
-  return`<button class="of" data-c="${c.id}" aria-label="Timeline of ${esc(c.name)}. Open this conflict">${esc(c.name)}${GO}</button>${all.length>1?`<div id="reel" aria-hidden="true">${all.map((q,i)=>`<button tabindex="-1" data-r="${i}">${icon(q.type,q.cs??=fills(q),30)}<small>${!i||yr(q.from)!==yr(all[i-1].from)?yr(q.from):''}</small></button>`).join('')}</div>`:''}<div class="time along"><svg viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><rect class="base" y="12" width="1000" height="2"/>${all.map(bar).join('')}</svg><input type="range" id="along" min="${a}" max="${a+n}" step="1" aria-label="Events of ${esc(c.name)}"${all.length<2?' disabled':''}><div><span>${y(a)}</span><output></output><span>${c.to?y(b):'now'}</span></div></div>`},faction(s){const[a,b]=spanOf(s),ys=d3.range(a,b+1),n=ys.map(y=>{const l=linksIn(s,y),f=l.filter(foe).length;return[l.length-f,f]}),t=Math.max(1,d3.max(n,q=>q[0])),u=Math.max(1,d3.max(n,q=>q[1]));
+// Conflicts and events share a timeline: a slider with every event, and a reel of icons to go through them one by one.
+// A conflict without events of its own has a slider for its years, if it lasted into another year
+let line2=null;const dayNo=s=>Date.parse(s+'T00:00Z')/864e5,REEL=46;
+const ofRow=c=>`<button data-c="${c.id}" aria-label="Timeline of ${esc(c.name)}. Open this conflict"><span>${esc(c.name)}</span>${GO}</button>`;
+function lineHead(c,e){if(!EV)return'';const l=lineOf(c.id),odd=e&&!l.includes(e),all=odd?[...l,e].sort(byDate):l,a=Math.min(dayNo(c.from),all.length?dayNo(all[0].from):1e9),b=Math.max(dayNo(c.to||A.asOf),d3.max(all,q=>dayNo(q.from))??-1e9),n=Math.max(1,b-a);line2={all,a,b,odd,rest:0};
+  const y=d=>new Date(d*864e5).getUTCFullYear(),bar=q=>{const x=(dayNo(q.from)-a)/n*1000,w=(Math.min(b,dayNo(q.to))-dayNo(q.from))/n*1000;return`<rect x="${x-1.5}" y="6" width="${Math.max(3,w)}" height="${w>3?6:14}" fill="${(q.cs??=fills(q))[0]}"/>`};if(!all.length&&y(a)===y(b))return'';
+  return`<div class="of">${e?ofRow(c):'Timeline'}</div>${all.length>1?`<div id="reel" aria-hidden="true">${all.map((q,i)=>`<button tabindex="-1" data-r="${i}">${icon(q.type,q.cs??=fills(q),30)}<small>${!i||yr(q.from)!==yr(all[i-1].from)?yr(q.from):''}</small></button>`).join('')}</div>`:''}<div class="time along"><svg viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><rect class="base" y="12" width="1000" height="2"/>${all.map(bar).join('')}</svg><input type="range" id="along" min="${a}" max="${a+n}" step="1" aria-label="${all.length?'Events':'Years'} of ${esc(c.name)}"${e&&all.length<2?' disabled':''}><div><span>${y(a)}</span><output></output><span>${c.to?y(b):'now'}</span></div></div>`}
+const HEAD={event:id=>EV?lineHead(conflictOf(open.via),EV[id]):'',conflict:id=>lineHead(conflictOf(id)),faction(s){const[a,b]=spanOf(s),ys=d3.range(a,b+1),n=ys.map(y=>{const l=linksIn(s,y),f=l.filter(foe).length;return[l.length-f,f]}),t=Math.max(1,d3.max(n,q=>q[0])),u=Math.max(1,d3.max(n,q=>q[1]));
   return`<h2 id="shT">${esc(S[s].name)}</h2><div class="time"><svg viewBox="0 ${-t} ${ys.length} ${t+u}" preserveAspectRatio="none" aria-hidden="true">${n.map(([p,q],i)=>`${p?`<rect class="ally" x="${i+.08}" y="${-p}" width=".84" height="${p}"/>`:''}${q?`<rect class="foe" x="${i+.08}" y="0" width=".84" height="${q}"/>`:''}`).join('')}</svg><input type="range" id="when2" min="${a}" max="${b}" step="1" aria-label="Year for ${esc(S[s].name)}"><div><span>${a}</span><output></output><span>${b}</span></div></div>`}};
 // Marks the open event on that timeline
 let settle=0,sliding=false;
-function along(){const r=$('along'),e=EV?.[open.id];if(!r||!e)return;const i=line2.all.indexOf(e),w=$('reel');if(!sliding)r.value=dayNo(e.from);
-  r.nextElementSibling.children[1].textContent=line2.all.length>1?`${many(i+1)} of ${many(line2.all.length)}`:'Only event listed';r.setAttribute('aria-valuetext',`${e.name}, ${when(e)}, ${i+1} of ${line2.all.length}`);
-  if(w){w.querySelector('.on')?.classList.remove('on');w.children[i].classList.add('on');if(Math.round(w.scrollLeft/REEL)!==i)w.scrollLeft=i*REEL}}
+function along(){const r=$('along');if(!r)return;const l=line2.all,e=open.kind==='event'?EV[open.id]:null,out=r.nextElementSibling.children[1],w=$('reel');
+  // With a conflict open no event is chosen: the timeline then rests at the year of the map
+  const mid=Math.max(line2.a,Math.min(line2.b,dayNo(`${year}-07-01`))),i=line2.rest=e?l.indexOf(e):Math.max(0,l.findIndex(q=>yr(q.from)===year)>=0?l.findIndex(q=>yr(q.from)===year):nearest(mid)??0),day=l.length?dayNo(l[i].from):mid;
+  if(!sliding)r.value=day;const n=l.length,t=!n?String(year):e?n>1?`${many(i+1)} of ${many(n)}`:'Only event listed':`${many(n)} event${n===1?'':'s'}`;
+  out.textContent=t;r.setAttribute('aria-valuetext',e?`${e.name}, ${when(e)}, ${i+1} of ${n}`:t);
+  if(w){w.querySelector('.on')?.classList.remove('on');w.classList.toggle('idle',!e);if(e)w.children[i].classList.add('on');if(Math.round(w.scrollLeft/REEL)!==i)w.scrollLeft=i*REEL}}
 // Goes to another event of the same timeline. The text follows at once, the map when the reel comes to rest
-function turnTo(i){const e=line2.all[Math.max(0,Math.min(line2.all.length-1,i))];if(!e)return;clearTimeout(settle);settle=setTimeout(()=>{if(open?.kind==='event'&&open.id===e.id){visit(e,true);along()}},260);if(open?.id!==e.id)show('event',e.id,'turn')}
+function turnTo(i){const e=line2.all[Math.max(0,Math.min(line2.all.length-1,i))];if(!e)return;clearTimeout(settle);settle=setTimeout(()=>{if(open?.kind==='event'&&open.id===e.id){visit(e,true);along()}},260);if(open.kind!=='event')show('event',e.id,'into');else if(open.id!==e.id)show('event',e.id,'turn')}
 const nearest=d=>d3.minIndex(line2.all,e=>Math.abs(dayNo(e.from)-d));
-function slide(){if(open.kind==='event')return along();const r=$('when2');if(!r)return;r.value=year;r.disabled=r.min===r.max;const l=linksIn(open.id,year),f=l.filter(foe).length;r.nextElementSibling.children[1].innerHTML=`<b>${year}</b> <span class="ally">${l.length-f} allied</span> <span class="foe">${f} opposed</span>`;r.setAttribute('aria-valuetext',`${year}: ${l.length-f} allied, ${f} opposed`)}
+function slide(){if(open.kind==='event'||open.kind==='conflict')return along();const r=$('when2');if(!r)return;r.value=year;r.disabled=r.min===r.max;const l=linksIn(open.id,year),f=l.filter(foe).length;r.nextElementSibling.children[1].innerHTML=`<b>${year}</b> <span class="ally">${l.length-f} allied</span> <span class="foe">${f} opposed</span>`;r.setAttribute('aria-valuetext',`${year}: ${l.length-f} allied, ${f} opposed`)}
 // ---- Panels of a detail map
 const DOWN=new Set(['town','post','move','story']);
 const dRow=(k,i,o,small)=>`<button class="row" data-m="${k}" data-i="${i}">${icon(o.type,o.cs,30,'class="mi"')}<span>${esc(o.name)}<span>${esc(small)}</span></span>${GO}</button>`;
@@ -583,16 +589,17 @@ const VIEW={...DVIEW,
 const PICK={area:i=>province(i).filter(j=>at(j,year)[1]===at(i,year)[1]),country:c=>geoms.filter(g=>g.properties.c===c).map(g=>g.i),faction:s=>{const L=shown();return geoms.filter(g=>at(g.i,year)[1]===s&&g.properties.c!==L?.country).map(g=>g.i)}};
 // The same on a detail map
 const DPICK={town:i=>[i],country:c=>shown()?.country===c?'all':null,faction:s=>{const L=shown();return L?d3.range(L.feats.length).filter(i=>heldBy(i)===s):null}};
-// how: nothing for a new step on the route, true to draw the same panel again, 'turn' for the next event of a timeline, or a step to return to
+// how: nothing for a new step on the route, true to draw the same panel again, 'turn' for the next event of a timeline, 'into' for the first one, or a step to return to
 function show(kind,id,how){
-  const s=$('sheet'),b=$('shBody'),h=$('shHead'),keep=how===true,back=how?.kind&&how,from=how?null:left===undefined?open&&here():left,held2=keep?folds():back?.folds,top=keep?b.scrollTop:back?back.top:0;
-  if(!how)record(from,kind,id);
-  const of=kind==='event'&&EV?.[id].of,via=of&&[back?.via,how&&open?.via,from?.kind==='conflict'&&from.id,from?.via,EV[id].c].find(c=>of.includes(c));
+  const s=$('sheet'),b=$('shBody'),h=$('shHead'),keep=how===true,back=how?.kind&&how,fresh=!how||how==='into',from=!fresh?null:left===undefined?open&&here():left,held2=keep?folds():back?.folds,top=keep?b.scrollTop:back?back.top:0;
+  fetchEvents();if(fresh)record(from,kind,id);
+  const of=kind==='event'&&EV?.[id].of,via=of&&[back?.via,!fresh&&open?.via,from?.kind==='conflict'&&from.id,from?.via,EV[id].c].find(c=>of.includes(c));
   open={kind,id,via};dsel=DPICK[kind]?.(id)??null;sel=dsel==='all'?null:PICK[kind]?.(id)??null;
-  const key=kind==='event'?`event ${via??''}`:kind+id,same=(keep||how==='turn')&&h.dataset.id===key;if(!same){h.innerHTML=HEAD[kind]?.(id)??'';h.dataset.id=key}
-  s.classList.toggle('headed',!!h.innerHTML);s.classList.toggle('timed',kind==='event');b.innerHTML=VIEW[kind](id);held2?.forEach(i=>{const d=b.querySelectorAll('details')[i];if(d){unfold(d);d.open=true}});
+  const cid=EV&&(kind==='event'?via:kind==='conflict'&&id),key=cid?`line ${cid}`:kind+id,same=h.dataset.id===key&&(cid?kind==='event'?line2.all.includes(EV[id]):!line2.odd:keep);if(!same){h.innerHTML=HEAD[kind]?.(id)??'';h.dataset.id=key}
+  s.classList.toggle('headed',!!h.innerHTML);s.classList.toggle('timed',!!h.querySelector('.along'));b.innerHTML=VIEW[kind](id);held2?.forEach(i=>{const d=b.querySelectorAll('details')[i];if(d){unfold(d);d.open=true}});
   const prior=pos>1?trail[pos-1]:null;$('back').hidden=!prior;s.classList.toggle('routed',!!prior);if(prior){$('back').lastElementChild.textContent=prior.name;$('back').setAttribute('aria-label',`Back to ${prior.name}`)}
-  const of1=h.querySelector('.of');if(of1)of1.hidden=prior?.kind==='conflict'&&prior.id===via; // the Back button names it already
+  const of1=h.querySelector('.of');if(of1){of1.hidden=kind==='conflict'?!!prior:prior?.kind==='conflict'&&prior.id===via; // the Back button names it already
+    if(same&&h.dataset.of!==kind){const c=conflictOf(cid);of1.innerHTML=kind==='event'?ofRow(c):'Timeline'}h.dataset.of=kind}
   s.hidden=false;if(!same&&$('reel'))draggable($('reel'),x=>{const w=$('reel');turnTo(Math.floor((w.scrollLeft+x+REEL/2)/REEL))});
   slide();b.scrollTop=top;if(!how||back)s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',kind==='year'||kind==='story');ties();later();
 }
@@ -619,10 +626,10 @@ function hide(){shut();const n=pos;pos=0;trail.length=0;if(own&&n&&!closing){clo
 addEventListener('popstate',e=>{if(closing)return closed();if(e.state?.n!=null)goTo(e.state.n)});
 mark0(0);$('back').onclick=goBack;
 $('x').onclick=hide;$('date').onclick=()=>open?.kind==='year'||open?.kind==='story'?hide():show(shown()?'story':'year');
-$('shHead').oninput=e=>{if(e.target.id!=='along')return go(+e.target.value);sliding=true;turnTo(nearest(+e.target.value))};
+$('shHead').oninput=e=>{if(e.target.id!=='along')return go(+e.target.value);sliding=true;if(line2.all.length)turnTo(nearest(+e.target.value));else go(new Date(e.target.value*864e5).getUTCFullYear())};
 $('shHead').onchange=e=>{if(e.target.id==='along'){sliding=false;along()}};
-$('shHead').addEventListener('scroll',e=>{if(e.target.id!=='reel'||open?.kind!=='event')return;const i=Math.round(e.target.scrollLeft/REEL);if(line2.all[i]&&line2.all[i].id!==open.id)turnTo(i)},true);
-$('shHead').addEventListener('keydown',e=>{const n=e.target.id==='along'&&{ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!n)return;e.preventDefault();turnTo(line2.all.findIndex(q=>q.id===open.id)+n)});
+$('shHead').addEventListener('scroll',e=>{if(e.target.id!=='reel'||!open)return;const i=Math.round(e.target.scrollLeft/REEL);if(line2.all[i]&&i!==line2.rest)turnTo(i)},true);
+$('shHead').addEventListener('keydown',e=>{const n=e.target.id==='along'&&{ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!n||!line2.all.length)return;e.preventDefault();turnTo(open.kind==='event'||n<0?line2.rest+n:line2.rest)});
 $('shHead').onclick=$('shBody').onclick=e=>{if(e.target.closest('[data-r]'))return turnTo(+e.target.closest('[data-r]').dataset.r);const b=e.target.closest('button[data-k],button[data-s],button[data-c],button[data-z],button.row');if(!b)return;if(b.dataset.s)return openFaction(b.dataset.s);if(b.dataset.z)return goDetail(b.dataset.z);if(b.dataset.m==='event')return openEvent(+b.dataset.i);if(b.dataset.m){leave();const L=shown(),i=+b.dataset.i,s=L.snapshots[snap(L)];fly(s.deployments[i].at,Math.max(T.k,2.5*W/L.W));return show(b.dataset.m,i)}
   if(b.dataset.n){const d=DET[shown().k],i=+b.dataset.n;return go(yr(d.stops[i][0]),false,{id:d.id,i})}
   if(b.dataset.k){choose(b.dataset.k==='town'?'area':b.dataset.k,town!=null&&shown()?{town}:{i:spot});$('shBody').querySelector('[data-k][aria-pressed=true]')?.focus()}else if(b.dataset.c){openConflict(b.dataset.c)}else if(b.dataset.y)go(+b.dataset.y)};
