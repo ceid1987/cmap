@@ -45,7 +45,7 @@ test('Not now is remembered',async()=>{
 test('iPhone: tapping the prompt opens the steps for that browser, and there is none once installed',async()=>{
   const now=IPHONE.replace('Version/18.0','Version/26.1'),inApp=IPHONE.replace(/ Version.*/,' Mobile/15E148');
   for(const[userAgent,tap,first,count]of[[IPHONE,'#inGo','Tap the Share button',3],[now,'#inP','Tap the three dots',3],[inApp,'#inT','Open this page in Safari',4]]){
-    const{context,page}=await open({userAgent,hasTouch:true,isMobile:true,viewport:{width:320,height:568}});assert.ok((await page.locator('#install').boundingBox()).height<110);await page.tap(tap);assert.ok(await page.isVisible('#how'));
+    const{context,page}=await open({userAgent,hasTouch:true,isMobile:true,viewport:{width:320,height:568}});assert.ok((await page.locator('#inP').boundingBox()).width>50,'the text has room');await page.tap(tap);assert.ok(await page.isVisible('#how'));
     const li=await page.locator('#how li').allTextContents();assert.equal(li.length,count);assert.ok(li[0].startsWith(first),li[0]);assert.match(li.at(-2),/Add to Home Screen/);
     const r=await page.locator('#how').boundingBox();assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=320&&r.y+r.height<=568,JSON.stringify(r));
     await page.tap('#howGo');assert.ok(await page.isHidden('#how'));assert.ok(await page.isVisible('#install'));
