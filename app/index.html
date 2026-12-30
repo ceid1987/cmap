@@ -20,12 +20,14 @@
 <h1 class="sr">Conflicts in the Middle East and North Africa, year by year</h1>
 <canvas id="cv" aria-hidden="true"></canvas>
 <svg id="svg" role="group" aria-label="Map"></svg>
+<button id="home" class="ib" aria-label="Back to today"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.3-5.4M19.5 3.5v4h-4"/></svg></span></button>
+<div id="watch" hidden><button id="watchGo" aria-label="Show details"><span>Watching: <b></b></span></button><button id="watchX" class="ib" aria-label="Stop watching"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></div>
 <div id="shade" aria-hidden="true"></div>
 <button id="info" class="ib" aria-label="Show legend" aria-expanded="false" aria-controls="legend"><span><svg viewBox="0 0 25 25" aria-hidden="true"><circle cx="12.5" cy="7" r="1.6"/><rect x="11.2" y="10.6" width="2.6" height="8" rx="1.3"/></svg></span></button>
 <div id="legend" hidden></div>
 <section id="update" class="note" aria-labelledby="upT" hidden><img src="pwa/icon.svg" alt="" width="40" height="40"><div role="status"><b id="upT">New version ready</b><p>Refresh to see it</p></div><button id="upGo" class="go">Refresh</button></section>
 <section id="install" class="note" aria-labelledby="inT" hidden><img src="pwa/icon.svg" alt="" width="40" height="40"><div><b id="inT">Install the app</b><p id="inP">Full screen, works offline</p></div><button id="inGo" class="go">Install</button><button id="inX" class="ib" aria-label="Not now"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button></section>
-<section id="sheet" role="dialog" aria-labelledby="shT" tabindex="-1" hidden><button id="x" class="ib" aria-label="Close"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></span></button><button id="back" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span></span></button><div id="shHead"></div><div id="shBody"></div></section>
+<section id="sheet" class="panel" role="dialog" aria-labelledby="shT" tabindex="-1" hidden><i id="grab" aria-hidden="true"></i><button id="x" class="ib" aria-label="Hide details"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></button><button id="back" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg><span></span></button><div id="shHead" class="phead"></div><div id="shClip" class="pclip"><div id="shBody" class="pbody"></div></div></section>
 <nav id="bar" aria-label="Timeline">
 <button id="date" aria-expanded="false" aria-label="About this year"><small><span id="what">Loading map…</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></small><b id="when" aria-live="polite"></b></button>
 <button id="prev" class="ib" aria-label="Previous year"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span></button>

@@ -1,5 +1,5 @@
-/* Install and update prompts. They sit at the top, clear of the timeline and the legend button */
-.note{position:fixed;top:calc(8px + var(--st));left:8px;right:52px;display:flex;align-items:center;gap:10px;padding:8px 2px 8px 10px;background:#141416;border:1px solid #3c3c40;border-radius:14px;box-shadow:0 8px 28px #000a;font-size:13px;line-height:1.35}
+/* Install and update prompts. They sit at the top, clear of the timeline and the buttons in the corners */
+.note{position:fixed;top:calc(8px + var(--st));left:52px;right:52px;display:flex;align-items:center;gap:10px;padding:8px 2px 8px 10px;background:#141416;border:1px solid #3c3c40;border-radius:14px;box-shadow:0 8px 28px #000a;font-size:13px;line-height:1.35}
 .note[hidden]{display:none}
 .note img{flex:none;border-radius:9px}
 .note div{flex:1}
@@ -16,8 +16,8 @@
 body:has(#info[aria-expanded=true]) .note{display:none}
 @media(min-width:760px){.note{left:50%;right:auto;width:400px;transform:translateX(-50%)}}
 @media(min-width:760px) and (max-width:1199px){body:has(#sheet:not([hidden])) .note{display:none}}
-/* The first-visit hint moves below the prompt */
-@media(max-width:1199px){body:has(.note:not([hidden])) #hint{top:calc(86px + var(--st))}}
+/* The name of the conflict in focus moves below the prompt */
+body:has(.note:not([hidden])) #watch{top:calc(86px + var(--st))}
 @media(prefers-reduced-motion:no-preference){.note{animation:install-in .4s cubic-bezier(.2,.75,.25,1)}@keyframes install-in{from{opacity:0;translate:0 -16px}}}
 .refresh{width:100%;margin-top:4px;border:1px solid #3c3c40;border-radius:12px;font-weight:600}
 .refresh:disabled{color:var(--dim)}
