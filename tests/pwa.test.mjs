@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+import {returning} from './visitor.mjs';
 
 const dist=new URL('../dist/',import.meta.url),types={html:'text/html',json:'application/json',webmanifest:'application/manifest+json',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',woff2:'font/woff2'};
 const IPHONE='Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
@@ -11,7 +12,7 @@ let server,browser,base,release='';
 before(async()=>{
   server=http.createServer(async(q,r)=>{try{const p=q.url.split('?')[0];if(!p.startsWith('/cmap/'))throw 0;const f=p.slice(6)||'index.html',b=f==='sw.js'?(await readFile(new URL(f,dist),'utf8')).replace("CACHE=PREFIX+'",m=>m+release):await readFile(new URL(f,dist));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
   await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/cmap/`;
-  browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
+  browser=returning(await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]}));
 });
 after(async()=>{await browser?.close();server?.closeAllConnections();server?.close()});
 

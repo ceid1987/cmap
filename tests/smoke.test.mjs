@@ -4,13 +4,14 @@ import assert from 'node:assert/strict';
 import http from 'node:http';
 import {readFile} from 'node:fs/promises';
 import {chromium} from 'playwright';
+import {returning} from './visitor.mjs';
 
 const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml'};
 let server,browser,base;
 before(async()=>{
   server=http.createServer(async(q,r)=>{try{const f=q.url.split('?')[0].slice(1)||'index.html';const b=await readFile(new URL('app/'+f,root));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
   await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/`;
-  browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
+  browser=returning(await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]}));
 });
 after(async()=>{await browser?.close();server?.close()});
 
@@ -84,7 +85,7 @@ test('every symbol named in the data is in the icon kit, and the map draws them'
   const kit=JSON.parse(await readFile(new URL('app/kit/kit.json',root)));
   for(const s of C.snapshots){for(const x of[...s.battles,...s.deployments])assert.ok(x.type in kit.icons,`${x.name}: ${x.type}`);for(const m of s.movements)assert.ok(m.type in kit.movements,`${m.name}: ${m.type}`)}
   await Promise.all(C.snapshots.map(async s=>{
-    const{page,errors}=await detail(s);await page.click('#info');
+    const{page,errors}=await detail(s);await page.click('#info');await page.click('#teachKey');
     const drawn=await page.evaluate(()=>[...document.querySelectorAll('#legend use')].map(u=>u.getAttribute('href').slice(1)));
     for(const t of new Set([...s.battles,...s.deployments].map(x=>x.type)))assert.ok(drawn.includes('ic-'+t),`${s.label}: ${t} missing from the legend`);
     assert.deepEqual(await page.evaluate(()=>[...document.querySelectorAll('use')].map(u=>u.getAttribute('href')).filter(h=>!document.querySelector(h))),[]);

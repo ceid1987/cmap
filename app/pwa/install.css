@@ -12,7 +12,7 @@
 /* One at a time: an update matters more */
 #update{padding-right:10px}
 #update:not([hidden])~#install{display:none}
-/* Give way to the legend, and to the side panel where the two would overlap */
+/* Give way to the controls and the legend, and to the side panel where the two would overlap */
 body:has(#info[aria-expanded=true]) .note{display:none}
 @media(min-width:760px){.note{left:50%;right:auto;width:400px;transform:translateX(-50%)}}
 @media(min-width:760px) and (max-width:1199px){body:has(#sheet:not([hidden])) .note{display:none}}

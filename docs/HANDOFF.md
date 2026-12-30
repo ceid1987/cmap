@@ -15,7 +15,7 @@ Built in a Claude chat on 29 December 2026. Live copy (private to Carl): https:/
 
 **Layout**
 - The map fills the screen. At the bottom: previous button, slider with the date directly above it, next button.
-- Top right: only one small i button. It turns into a minus and opens a transparent legend with a dark corner vignette. The legend lists only what is on the map at that date, and animates.
+- Top right: a small ? button that starts the tour of the controls again, as on a first visit. From there a link opens a transparent legend with a dark corner vignette. The legend lists only what is on the map at that date, and animates.
 - Details open by tapping the map: bottom sheet on phones, side panel on desktop. An open panel follows the date when it changes.
 
 **Animation**

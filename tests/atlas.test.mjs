@@ -7,6 +7,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {mkdtemp,readFile,readdir,rm} from 'node:fs/promises';
 import {chromium} from 'playwright';
+import {returning} from './visitor.mjs';
 
 const root=new URL('../',import.meta.url),types={html:'text/html',json:'application/json',js:'text/javascript',css:'text/css',svg:'image/svg+xml',webp:'image/webp'};
 let server,browser,base,A,tmp;
@@ -15,7 +16,7 @@ before(async()=>{
   execFileSync(process.execPath,[new URL('scripts/build-atlas.mjs',root).pathname,'--out='+file]);const atlas=await readFile(file);A=JSON.parse(atlas);
   server=http.createServer(async(q,r)=>{try{const f=q.url.split('?')[0].slice(1)||'index.html',b=f==='data/mena/atlas.json'?atlas:await readFile(new URL('app/'+f,root));r.setHeader('content-type',types[f.split('.').pop()]??'text/plain');r.end(b)}catch{r.statusCode=404;r.end()}}).listen(0);
   await new Promise(r=>server.once('listening',r));base=`http://localhost:${server.address().port}/`;
-  browser=await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]});
+  browser=returning(await chromium.launch({executablePath:process.env.CHROME||undefined,args:process.env.CHROME?['--no-sandbox']:[]}));
 });
 after(async()=>{await browser?.close();server?.close();await rm(tmp,{recursive:true,force:true})});
 const open=async(hash='',size={width:390,height:844})=>{const page=await browser.newPage({viewport:size}),errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>r.status()>=400&&errors.push(r.url()));await page.goto(base+hash);await page.waitForSelector('html[data-ready]');return{page,errors}};

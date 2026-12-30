@@ -36,10 +36,7 @@ button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:
 #watch::before{content:"";position:absolute;z-index:-1;inset:-20px -60px -26px;background:radial-gradient(ellipse 60% 62% at 50% 38%,#0a0a0bd9,#0a0a0b80 60%,#0a0a0b00);pointer-events:none}
 #watchGo{padding:4px 2px 4px 10px;font-size:14px;line-height:1.3;color:#dededb;text-align:center;text-wrap:balance;text-shadow:0 0 3px #000,0 1px 5px #000}#watchGo b{color:#fff;font-weight:700}#watchX{--d:24px}#watchX .ic{width:12px;height:12px}
 .sy .s{transition:opacity .25s}.sy .other{opacity:.3}
-#info svg{display:block;width:25px;height:25px;fill:currentColor}
-#info circle,#info rect{transform-box:fill-box;transform-origin:center;transition:transform .4s cubic-bezier(.4,1.4,.5,1),opacity .2s}
-#info[aria-expanded=true] rect{transform:translateY(-2.1px) rotate(90deg) scaleY(1.4)}
-#info[aria-expanded=true] circle{transform:translateY(5.5px) scale(0);opacity:0}
+#info .ic{width:17px;height:17px}#info .end,#info[aria-expanded=true] .ask{display:none}#info[aria-expanded=true] .end{display:inline}
 #info[aria-expanded=true]>span{background:#ececea;border-color:#ececea;color:#111}
 #shade{position:fixed;right:0;top:0;width:min(430px,92vw);height:min(620px,80vh);pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(ellipse 100% 100% at 100% 0,#0a0a0bf0 0,#0a0a0be0 35%,#0a0a0ba6 58%,#0a0a0b4d 79%,#0a0a0b00 100%)}
 #shade.on{opacity:1}
@@ -148,3 +145,27 @@ summary::-webkit-details-marker{display:none}summary .ic{color:#85858a;transitio
 #reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on,#reel.idle button{opacity:1}#reel .on svg{transform:scale(1.22)}
 .along{margin-top:0}.along svg{top:9px;height:26px}.along .base{fill:#ffffff38}.along output{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.along span{flex:none}
 @media(max-width:759px){.timed{height:46%;max-height:none}}
+/* The controls, one at a time, next to a place on the map where the gesture is played */
+#teach{position:fixed;z-index:2;width:min(300px,calc(100% - 24px));padding:14px 16px 8px;border-radius:18px;background:linear-gradient(160deg,#2c2c30d9,#141416e6);border:1px solid #ffffff3d;box-shadow:var(--shine),0 10px 34px #000b;-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);transition:left .35s cubic-bezier(.2,.8,.25,1),top .35s cubic-bezier(.2,.8,.25,1);animation:pop .3s cubic-bezier(.2,.8,.25,1)}
+#teach[hidden],#touch[hidden]{display:none}#teach:focus{outline:none}@keyframes pop{from{opacity:0;transform:scale(.94)}}
+#teach::before{content:"";position:absolute;left:var(--ax,50%);top:-7px;width:12px;height:12px;margin-left:-6px;background:#2c2c30;border:solid #ffffff3d;border-width:1px 0 0 1px;transform:rotate(45deg)}
+#teach.above::before{top:auto;bottom:-7px;background:#17171a;border-width:0 1px 1px 0}#teach.loose::before{display:none}
+#teach h2{font-size:18px;line-height:1.3;font-weight:700;letter-spacing:-.01em}#teach p{font-size:15px;line-height:1.4;margin-top:2px}#teach .dim{font-size:13.5px;color:var(--dim)}
+#teach.well h2::after{content:"";display:inline-block;width:12px;height:6px;margin:0 0 5px 9px;border:solid var(--ally);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+#teachKey{margin-top:6px;font-size:13.5px;min-height:32px;color:#dededb}#teachKey[hidden]{display:none}
+#teach .foot{display:flex;align-items:center;justify-content:space-between;margin-top:6px}#teachX{padding:0 10px 0 0;text-align:left;color:var(--dim)}#teachGo{padding:0;text-align:right;font-weight:650}
+#teachN{display:flex;gap:5px}#teachN i{width:5px;height:5px;border-radius:50%;background:#ffffff4d}#teachN .on{background:#fff}
+#touch{position:fixed;z-index:1;width:0;height:0;pointer-events:none}
+#touch i,#touch::before,#touch::after{content:"";position:absolute;width:30px;height:30px;left:-15px;top:-15px;border-radius:50%}
+#touch i{background:#fffc;box-shadow:0 0 0 1.5px #0008,0 2px 10px #000a}#touch::before,#touch::after{border:2px solid #fff;opacity:0}
+#touch.area i{animation:tap 1.9s infinite}#touch.area::before{animation:wave 1.9s infinite}
+#touch.country i{animation:tap2 1.9s infinite}#touch.country::before{animation:wave 1.9s infinite}#touch.country::after{animation:wave 1.9s .3s infinite}
+#touch.faction i{animation:hold 2.6s infinite}#touch.faction::before{animation:fill 2.6s infinite}
+@keyframes tap{0%,30%,100%{transform:none}10%{transform:scale(.72)}}@keyframes tap2{0%,16%,32%,100%{transform:none}8%,24%{transform:scale(.72)}}
+@keyframes wave{0%,8%{opacity:0;transform:scale(.8)}12%{opacity:.9}45%,100%{opacity:0;transform:scale(2.3)}}
+@keyframes hold{0%,85%,100%{transform:none}14%,70%{transform:scale(.72)}}@keyframes fill{0%,14%{opacity:0;transform:scale(.8)}22%{opacity:.9}66%{opacity:.9;transform:scale(1.9)}80%,100%{opacity:0;transform:scale(2.3)}}
+#touch.swipe i{animation:swipe 2.4s ease-in-out infinite}@keyframes swipe{0%,8%{transform:translateX(34px);opacity:0}18%{transform:translateX(34px);opacity:1}70%{transform:translateX(-34px);opacity:1}82%,100%{transform:translateX(-34px);opacity:0}}
+#touch.wheel i{animation:wheel 1.8s ease-in-out infinite}@keyframes wheel{0%,100%{transform:translateY(12px)}50%{transform:translateY(-12px)}}
+#touch.pinch i{display:none}#touch.pinch::before,#touch.pinch::after{border:0;background:#fffc;box-shadow:0 0 0 1.5px #0008,0 2px 10px #000a;opacity:1;animation:pinch 2.2s ease-in-out infinite}#touch.pinch::after{--d:-1}
+@keyframes pinch{0%,10%{transform:translate(calc(var(--d,1)*16px),calc(var(--d,1)*-16px));opacity:0}22%{opacity:1}70%{transform:translate(calc(var(--d,1)*38px),calc(var(--d,1)*-38px));opacity:1}85%,100%{transform:translate(calc(var(--d,1)*38px),calc(var(--d,1)*-38px));opacity:0}}
+@media(prefers-reduced-motion:reduce){#touch.pinch::before,#touch.pinch::after{transform:translate(calc(var(--d,1)*24px),calc(var(--d,1)*-24px))}}

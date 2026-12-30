@@ -14,6 +14,7 @@ catch{$('what').textContent='The map did not load. Tap to try again.';$('date').
 const [Y0,Y1]=A.years,S=A.states,geoms=topo.objects.cells.geometries,feats=topojson.feature(topo,topo.objects.cells).features;
 geoms.forEach((g,i)=>{g.i=i});
 let year=Math.max(Y0,Math.min(Y1,+location.hash.slice(1)||Y1)),W=0,H=0,DP=1,T=d3.zoomIdentity,base=null,proj,path,sel=null,spot=null,open=null,fade=null;
+let lesson=null; // the gesture being shown, see teach()
 let sub=null,dsel=null,town=null; // sub: {id, i}, a date inside the year on a detail map. dsel and town: like sel and spot, on a detail map
 
 // ---- Facts by year
@@ -127,7 +128,7 @@ const foc=()=>{const k=near.findIndex(n=>n.on);return k<0?null:loaded.get(DET[k]
 const snap=(L=foc())=>L?snapOf(DET[L.k],moment()):-1;
 const shown=()=>{const L=foc();return L&&snap(L)>=0?L:null};
 let was='';
-function zoomed(force){near=levels2();const L=foc(),key=L?L.id:'';if(key!==was||force){was=key;if(!L&&open&&DOWN.has(open.kind))hide();if(!L&&sub)sub=null;head();legend()}symbols();later()}
+function zoomed(force){near=levels2();const L=foc(),key=L?L.id:'';if(key!==was||force){was=key;if(!L&&open&&DOWN.has(open.kind))hide();if(!L&&sub)sub=null;head();legend();if(lesson?.n<3){lesson.o=null;queueMicrotask(()=>{if(lesson?.n<3)teach(lesson.n)})}}if(lesson&&T.k>lesson.k*1.25)did('zoom');symbols();later()}
 
 // ---- Drawing
 const cv=$('cv'),cx=cv.getContext('2d'),svg=d3.select('#svg'),FRONT=svg.append('g').attr('class','fr'),ARR=svg.append('g').attr('class','ar'),LAB=svg.append('g').attr('class','lab'),SYM=svg.append('g').attr('class','sy'),HERE=svg.append('g').attr('class','here').attr('display','none').html('<circle r="22"/><path d="M-29 0h7M22 0h7M0-29v7M0 22v7"/>'),TIES=svg.append('g').attr('class','ties');
@@ -330,6 +331,7 @@ function clearArea(){const s=$('sheet'),b=[30,30,W-30,H-150];if(s.hidden)return 
 const seat=s=>S[s].seat,within=([x,y],b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
 const image=(s,y)=>{const l=S[s].flags;return l?.length?flagOf(s,y)??l[0][0]:null};
 function ties(){
+  beside();
   // The open event, wherever the map is
   const ev=open?.kind==='event'&&EV?.[open.id];HERE.attr('display',ev?null:'none');if(ev)HERE.attr('transform',`translate(${T.apply(proj(ev.at))})`);
   const s=open?.kind==='faction'&&seat(open.id)?open.id:null;svg.classed('linked',!!s);
@@ -378,6 +380,7 @@ const cellAt=e=>{const b=svg.node().getBoundingClientRect(),p=proj.invert(T.inve
 const WAIT=420,TWICE=800,HOLD=450;let tap=null,press=0,held=false,fingers=new Set();
 const still=()=>{clearTimeout(press);press=0},again=e=>tap?.last&&e.timeStamp-tap.last.at<TWICE&&Math.hypot(e.clientX-tap.last.x,e.clientY-tap.last.y)<40;
 function choose(kind,o){
+  if(lesson){if(lesson.n<3)tried(kind,o);else{sel=dsel=null;later()}return}
   leave();
   if(o.town!=null){town=o.town;spot=null;const L=shown(),s=heldBy(town);if(kind==='faction'&&!S[s].group)return openFaction(s);return kind==='country'?show('country',L.country):show('town',town)}
   const i=o.i;spot=i;town=null;const s=at(i,year)[1];if(kind==='faction'&&S[s].group)kind='area';if(kind==='faction'){openFaction(s);return}show(kind,kind==='area'?i:kind==='country'?geoms[i].properties.c:s)}
@@ -387,7 +390,7 @@ svg.on('pointerdown.pick',e=>{fingers.add(e.pointerId);still();held=false;if(e.b
  .on('pointermove.pick',e=>{if(press&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>9)still()}).on('contextmenu.pick',e=>e.preventDefault())
  .on('click.pick',e=>{still();
   const i=cellAt(e),twice=again(e);clearTimeout(tap?.t);
-  if(!i){tap=null;return fold()}
+  if(!i){tap=null;return lesson?null:fold()}
   if(twice){tap=null;return choose('country',i)}
   if(i.town!=null){dsel=[i.town];sel=null}else{sel=[i.i];dsel=null}later();tap={...tap,last:{at:e.timeStamp,x:e.clientX,y:e.clientY},t:setTimeout(()=>{choose('area',i);const s=$('sheet').style;s.pointerEvents='none';setTimeout(()=>{s.pointerEvents=''},TWICE-WAIT)},WAIT)}});
 // Letting go after a hold is not a tap, whatever has appeared under the finger by then
@@ -426,7 +429,7 @@ function draggable(el,click,rest=()=>{}){let grab=null;const drop=()=>{grab=null
 draggable(ruler,x=>go(year+Math.round(x/STEP)),()=>line());
 const KEYS={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};
 addEventListener('keydown',e=>{
-  if(e.key==='Escape')return tucked?hide():fold();if(e.target.matches?.('input')||e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='Escape')return lesson?endLesson():tucked?hide():fold();if(e.target.matches?.('input')||e.metaKey||e.ctrlKey||e.altKey)return;
   if(e.key in KEYS&&(e.target===ruler||/^Arrow(Left|Right)$/.test(e.key))){e.preventDefault();Math.abs(KEYS[e.key])===1?step(KEYS[e.key]):go(year+KEYS[e.key])}
   else if(e.target===ruler&&(e.key==='Home'||e.key==='End')){e.preventDefault();go(e.key==='Home'?Y0:Y1)}
   else if(e.key==='+'||e.key==='=')svg.transition().duration(200).call(zoom.scaleBy,1.6);else if(e.key==='-')svg.transition().duration(200).call(zoom.scaleBy,.625)});
@@ -441,7 +444,7 @@ function go(y,scrolling,to=null){
   fade=calm.matches||fast||document.hidden||!base?null:change(from,moment());
   if(!scrolling)line();head();symbols();later();legend();
   if(open&&DOWN.has(open.kind)&&!(shown()&&(open.kind==='town'||open.kind==='story')))hide();else if(open?.kind==='conflict')slide();else if(open)show(open.kind,open.id,true);
-  address();
+  address();did('time');
 }
 function address(){clearTimeout(hashT);hashT=setTimeout(()=>history.replaceState(history.state,'','#'+(sub?slug(DET.find(d=>d.id===sub.id).stops[sub.i][1]):year)),200)}
 // Zooms in on a detail map, at a date it covers
@@ -608,7 +611,7 @@ const PICK={area:i=>province(i).filter(j=>at(j,year)[1]===at(i,year)[1]),country
 const DPICK={town:i=>[i],country:c=>shown()?.country===c?'all':null,faction:s=>{const L=shown();return L?d3.range(L.feats.length).filter(i=>heldBy(i)===s):null}};
 // how: nothing for a new step on the route, true to draw the same panel again, 'turn' for the next event of a timeline, 'into' for the first one, or a step to return to
 function show(kind,id,how){
-  const s=$('sheet'),b=$('shBody'),h=$('shHead'),keep=how===true,back=how?.kind&&how,fresh=!how||how==='into'||how==='rise',from=!fresh?null:left===undefined?open&&here():left,held2=keep?folds():back?.folds,held=document.activeElement?.id==='along',top=keep||held&&how==='turn'?b.scrollTop:back?back.top:0;
+  const s=$('sheet'),b=$('shBody'),h=$('shHead'),quiet0=!!how?.quiet,keep=how===true,back=how?.kind&&how,fresh=!how||how==='into'||how==='rise',from=!fresh?null:left===undefined?open&&here():left,held2=keep?folds():back?.folds,held=document.activeElement?.id==='along',top=keep||held&&how==='turn'?b.scrollTop:back?back.top:0;
   const same=from?.kind===kind&&from.id===id,dir=s.hidden||keep||how==='turn'||same?0:back?back.dir:from?1:0,was=dir&&ghost('bare'),closed0=s.hidden;
   if(!keep&&how!=='turn'&&how!=='into'&&!back?.quiet)tucked=false;
   fetchEvents();if(fresh)record(from,kind,id);
@@ -619,7 +622,7 @@ function show(kind,id,how){
   s.classList.toggle('headed',!!h.innerHTML);b.innerHTML=VIEW[kind](id);s.classList.toggle('timed',lined());held2?.forEach(i=>{const d=b.querySelectorAll('details')[i];if(d){unfold(d);d.open=true}});
   const prior=pos>1?trail[pos-1]:null;$('back').hidden=!prior;s.classList.toggle('routed',!!prior);if(prior){$('back').lastElementChild.textContent=prior.name;$('back').setAttribute('aria-label',`Back to ${prior.name}`)}
   s.hidden=tucked;slide();head();b.scrollTop=tuckTop=top;if(!tucked)if(!how||back||how==='rise')s.focus({preventScroll:true});else if(held)$('along')?.focus({preventScroll:true});ties();later();
-  if(was)sweep(was,dir);else if(closed0&&!tucked&&how!=='rise')up();
+  if(was)sweep(was,dir);else if(closed0&&!tucked&&how!=='rise')up();if(lesson&&!keep)opened(kind,quiet0);
 }
 const list=ms=>show('list',ms),folds=()=>[...$('shBody').querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]);
 function shut(){const g=ghost(),list=open&&LIST.has(open.kind);$('sheet').hidden=true;tucked=false;open=sel=dsel=null;clearTimeout(settle);head();ties();later();drop(g,list)}
@@ -641,7 +644,7 @@ function drop(g,list){if(!g)return;const o={duration:list?360:260,easing:list?EA
   if(list&&h&&$('what').offsetWidth){const f=between(h,$('what').getBoundingClientRect());h.style.transformOrigin=f.transformOrigin;h.animate([{},{transform:f.transform,color:'#c4c4c1'}],o);$('what').animate([{opacity:0},{opacity:0,offset:.85},{opacity:1}],{duration:380});g.animate({opacity:[1,0]},{...o,pseudoElement:'::before'});gone(g,g.querySelector('.pbody').animate([{},{transform:under(),opacity:0}],o))}
   else gone(g,g.animate([{},W<760?{transform:'translateY(100%)',opacity:0}:{transform:'translateX(-110%)',opacity:0}],o))}
 // Hides the panel of a conflict or an event and keeps the conflict in focus, with its events in the bar
-function tuck(){tuckTop=$('shBody').scrollTop;const g=ghost();$('sheet').hidden=tucked=true;head();ties();later();drop(g)}
+function tuck(){tuckTop=$('shBody').scrollTop;const g=ghost();$('sheet').hidden=tucked=true;head();ties();later();drop(g);if(lesson?.n>=5)teach(TOUR.findIndex(q=>q.id==='watch'))}
 function reveal(){tucked=false;$('sheet').hidden=false;$('shBody').scrollTop=tuckTop;head();ties();later();up();$('sheet').focus({preventScroll:true})}
 // The arrow of a panel, and pulling it down. From a panel opened along the way it returns to the conflict in focus, else it closes
 let folding=false;
@@ -675,9 +678,9 @@ addEventListener('popstate',e=>{if(closing)return closed();if(e.state?.n!=null)g
 mark0(0);$('back').onclick=goBack;
 $('x').onclick=fold;
 $('date').onclick=()=>{if(tucked)return reveal();if(watched()||open&&LIST.has(open.kind))return fold();const r=$('what').getBoundingClientRect(),first=$('sheet').hidden;show(shown()?'story':'year',undefined,first?'rise':undefined);if(first)rise(r)};
-$('watchGo').onclick=reveal;$('watchX').onclick=hide;
+$('watchGo').onclick=()=>{reveal();did('watch')};$('watchX').onclick=()=>{hide();did('watch')};
 // Back to today: nothing open, nothing in focus, the whole map
-$('home').onclick=()=>{hide();spot=town=null;go(Y1);moveTo(d3.zoomIdentity,700)};
+$('home').onclick=()=>{if(lesson)endLesson();hide();spot=town=null;go(Y1);moveTo(d3.zoomIdentity,700)};
 $('shHead').oninput=e=>go(+e.target.value);
 // While the timeline of a panel is dragged only the bar follows. The event opens on release, because its panel takes the place of this one
 $('shBody').oninput=e=>{if(e.target.id!=='along')return;if(!line2.all.length)return go(new Date(e.target.value*864e5).getUTCFullYear());const i=line2.rest=nearest(+e.target.value);e.target.nextElementSibling.children[1].textContent=line2.all[i].name;atReel(i)};
@@ -706,7 +709,67 @@ function legend(){
   const types=[...new Set(active(year).map(c=>c.type))];
   l.innerHTML=[...m].sort((a,b)=>a[0].localeCompare(b[0])).map(([,[r,c]])=>`<div>${keeps(r,c)?`${esc(A.countries[c])}, ${r[2]==='contested'?'partly ':''}held by `:''}${r[1]==='none'?'Contested':esc(S[r[1]].name)+(keeps(r,c)?'':r[2]==='contested'?', contested':r[2]==='protectorate'?', protectorate':'')}${swatch(r,keeps(r,c)?c:'')}</div>`).join('')+(types.length?'<hr>'+types.map(t=>`<div>${words(t)}${icon(t,[PALE],24)}</div>`).join(''):'');
 }
-$('info').onclick=()=>{leg=!leg;$('info').setAttribute('aria-expanded',leg);$('info').setAttribute('aria-label',leg?'Hide legend':'Show legend');legend()};
+const setLeg=on=>{leg=on;corner();legend()};
+
+// ---- The controls: a tour for a first-time visitor, and again with the button in the corner. The gestures are played on a place on the
+// map, which shows what they select, the rest on the button or strip it is about. Doing it oneself leads to the next step
+const SEEN='conflict-atlas:controls-seen',fine=matchMedia('(hover:hover) and (pointer:fine)'),tapped=()=>fine.matches?'Click':'Tap';let nextT,watchT;
+const TOUR=[
+  {id:'area',title:tapped,text:()=>`Select a ${lesson?.o?.town!=null?'town':'region'}`},
+  {id:'country',title:()=>`Double ${tapped().toLowerCase()}`,text:()=>'Select the whole country'},
+  {id:'faction',title:()=>'Press and hold',text:()=>'Select all land with the same holder'},
+  {id:'zoom',move:()=>fine.matches?'wheel':'pinch',title:()=>fine.matches?'Scroll to zoom':'Pinch to zoom',text:()=>'Battles, towns and roads appear as you get closer'},
+  {id:'time',move:()=>'swipe',el:'#track',title:()=>'Slide through time',text:()=>'Drag the years left or right, or use the arrows',ready(){if(open)hide()}},
+  {id:'conflicts',el:'#date .ic',title:()=>'Ongoing conflicts',text:()=>`${tapped()} the words above the year for the list`,go:()=>$('date').click(),ready(){if(open)hide();if(!active(year).length)go(Y1);if(foc())svg.interrupt().call(zoom.transform,d3.zoomIdentity)}},
+  {id:'choose',el:'#shBody button.row[data-c]',title:()=>'Choose a conflict',text:()=>'See what it was about, who fought and what changed',go(){document.querySelector(this.el)?.click()}},
+  {id:'events',move:()=>'swipe',el:'#track',title:()=>'Slide through its events',text:()=>'The years make way for the battles of this conflict, in order of date'},
+  {id:'hide',el:'#x',title:()=>'Hide the details',text:()=>fine.matches?'Click the arrow to see more of the map':'Tap the arrow or pull the panel down to see the map',go:()=>fold()},
+  {id:'watch',el:'#watchGo',title:()=>'Keep watching',text:()=>`The timeline stays on this conflict while you look around. ${tapped()} its name to bring the details back`},
+  {id:'today',el:'#home',title:()=>'Back to today',text:()=>`Returns to ${Y1} and the whole map`,go:()=>$('home').click()}];
+const seen=()=>{try{return!!localStorage.getItem(SEEN)}catch{return false}};
+function corner(){const on=leg||!!lesson;$('info').setAttribute('aria-expanded',on);$('info').setAttribute('aria-label',leg?'Hide the legend':lesson?'Hide the controls':'Show the controls')}
+// What a gesture selects at a place, and what it is called
+function select(kind,o){const L=shown(),t=o.town!=null&&L,s=t?heldBy(o.town):at(o.i,year)[1],c=t?L.country:geoms[o.i].properties.c;if(kind==='faction'&&S[s].group)kind='area';
+  dsel=t?kind==='area'?[o.town]:DPICK[kind](kind==='country'?c:s):null;sel=t&&kind!=='faction'?null:PICK[kind](kind==='area'?o.i:kind==='country'?c:s);later();
+  return kind==='area'?t?L.feats[o.town].properties.n:regionName(o.i):kind==='country'?A.countries[c]:S[s].name}
+// A place in view that shows the three apart: large, and where the land of the holder is not the same as the country
+function example(){const L=shown(),x0=W<760?46:80,inside=p=>p[0]>x0&&p[0]<W-x0&&p[1]>90&&p[1]<H-190,km={},add=(k,v)=>{km[k]=(km[k]??0)+v};
+  for(const g of geoms){const s=at(g.i,year)[1],c=g.properties.c,v=areaOf(g.i);add(c,v);add('/'+s,v);add(c+'/'+s,v)}
+  const apart=i=>{const s=at(i,year)[1],c=geoms[i].properties.c;return(km[c]+km['/'+s]-2*km[c+'/'+s])/km[c]>.15?isOwn(at(i,year),c)?2:3:1};
+  const good=(l,xy,s,size)=>l.filter(i=>inside(T.apply(xy[i]))&&!S[s(i)].group).map(i=>[i,size(i)]).sort((a,b)=>b[1]-a[1]).map(q=>q[0]);
+  if(L){const i=good(d3.range(L.feats.length),L.xy,heldBy,i=>{const b=L.box2[i];return b[1][0]-b[0][0]}).find(i=>d3.geoContains(L.feats[i],proj.invert(L.xy[i])));if(i!=null)return{town:i,xy:proj.invert(L.xy[i])}}
+  const i=good(d3.range(geoms.length),M0.xy,i=>at(i,year)[1],i=>areaOf(i)*10**apart(i)).find(i=>d3.geoContains(feats[i],proj.invert(M0.xy[i])));return i==null?null:{i,xy:proj.invert(M0.xy[i])}}
+function teach(n=0,again=lesson?.again){clearTimeout(nextT);const q=TOUR[n];if(!q)return endLesson();
+  const first=!lesson;if(first){if(open&&!tucked)fold();if(leg)setLeg(false);fetchEvents()}
+  let o=null;lesson={n,o:lesson?.o,again,k:T.k};q.ready?.();if(!lesson)return;
+  if(n<4){o=lesson.o??example();if(!o){svg.interrupt().call(zoom.transform,d3.zoomIdentity);o=example()}}else if(!open)sel=dsel=null;
+  lesson={n,o,again,k:T.k};if(n===3)sel=dsel=null;const name=n<3&&o&&select(q.id,o);later();
+  $('teachT').textContent=q.title();$('teachP').textContent=q.text();$('teachE').textContent=name?here1(q.id,name):'';$('teachN').innerHTML=TOUR.map((_,i)=>`<i${i===n?' class="on"':''}></i>`).join('');
+  const end=n===TOUR.length-1;$('teachX').textContent=again?'Close':'Skip';$('teachX').style.visibility=end?'hidden':'';$('teachGo').textContent=end?'Done':'Next';$('teachKey').hidden=!again||n>0;
+  $('touch').className=q.move?.()??(n<3?q.id:'area');$('teach').classList.remove('well');$('teach').hidden=false;corner();beside();clearInterval(watchT);if(q.el)watchT=setInterval(beside,120);if(first)$('teach').focus({preventScroll:true})}
+// Something the tour asked for has been done
+function did(id){if(!lesson||TOUR[lesson.n].id!==id||$('teach').classList.contains('well'))return;$('teach').classList.add('well');$('touch').hidden=true;clearTimeout(nextT);nextT=setTimeout(()=>teach(lesson.n+1),id==='time'||id==='events'?1500:1300)}
+// A panel opened during the tour: the tour goes on from there, or gives way
+function opened(kind,quiet){const at=id=>TOUR.findIndex(q=>q.id===id),n=lesson.n;
+  if(quiet){if(n<3&&lesson.o)select(TOUR[n].id,lesson.o)}else if(LIST.has(kind)&&n<=at('choose'))teach(at('choose'));else if(kind==='conflict'&&n<=at('events')){if(n!==at('events'))teach(at('events'))}else if(kind==='event'&&n===at('events'))did('events');else if(n<at('events'))endLesson(true)}
+const here1=(kind,name)=>`${kind==='faction'?'Here: held by':'Here:'} ${name}`;
+// Keeps the card next to what it is about, and clear of an open panel
+function beside(){if(!lesson)return;const q=TOUR[lesson.n],c=$('teach'),t=$('touch'),sh=$('sheet'),w=c.offsetWidth,h=c.offsetHeight,e=q.el&&document.querySelector(q.el),b=e?.getBoundingClientRect(),well=c.classList.contains('well');
+  if(q.id==='events'&&EV&&watched()&&!lined()&&!well)return teach(lesson.n+1);
+  const p=q.el?b?.width?[b.left+b.width/2,b.top+Math.min(b.height,60)/2]:null:lesson.o&&T.apply(proj(lesson.o.xy)),floor=$('date').offsetTop+$('bar').offsetTop,low=floor-8-h,on=p&&p[0]>0&&p[0]<W&&p[1]>0&&p[1]<(q.el?H:floor);
+  t.hidden=!on||well;if(on)t.style.transform=`translate(${p[0]}px,${p[1]}px)`;
+  let x=on?Math.max(12,Math.min(W-12-w,p[0]-w/2)):(W-w)/2,y,up=false,loose=!on;
+  if(!sh.hidden&&W<760){y=Math.max(8,sh.offsetTop-14-h);up=on&&p[1]-y-h<70;loose=!up}
+  else if(!sh.hidden&&sh.contains(e)){x=sh.offsetLeft+sh.offsetWidth+18;y=Math.max(8,Math.min(low,(p?.[1]??0)-h/2));loose=true}
+  else if(e&&$('bar').contains(e)){y=low;up=on;loose=!on}
+  else{up=on&&p[1]+44>low&&p[1]-44-h>8;loose=!on||(!up&&p[1]+44>low);y=loose?low:up?p[1]-44-h:p[1]+44}
+  c.classList.toggle('above',!!up);c.classList.toggle('loose',loose);c.style.left=`${x}px`;c.style.top=`${y}px`;if(on)c.style.setProperty('--ax',`${Math.max(20,Math.min(w-20,p[0]-x))}px`)}
+// A gesture made while the controls are shown selects, but opens nothing
+function tried(kind,o){const name=select(kind,o);$('teachE').textContent=here1(kind,name);$('touch').hidden=true;did(kind)}
+function endLesson(opening){if(!lesson)return;clearTimeout(nextT);clearInterval(watchT);const inside=$('teach').contains(document.activeElement);lesson=null;$('teach').hidden=$('touch').hidden=true;try{localStorage.setItem(SEEN,1)}catch{}corner();if(opening)return;if(!open||tucked)sel=dsel=null;later();if(inside)$('info').focus({preventScroll:true})}
+$('info').onclick=()=>leg?setLeg(false):lesson?endLesson():teach(0,true);
+$('teachX').onclick=()=>endLesson();$('teachGo').onclick=()=>{const q=TOUR[lesson.n];if(q.go)q.go();else teach(lesson.n+1)};$('teachKey').onclick=()=>{endLesson();setLeg(true)};
+if(!seen())setTimeout(()=>{if(!open&&!lesson&&!leg)teach()},900);
 
 head();size();requestAnimationFrame(line);if(location.hash&&!+location.hash.slice(1))fromHash();
 let sizeT;addEventListener('resize',()=>{clearTimeout(sizeT);sizeT=setTimeout(()=>{size();line()},80)});
