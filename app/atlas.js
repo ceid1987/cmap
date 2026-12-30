@@ -130,7 +130,7 @@ let was='';
 function zoomed(force){near=levels2();const L=foc(),key=L?L.id:'';if(key!==was||force){was=key;if(!L&&open&&DOWN.has(open.kind))hide();if(!L&&sub)sub=null;head();legend()}symbols();later()}
 
 // ---- Drawing
-const cv=$('cv'),cx=cv.getContext('2d'),svg=d3.select('#svg'),FRONT=svg.append('g').attr('class','fr'),ARR=svg.append('g').attr('class','ar'),LAB=svg.append('g').attr('class','lab'),SYM=svg.append('g').attr('class','sy'),TIES=svg.append('g').attr('class','ties');
+const cv=$('cv'),cx=cv.getContext('2d'),svg=d3.select('#svg'),FRONT=svg.append('g').attr('class','fr'),ARR=svg.append('g').attr('class','ar'),LAB=svg.append('g').attr('class','lab'),SYM=svg.append('g').attr('class','sy'),HERE=svg.append('g').attr('class','here').attr('display','none').html('<circle r="22"/><path d="M-29 0h7M22 0h7M0-29v7M0 22v7"/>'),TIES=svg.append('g').attr('class','ties');
 TIES.append('clipPath').attr('id','disc').append('circle').attr('r',13);
 function territory(c,s,y,soft0=1){
   const k=T.k,[vx,vy]=T.invert([0,0]),[wx,wy]=T.invert([W,H]);
@@ -240,18 +240,18 @@ const conflictItem=c=>({kind:'conflict',id:c.id,type:c.type,name:c.name,at:c.at,
 // Battles, raids and other places with fighting, in every conflict. They load when the map is zoomed in, or with the panel of a conflict
 let EV=null,askedE=false;const evOf=new Map(),MORE={};
 function fetchEvents(){if(askedE)return;askedE=true;load(DIR+'battles.json').then(({where,list})=>{
-  EV=list.map(([type,name,x,y,from,to,c,w,sides,f,also],id)=>({kind:'event',id,type,name,at:[x,y],from,to,c:A.conflicts[c].id,of:[c,...also].map(i=>A.conflicts[i].id),part:where[A.conflicts[c].id],w,...(sides.length&&{[f&1?'victims':'between']:sides}),about:f&2,rough:f&4,live:!STILL.has(type),xy:proj([x,y])}));
-  symbols();if(open?.kind==='conflict')show('conflict',open.id,true)}).catch(()=>{askedE=false})}
+  EV=list.map(([type,name,x,y,from,to,c,w,sides,f,also,said],id)=>({kind:'event',id,type,name,at:[x,y],from,to,c:A.conflicts[c].id,of:[c,...also].map(i=>A.conflicts[i].id),part:where[A.conflicts[c].id],w,...(sides.length&&{[f&1?'victims':'between']:sides}),about:f&2,rough:f&4,live:!STILL.has(type),xy:proj([x,y]),said}));
+  symbols();if(open?.kind==='conflict'||open?.kind==='event')show(open.kind,open.id,true)}).catch(()=>{askedE=false})}
 function eventsIn(y){let l=evOf.get(y);if(!l&&EV){l=EV.filter(e=>yr(e.from)<=y&&yr(e.to)>=y).sort((a,b)=>b.w-a.w);evOf.set(y,l)}return l??[]}
 const NEARER=2.6; // from this zoom on, conflicts open up into their battles
 // The most important ones in view, more of them the closer the map is
-function eventsShown(L){if(T.k<NEARER||!EV)return[];const own=L?new Set(L.snapshots[snap(L)].battles.map(b=>b.source)):null,max=W*H/9500,l=[];
-  for(const e of eventsIn(year)){const x=T.applyX(e.xy[0]),y=T.applyY(e.xy[1]);if(x<-20||x>W+20||y<-20||y>H+20||own?.has(e.name)||e.w<9-T.k*.55)continue;e.cs??=fills(e);l.push(e);if(l.length>max*3)break}return l}
+function eventsShown(L){if(T.k<NEARER||!EV)return[];const own=L?new Set(L.snapshots[snap(L)].battles.map(b=>b.ev)):null,max=W*H/9500,l=[];
+  for(const e of eventsIn(year)){const x=T.applyX(e.xy[0]),y=T.applyY(e.xy[1]);if(x<-20||x>W+20||y<-20||y>H+20||own?.has(e.id)||e.w<9-T.k*.55)continue;e.cs??=fills(e);l.push(e);if(l.length>max*3)break}return l}
 // What a detail map marks on its date: battles first, then who was stationed where
-function marks(L){const s=L.snapshots[snap(L)];return[...s.battles.map((b,i)=>({kind:'battle',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b),live:!STILL.has(b.type)})),...s.deployments.map((b,i)=>({kind:'post',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b)}))]}
+function marks(L){const s=L.snapshots[snap(L)];return[...s.battles.map(b=>({kind:'event',id:b.ev,said:b.when,sure:true,type:b.type,name:b.name,at:b.at,cs:tint(L,b),live:!STILL.has(b.type)})),...s.deployments.map((b,i)=>({kind:'post',id:i,type:b.type,name:b.name,at:b.at,cs:tint(L,b)}))]}
 function symbols(){
   const out=[],L=shown(),n=L?snap(L):0,evs=eventsShown(L),near=T.k>5?new Set(eventsIn(year).flatMap(e=>e.of)):null,room=W*H/9500,items=active(year).filter(c=>(!L||geoms[cellOf(c)]?.properties.c!==L.country)&&!near?.has(c.id)).map(conflictItem);if(L)items.unshift(...marks(L));items.push(...evs);if(T.k>NEARER*.75)fetchEvents();
-  for(const c of items){const p=T.apply(proj(c.at));if(p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>H+60)continue;const h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(c.kind==='conflict'?27:29));h?h.m.push(c):(c.kind!=='event'||out.length<room)&&out.push({p,m:[c]})}
+  for(const c of items){const p=T.apply(proj(c.at));if(p[0]<-60||p[0]>W+60||p[1]<-60||p[1]>H+60)continue;const h=out.find(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(c.kind==='conflict'?27:29));h?h.m.push(c):(c.kind!=='event'||c.sure||out.length<room)&&out.push({p,m:[c]})}
   for(const o of out)o.key=o.m.map(c=>c.kind+(c.kind==='conflict'||c.kind==='event'?'':L.id+n)+c.id).join();
   const j=SYM.selectAll('g.s').data(out,o=>o.key).join(e=>{const g=e.append('g').attr('class','s in').attr('tabindex',0).attr('role','button').attr('aria-label',o=>o.m.map(c=>c.name).join(', '));
     g.html(o=>{const c=o.m[0],ring=c.live?`<circle class="ring" r="15" stroke="${c.cs[0]}" style="animation-delay:-${(c.at[0]*37%20)/10}s"/>`:'';
@@ -259,7 +259,7 @@ function symbols(){
   j.attr('transform',o=>`translate(${o.p})`).on('click',(e,o)=>{e.stopPropagation();pick(o)}).on('keydown',(e,o)=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick(o)}});
   fronts(L,n);labels(out);ties();
 }
-const pick=o=>{if(o.m.length===1)return show(o.m[0].kind,o.m[0].id);if((shown()||o.m.some(m=>m.kind==='event'))&&o.m[0].kind!=='conflict'&&T.k<zoom.scaleExtent()[1]*.4)fly(o.m[0].at,T.k*2.2);list(o.m)};
+const pick=o=>{if(o.m.length===1)return show(o.m[0].kind,o.m[0].id);if((shown()||o.m.some(m=>m.kind==='event'))&&o.m[0].kind!=='conflict'&&T.k<zoom.scaleExtent()[1]*.4){leave();fly(o.m[0].at,T.k*2.2)}list(o.m)};
 // Active fronts and movements of a detail map. They sit in a group that moves with the map
 let march=[],drawnFor='';
 function fronts(L,n){
@@ -328,6 +328,8 @@ function clearArea(){const s=$('sheet'),b=[30,30,W-30,H-150];if(s.hidden)return 
 const seat=s=>S[s].seat,within=([x,y],b)=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3];
 const image=(s,y)=>{const l=S[s].flags;return l?.length?flagOf(s,y)??l[0][0]:null};
 function ties(){
+  // The open event, wherever the map is
+  const ev=open?.kind==='event'&&EV?.[open.id];HERE.attr('display',ev?null:'none');if(ev)HERE.attr('transform',`translate(${T.apply(proj(ev.at))})`);
   const s=open?.kind==='faction'&&seat(open.id)?open.id:null;svg.classed('linked',!!s);
   const nodes=[],b=clearArea();
   if(s){
@@ -357,10 +359,10 @@ function ties(){
 function frameLinks(s){
   if(!seat(s)||foc())return;const e=A.bounds,inside=([x,y])=>x>=e[0][0]&&x<=e[1][0]&&y>=e[0][1]&&y<=e[1][1],pts=[s,...linksIn(s,year).map(q=>q.who)].map(seat).filter(p=>p&&inside(p));
   const l=(pts.length?pts:[seat(s)]).map(p=>proj(p)),b=clearArea(),[x0,x1]=d3.extent(l,p=>p[0]),[y0,y1]=d3.extent(l,p=>p[1]),w=b[2]-b[0]-50,h=b[3]-b[1]-50,k=Math.max(LOW,Math.min(4.5,w/Math.max(x1-x0,20),h/Math.max(y1-y0,20)));
-  svg.transition().duration(calm.matches?0:650).call(zoom.transform,d3.zoomIdentity.translate((b[0]+b[2])/2,(b[1]+b[3])/2+6).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2));
+  moveTo(d3.zoomIdentity.translate((b[0]+b[2])/2,(b[1]+b[3])/2+6).scale(k).translate(-(x0+x1)/2,-(y0+y1)/2),650);
 }
 // Opens a side from anywhere, moving to a year in which it was active
-function openFaction(s){const[a,b]=spanOf(s);if(spot!=null&&at(spot,year)[1]!==s)spot=null;if(town!=null&&heldBy(town)!==s)town=null;if(year<a||year>b)go(year<a?a:b);show('faction',s);frameLinks(s)}
+function openFaction(s){leave();const[a,b]=spanOf(s);if(spot!=null&&at(spot,year)[1]!==s)spot=null;if(town!=null&&heldBy(town)!==s)town=null;if(year<a||year>b)go(year<a?a:b);show('faction',s);frameLinks(s)}
 
 // ---- Moving around
 const LOW=.4,heldBy=i=>{const L=shown();return L?L.at(i,snap(L))[1]:null};
@@ -374,6 +376,7 @@ const cellAt=e=>{const b=svg.node().getBoundingClientRect(),p=proj.invert(T.inve
 const WAIT=420,TWICE=800,HOLD=450;let tap=null,press=0,held=false,fingers=new Set();
 const still=()=>{clearTimeout(press);press=0},again=e=>tap?.last&&e.timeStamp-tap.last.at<TWICE&&Math.hypot(e.clientX-tap.last.x,e.clientY-tap.last.y)<40;
 function choose(kind,o){
+  leave();
   if(o.town!=null){town=o.town;spot=null;const L=shown(),s=heldBy(town);if(kind==='faction'&&!S[s].group)return openFaction(s);return kind==='country'?show('country',L.country):show('town',town)}
   const i=o.i;spot=i;town=null;const s=at(i,year)[1];if(kind==='faction'&&S[s].group)kind='area';if(kind==='faction'){openFaction(s);return}show(kind,kind==='area'?i:kind==='country'?geoms[i].properties.c:s)}
 svg.on('pointerdown.pick',e=>{fingers.add(e.pointerId);still();held=false;if(e.button||fingers.size>1||e.target.closest('.s'))return;
@@ -402,7 +405,9 @@ function size(){
   if(!first&&mid0)svg.call(zoom.translateTo,...proj(mid0));
   zoomed(true);
 }
-const fly=(ll,z)=>{const p=proj(ll),k=z??Math.max(T.k,W<760?1.6:1.3);svg.transition().duration(calm.matches?0:600).call(zoom.transform,d3.zoomIdentity.translate(W<760?W/2:W/2+120,W<760?H*.25:H*.42).scale(k).translate(-p[0],-p[1]))};
+let goal=null; // where the map is heading, while it moves
+const moveTo=(t,ms)=>{goal=t;svg.transition().duration(calm.matches?0:ms).call(zoom.transform,t).on('end.goal interrupt.goal',()=>{if(goal===t)goal=null})};
+const fly=(ll,z)=>{const p=proj(ll),k=z??Math.max(T.k,W<760?1.6:1.3);moveTo(d3.zoomIdentity.translate(W<760?W/2:W/2+120,W<760?H*.25:H*.42).scale(k).translate(-p[0],-p[1]),600)};
 
 // ---- The year ruler
 const ruler=$('ruler'),ticks=[];let quiet=0;
@@ -411,11 +416,12 @@ ruler.setAttribute('aria-valuemin',Y0);ruler.setAttribute('aria-valuemax',Y1);
 const line=()=>{const x=(year-Y0)*STEP;if(Math.abs(ruler.scrollLeft-x)>1){quiet=performance.now()+120;ruler.scrollLeft=x}};
 ruler.addEventListener('scroll',()=>{if(performance.now()<quiet)return;const y=Math.max(Y0,Math.min(Y1,Y0+Math.round(ruler.scrollLeft/STEP)));if(y!==year)go(y,true)},{passive:true});
 ruler.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)){e.preventDefault();const n=performance.now();if(n-(ruler.last??0)>45){ruler.last=n;go(year+Math.sign(e.deltaY))}}},{passive:false});
-let grab=null;
-ruler.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;grab={x:e.clientX,s:ruler.scrollLeft,moved:0};ruler.classList.add('drag');ruler.setPointerCapture(e.pointerId)});
-ruler.addEventListener('pointermove',e=>{if(!grab)return;const d=e.clientX-grab.x;grab.moved=Math.max(grab.moved,Math.abs(d));ruler.scrollLeft=grab.s-d});
-ruler.addEventListener('pointerup',e=>{if(!grab)return;const g=grab;grab=null;if(g.moved<4){const b=ruler.getBoundingClientRect();go(year+Math.round((e.clientX-b.left-b.width/2)/STEP))}line();ruler.classList.remove('drag')});
-ruler.addEventListener('pointercancel',()=>{grab=null;line();ruler.classList.remove('drag')});
+// A mouse drags a strip the way a finger does, and a click goes to the place clicked
+function draggable(el,click,rest=()=>{}){let grab=null;const drop=()=>{grab=null;el.classList.remove('drag');rest()};
+  el.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;grab={x:e.clientX,s:el.scrollLeft,moved:0};el.classList.add('drag');el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!grab)return;const d=e.clientX-grab.x;grab.moved=Math.max(grab.moved,Math.abs(d));el.scrollLeft=grab.s-d});
+  el.addEventListener('pointerup',e=>{if(!grab)return;if(grab.moved<4){const b=el.getBoundingClientRect();click(e.clientX-b.left-b.width/2)}drop()});el.addEventListener('pointercancel',()=>grab&&drop())}
+draggable(ruler,x=>go(year+Math.round(x/STEP)),()=>line());
 const KEYS={ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1,PageDown:-10,PageUp:10};
 addEventListener('keydown',e=>{
   if(e.key==='Escape')return hide();if(e.target.matches?.('input')||e.metaKey||e.ctrlKey||e.altKey)return;
@@ -433,11 +439,12 @@ function go(y,scrolling,to=null){
   fade=calm.matches||fast||document.hidden||!base?null:change(from,moment());
   if(!scrolling)line();head();symbols();later();legend();
   if(open&&DOWN.has(open.kind)&&!(shown()&&(open.kind==='town'||open.kind==='story')))hide();else if(open&&open.kind!=='conflict')show(open.kind,open.id,true);
-  clearTimeout(hashT);hashT=setTimeout(()=>history.replaceState(null,'','#'+(sub?slug(DET.find(d=>d.id===sub.id).stops[sub.i][1]):year)),200);
+  address();
 }
+function address(){clearTimeout(hashT);hashT=setTimeout(()=>history.replaceState(history.state,'','#'+(sub?slug(DET.find(d=>d.id===sub.id).stops[sub.i][1]):year)),200)}
 // Zooms in on a detail map, at a date it covers
 function goDetail(id,i){const k=DET.findIndex(d=>d.id===id),d=DET[k];if(!d)return;hide();fetchDetail(k);const[p,q]=[proj([d.box[0][0],d.box[1][1]]),proj([d.box[1][0],d.box[0][1]])],h=H-190,z=Math.min((W-20)/(q[0]-p[0]),h/(q[1]-p[1]));
-  svg.transition().duration(calm.matches?0:900).call(zoom.transform,d3.zoomIdentity.translate(W/2,30+h/2).scale(z).translate(-(p[0]+q[0])/2,-(p[1]+q[1])/2));
+  moveTo(d3.zoomIdentity.translate(W/2,30+h/2).scale(z).translate(-(p[0]+q[0])/2,-(p[1]+q[1])/2),900);
   if(i!=null)go(yr(d.stops[i][0]),false,{id,i});else if(year<d.years[0]||year>d.years[1])go(year<d.years[0]?d.years[0]:d.years[1])}
 function head(){
   const n=active(year).length,L=foc(),s=snap(L),d=L&&DET[L.k];$('when').textContent=year;
@@ -448,7 +455,8 @@ function head(){
 // #1990 is a year, #june-1986 a date on a detail map
 const slug=t=>t.toLowerCase().replaceAll(' ','-');
 function fromHash(){const h=decodeURIComponent(location.hash.slice(1));if(+h)return go(+h);for(const d of DET){const i=d.stops.findIndex(s=>slug(s[1])===h);if(i>=0)return goDetail(d.id,i)}}
-addEventListener('hashchange',fromHash);
+// Going back to an earlier panel also changes the address, but the route takes care of that
+addEventListener('hashchange',()=>{if(history.state?.n!=null)return;fromHash();mark0()});
 
 // ---- Panel
 const swatch=(r0,c,y=year)=>{const r=c?face(r0,c,y):r0,f=flagOf(r[1],y),k=r[2]==='contested'||r[2]==='kept'?'hatch':r[2]==='protectorate'?'soft':'';return f?`<i class="flag ${k}" style="background-image:${k==='hatch'?'repeating-linear-gradient(135deg,#101012 0 2.5px,#0000 2.5px 5px),':''}url('${file(`flags/${f}`)}')"></i>`:`<i class="${k}" style="--c:${colour(r[1],y)}${k==='hatch'?'':`;background:${colour(r[1],y)}`}"></i>`};
@@ -502,14 +510,26 @@ function pastLinks(s){const[a,b]=spanOf(s),n=b-a+1,m=d3.groups(linksOf(s),q=>q.w
 // with allies counted upward in green and opponents downward in red
 // Armed groups and movements at home in a country, active in the chosen year
 const groups=c=>{const l=Object.keys(S).filter(s=>S[s].base===c&&spanOf(s)[0]<=year&&spanOf(s)[1]>=year&&linksIn(s,year).length);return l.length?`<h3>Groups based here</h3>${l.map(s=>`<div class="ln">${factionButton(s)}</div>`).join('')}`:''};
-const HEAD={faction(s){const[a,b]=spanOf(s),ys=d3.range(a,b+1),n=ys.map(y=>{const l=linksIn(s,y),f=l.filter(foe).length;return[l.length-f,f]}),t=Math.max(1,d3.max(n,q=>q[0])),u=Math.max(1,d3.max(n,q=>q[1]));
+// An event shows where it is on the timeline of its conflict: a slider with every event, and a reel of icons to go through them one by one
+let line2=null;const dayNo=s=>Math.round(Date.parse(s+'T12:00Z')/864e5),REEL=46;
+const HEAD={event(id){if(!EV)return'';const e=EV[id],c=conflictOf(open.via),l=lineOf(c.id),all=l.includes(e)?l:[...l,e].sort(byDate),a=Math.min(dayNo(c.from),dayNo(all[0].from)),b=Math.max(dayNo(c.to||A.asOf),d3.max(all,q=>dayNo(q.from))),n=Math.max(1,b-a);line2={all,a,b};
+  const y=d=>new Date(d*864e5).getUTCFullYear(),bar=q=>{const x=(dayNo(q.from)-a)/n*1000,w=(Math.min(b,dayNo(q.to))-dayNo(q.from))/n*1000;return`<rect x="${x-1.5}" y="6" width="${Math.max(3,w)}" height="${w>3?6:14}" fill="${(q.cs??=fills(q))[0]}"/>`};
+  return`<button class="of" data-c="${c.id}" aria-label="Timeline of ${esc(c.name)}. Open this conflict">${esc(c.name)}${GO}</button>${all.length>1?`<div id="reel" aria-hidden="true">${all.map((q,i)=>`<button tabindex="-1" data-r="${i}">${icon(q.type,q.cs??=fills(q),30)}<small>${!i||yr(q.from)!==yr(all[i-1].from)?yr(q.from):''}</small></button>`).join('')}</div>`:''}<div class="time along"><svg viewBox="0 0 1000 26" preserveAspectRatio="none" aria-hidden="true"><rect class="base" y="12" width="1000" height="2"/>${all.map(bar).join('')}</svg><input type="range" id="along" min="${a}" max="${a+n}" step="1" aria-label="Events of ${esc(c.name)}"${all.length<2?' disabled':''}><div><span>${y(a)}</span><output></output><span>${c.to?y(b):'now'}</span></div></div>`},faction(s){const[a,b]=spanOf(s),ys=d3.range(a,b+1),n=ys.map(y=>{const l=linksIn(s,y),f=l.filter(foe).length;return[l.length-f,f]}),t=Math.max(1,d3.max(n,q=>q[0])),u=Math.max(1,d3.max(n,q=>q[1]));
   return`<h2 id="shT">${esc(S[s].name)}</h2><div class="time"><svg viewBox="0 ${-t} ${ys.length} ${t+u}" preserveAspectRatio="none" aria-hidden="true">${n.map(([p,q],i)=>`${p?`<rect class="ally" x="${i+.08}" y="${-p}" width=".84" height="${p}"/>`:''}${q?`<rect class="foe" x="${i+.08}" y="0" width=".84" height="${q}"/>`:''}`).join('')}</svg><input type="range" id="when2" min="${a}" max="${b}" step="1" aria-label="Year for ${esc(S[s].name)}"><div><span>${a}</span><output></output><span>${b}</span></div></div>`}};
-function slide(){const r=$('when2');if(!r)return;r.value=year;r.disabled=r.min===r.max;const l=linksIn(open.id,year),f=l.filter(foe).length;r.nextElementSibling.children[1].innerHTML=`<b>${year}</b> <span class="ally">${l.length-f} allied</span> <span class="foe">${f} opposed</span>`;r.setAttribute('aria-valuetext',`${year}: ${l.length-f} allied, ${f} opposed`)}
+// Marks the open event on that timeline
+let settle=0,sliding=false;
+function along(){const r=$('along'),e=EV?.[open.id];if(!r||!e)return;const i=line2.all.indexOf(e),w=$('reel');if(!sliding)r.value=dayNo(e.from);
+  r.nextElementSibling.children[1].textContent=line2.all.length>1?`${many(i+1)} of ${many(line2.all.length)}`:'Only event listed';r.setAttribute('aria-valuetext',`${e.name}, ${when(e)}, ${i+1} of ${line2.all.length}`);
+  if(w){w.querySelector('.on')?.classList.remove('on');w.children[i].classList.add('on');if(Math.round(w.scrollLeft/REEL)!==i)w.scrollLeft=i*REEL}}
+// Goes to another event of the same timeline. The text follows at once, the map when the reel comes to rest
+function turnTo(i){const e=line2.all[Math.max(0,Math.min(line2.all.length-1,i))];if(!e)return;clearTimeout(settle);settle=setTimeout(()=>{if(open?.kind==='event'&&open.id===e.id){visit(e,true);along()}},260);if(open?.id!==e.id)show('event',e.id,'turn')}
+const nearest=d=>d3.minIndex(line2.all,e=>Math.abs(dayNo(e.from)-d));
+function slide(){if(open.kind==='event')return along();const r=$('when2');if(!r)return;r.value=year;r.disabled=r.min===r.max;const l=linksIn(open.id,year),f=l.filter(foe).length;r.nextElementSibling.children[1].innerHTML=`<b>${year}</b> <span class="ally">${l.length-f} allied</span> <span class="foe">${f} opposed</span>`;r.setAttribute('aria-valuetext',`${year}: ${l.length-f} allied, ${f} opposed`)}
 // ---- Panels of a detail map
-const DOWN=new Set(['town','battle','post','move','story']);
+const DOWN=new Set(['town','post','move','story']);
 const dRow=(k,i,o,small)=>`<button class="row" data-m="${k}" data-i="${i}">${icon(o.type,o.cs,30,'class="mi"')}<span>${esc(o.name)}<span>${esc(small)}</span></span>${GO}</button>`;
-const when=e=>{const d=s=>e.about?new Date(s+'T12:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):day(s),a=d(e.from),b=d(e.to);return a===b?a:`${a} to ${b}`};
-const markRow=(L,o)=>{if(o.kind==='event')return dRow('event',o.id,{...o,cs:o.cs??=fills(o)},when(o));if(o.kind==='conflict')return cRow(A.conflicts.find(c=>c.id===o.id));const s=L.snapshots[snap(L)];return dRow(o.kind,o.id,o,o.kind==='battle'?s.battles[o.id].when:S[s.deployments[o.id].side].short??S[s.deployments[o.id].side].name)};
+const when=e=>{if(e.said)return e.said;const d=s=>e.about?new Date(s+'T12:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}):day(s),a=d(e.from),b=d(e.to);return a===b?a:`${a} to ${b}`};
+const markRow=(L,o)=>{if(o.kind==='event')return dRow('event',o.id,{...o,cs:o.cs??=fills(o)},when(o));if(o.kind==='conflict')return cRow(A.conflicts.find(c=>c.id===o.id));const s=L.snapshots[snap(L)];return dRow(o.kind,o.id,o,S[s.deployments[o.id].side].short??S[s.deployments[o.id].side].name)};
 const many=n=>n.toLocaleString('en-GB');
 // Who holds how many towns on a date, most first
 const tally=(L,s)=>d3.rollups(L.feats.map((_,i)=>L.at(i,s)),l=>[l[0],l.length],r=>r[1]).sort((a,b)=>b[1][1]-a[1][1]);
@@ -517,22 +537,26 @@ const holderRow=(L,[,[r,n]])=>`<button class="row" ${S[r[1]].group?'disabled':`d
 const KM=6371,DVIEW={
   town(i){const L=shown(),s=snap(L),f=L.feats[i],r=L.at(i,s),runs=[],me=d3.geoCentroid(f);
     L.snapshots.forEach((q,n)=>{const h=L.at(i,n),l=runs.at(-1);l&&l.r[1]===h[1]?l.b=n:runs.push({r:h,a:n,b:n})});
-    const by=marks(L).filter(m=>m.kind==='battle').map(m=>[m,d3.geoDistance(me,m.at)*KM]).filter(m=>m[1]<15).sort((a,b)=>a[1]-b[1]).slice(0,3);
+    const by=marks(L).filter(m=>m.kind==='event').map(m=>[m,d3.geoDistance(me,m.at)*KM]).filter(m=>m[1]<15).sort((a,b)=>a[1]-b[1]).slice(0,3);
     return`<h2 id="shT">${esc(f.properties.n)}</h2>${levels('town')}<p><b>${L.snapshots[s].label}: ${esc(r[1]==='none'?'Contested or mixed':S[r[1]].name)}</b></p><p class="dim">${esc(f.properties.d)} district. ${esc(L.snapshots[s].confidence)}.</p>${S[r[1]].about?`<p>${esc(S[r[1]].about)}</p>`:''}<h3>Who held it over time</h3>${runs.map(q=>`<button class="row" data-n="${q.a}">${swatch(q.r,L.country,yr(L.snapshots[q.a].date))}<span>${esc(q.r[1]==='none'?'Contested or mixed':S[q.r[1]].name)}<span>${L.snapshots[q.a].label}${q.b>q.a?' to '+L.snapshots[q.b].label:''}</span></span>${GO}</button>`).join('')}${by.length?`<h3>Fighting nearby</h3>${by.map(([m])=>markRow(L,m)).join('')}`:''}`},
-  battle(i){const L=shown(),b=L.snapshots[snap(L)].battles[i],who=b.victims??b.between??[],cs=tint(L,b);
-    return`<h2 id="shT">${esc(b.name)}</h2><p class="dim">${esc(b.when)}</p><p><b>${esc(b.sides)}</b></p>${sidesOf(who,cs,!!b.victims)}<p>${esc(b.detail)}</p><p class="dim">${b.confidence&&b.confidence!=='high'?checked(b.confidence)+'. ':''}Source: <a href="${wiki(b.source)}">${esc(b.source)}</a></p>`},
   post(i){const L=shown(),s=L.snapshots[snap(L)],b=s.deployments[i];return`<h2 id="shT">${esc(b.name)}</h2><p class="dim">${s.label}</p>${sidesOf([b.side],tint(L,b))}<p>${esc(b.detail)}.</p>`},
   move(i){const L=shown(),s=L.snapshots[snap(L)],m=s.movements[i];return`<h2 id="shT">${esc(m.name)}</h2><p class="dim">${esc(L.movements[m.type].name)}</p>${sidesOf([m.side],tint(L,m))}<p>${esc(m.detail)}</p>`},
-  story(){const L=shown(),s=L.snapshots[snap(L)];return`<h2 id="shT">${esc(s.title)}</h2><p class="dim">${s.label}</p><p>${esc(s.summary)}</p><h3>What happened</h3><ul>${s.events.map(e=>`<li><b>${esc(e.when)}:</b> ${esc(e.text)}</li>`).join('')}</ul>${s.battles.length?`<h3>Fighting</h3>${marks(L).filter(m=>m.kind==='battle').map(m=>markRow(L,m)).join('')}`:''}<h3>Who held what</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}<h3>How sure is this?</h3><p class="dim"><b>${esc(s.confidence)}.</b> ${esc(s.basis)}</p><details><summary>Method and sources${GO}</summary><p class="dim">${esc(L.method)}</p><ul class="dim">${L.sources.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></details>`}
+  story(){const L=shown(),s=L.snapshots[snap(L)];return`<h2 id="shT">${esc(s.title)}</h2><p class="dim">${s.label}</p><p>${esc(s.summary)}</p><h3>What happened</h3><ul>${s.events.map(e=>`<li><b>${esc(e.when)}:</b> ${esc(e.text)}</li>`).join('')}</ul>${s.battles.length?`<h3>Fighting</h3>${marks(L).filter(m=>m.kind==='event').map(m=>markRow(L,m)).join('')}`:''}<h3>Who held what</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}<h3>How sure is this?</h3><p class="dim"><b>${esc(s.confidence)}.</b> ${esc(s.basis)}</p><details><summary>Method and sources${GO}</summary><p class="dim">${esc(L.method)}</p><ul class="dim">${L.sources.map(([n,u])=>`<li><a href="${esc(u)}">${esc(n)}</a></li>`).join('')}</ul></details>`}
 };
 const sidesOf=(who,cs,victims)=>who.length?`<div class="sides">${who.map((s,i)=>{const n=`<i style="background:${cs[i]}"></i>${victims?'Victims: ':''}${esc(S[s].name)}`;return S[s].group?`<span>${n}</span>`:`<button data-s="${s}">${n}${GO}</button>`}).join('')}</div>`:'';
 // The battles of a conflict by date, the best known first in view
-function battlesOf(c){fetchEvents();if(!EV)return'';const l=EV.filter(e=>e.of.includes(c.id)),named=l.filter(e=>!/^Fighting( at |$)/.test(e.name)),now=named.filter(e=>yr(e.from)<=year&&yr(e.to)>=year),top=[...now.length?now:named].sort((a,b)=>b.w-a.w).slice(0,8).sort((a,b)=>a.from<b.from?-1:1),row=e=>markRow(null,e),rest=named.length-top.length;
+const conflictOf=id=>A.conflicts.find(c=>c.id===id),spot0=e=>/^Fighting( at |$)/.test(e.name),byDate=(a,b)=>a.from<b.from?-1:a.from>b.from?1:a.id-b.id,lines={};
+// The battles and other events of a conflict in order of date. Places known only from counted deaths are left out
+const lineOf=c=>lines[c]??=EV.filter(e=>e.of.includes(c)&&!spot0(e)).sort(byDate);
+function battlesOf(c){fetchEvents();if(!EV)return'';const l=EV.filter(e=>e.of.includes(c.id)),named=lineOf(c.id),now=named.filter(e=>yr(e.from)<=year&&yr(e.to)>=year),top=[...now.length?now:named].sort((a,b)=>b.w-a.w).slice(0,8).sort((a,b)=>a.from<b.from?-1:1),row=e=>markRow(null,e),rest=named.length-top.length;
   if(!l.length)return'';const more=l.length-named.length;
   return`<h3>Battles and attacks${now.length&&now.length<named.length?` in ${year}`:''}</h3>${top.map(row).join('')}${rest>0?`<details class="all" data-all="${c.id}"><summary>All ${many(named.length)} by date${GO}</summary></details>`:''}${more?`<p class="dim">${top.length?`Zoom in to see ${many(more)} more places`:`Zoom in to see ${many(more)} places`} with deaths in fighting, year by year.</p>`:''}`}
-const openEvent=i=>{const e=EV[i];if(year<yr(e.from)||year>yr(e.to))go(yr(e.from));fly(e.at,Math.max(T.k,9));show('event',i)};
-$('shBody').addEventListener('toggle',e=>{const d=e.target;if(!d.open||!d.dataset.all||d.children.length>1)return;d.insertAdjacentHTML('beforeend',EV.filter(q=>q.of.includes(d.dataset.all)&&!/^Fighting( at |$)/.test(q.name)).map(q=>markRow(null,q)).join(''))},true);
+const visit=(e,start)=>{if(start||year<yr(e.from)||year>yr(e.to))go(yr(e.from));fly(e.at,Math.max(T.k,9))};
+const openEvent=i=>{leave();visit(EV[i]);show('event',i)};
+const unfold=d=>{if(d.dataset.all&&d.children.length<2)d.insertAdjacentHTML('beforeend',lineOf(d.dataset.all).map(q=>markRow(null,q)).join(''))};
+$('shBody').addEventListener('toggle',e=>{if(e.target.open)unfold(e.target)},true);
 const VIEW={...DVIEW,
+  list(ms){const L=shown();return`<h2 id="shT">${ms.length} ${ms.every(m=>m.kind==='conflict')?'conflicts':'things'} here</h2>${ms.map(m=>markRow(L,m)).join('')}`},
   country(c){const L=shown();if(L?.country===c)return`<h2 id="shT">${esc(A.countries[c])}</h2>${levels('country')}<h3>Who held it: ${L.snapshots[snap(L)].label}</h3>${tally(L,snap(L)).map(t=>holderRow(L,t)).join('')}`;
     const all=PICK.country(c),m=d3.groups(all,i=>at(i,year).slice(1,3).join());
     return`<h2 id="shT">${esc(A.countries[c])}</h2>${levels('country')}<h3>Who held it in ${year}</h3>${m.sort((a,b)=>b[1].length-a[1].length).map(([,l])=>{const r=at(l[0],year);return`<div class="row">${swatch(r,c)}<span>${esc(holds(r,c))}<span>${some(l,all.length)}</span></span></div>`}).join('')}${groups(c)}${fights(active(year).filter(q=>geoms[cellOf(q)]?.properties.c===c))}`},
@@ -542,16 +566,16 @@ const VIEW={...DVIEW,
   area(i){const g=geoms[i],c=g.properties.c,r=at(i,year),rec=A.control[r[3]],runs=[];
     for(const q of A.runs[i]){const l=runs.at(-1);if(l&&String(l.slice(1,3))===String(q.slice(1,3)))continue;runs.push(q)}
     return`<h2 id="shT">${esc(regionName(i))}</h2>${levels('area')}<p><b>${year}: ${esc(holds(r,c))}</b></p>${rec?`${rec.note?`<p>${esc(rec.note)}.</p>`:''}<p class="dim">${checked(rec.confidence)}. ${rec.zone?sources('zones',rec.source,rec.source,rec):sources('control',[rec.area,rec.state,rec.from].join('|'),rec.source)}</p>`:''}${split(i)}<h3>Who held it over time</h3>${runs.map((q,n)=>`<button class="row" data-y="${q[0]}">${swatch(q,c,q[0])}<span>${esc(holds(q,c))}<span>${span(q[0],runs[n+1]?runs[n+1][0]-1:null)}</span></span>${GO}</button>`).join('')}`},
-  event(id){const e=EV[id],f=MORE[e.part],d=f?.[id],who=e.victims??e.between??[],c=A.conflicts.find(c=>c.id===e.c),p=d?.names;e.cs??=fills(e);
+  event(id){if(!EV){fetchEvents();return'<h2 id="shT">Loading</h2>'}const e=EV[id],f=MORE[e.part],d=f?.[id],who=e.victims??e.between??[],p=d?.names;e.cs??=fills(e);
     if(!f)load(`${DIR}battles/${e.part}.json`).then(m=>{MORE[e.part]=m;if(open?.kind==='event'&&open.id===id)show('event',id,true)}).catch(()=>{});
     const n=(a,b,w)=>a===b?many(a):`${many(a)} ${w} ${many(b)}`,line=(t,v)=>v?`<p><b>${t}</b> ${esc(v)}</p>`:'',toll=t=>`the Uppsala Conflict Data Program counts about ${t}`;
-    return`<h2 id="shT">${esc(e.name)}</h2><p class="dim">${p?`${e.from===e.to?day(e.from):`${day(e.from)} to ${day(e.to)}`}`:when(e)}${d?.place?`. ${esc(d.place)}`:''}</p>${sidesOf(who,e.cs,!!e.victims)}${!d?'<p class="dim">Loading</p>':p?`
+    return`<h2 id="shT">${esc(e.name)}</h2><p class="dim">${p?`${e.from===e.to?day(e.from):`${day(e.from)} to ${day(e.to)}`}`:when(e)}${d?.place?`. ${esc(d.place)}`:''}</p>${d?.brief?`<p><b>${esc(d.brief)}</b></p>`:''}${sidesOf(who,e.cs,!!e.victims)}${!d?'<p class="dim">Loading</p>':p?`
       <p>${p[1]==='Civilians'?`Attacks on civilians by ${esc(p[0])}`:`${esc(p[0])} against ${esc(p[1])}`}. ${toll(`${many(d.best)} death${d.best===1?'':'s'} in ${n(d.n,d.n,'')} event${d.n===1?'':'s'} here in ${d.year}`).replace('the Upp','The Upp')}${d.low<d.high?`, with estimates from ${many(d.low)} to ${many(d.high)}`:''}.${d.civ?` ${many(d.civ)} of them ${d.civ===1?'was a civilian':'were civilians'}.`:''}</p>
       <p class="dim">Counted within about 25 km. <span class="src">Source: <a href="https://ucdp.uu.se/downloads/">UCDP Georeferenced Event Dataset 25.1</a>, based on ${many(Math.max(d.reports,d.n))} report${Math.max(d.reports,d.n)===1?'':'s'}</span></p>`:`
       ${d.text?`<p>${esc(d.text)}</p>`:''}${line('Outcome:',d.result)}${d.a||d.b?`<h3>Sides and losses</h3>${[[d.a,d.lost_a],[d.b,d.lost_b]].filter(q=>q[0]).map(([a,l])=>`<p>${esc(a)}${l?`<br><span class="dim">Losses: ${esc(l)}</span>`:''}</p>`).join('')}`:''}${line('Done by:',d.by)}${line('Target:',d.target)}${line(d.a?'Civilians and others:':'Losses:',d.losses)}
       ${d.toll?.[year]?`<p>In ${year} ${toll(`${many(d.toll[year][0])} deaths`)} in fighting around here${d.toll[year][1]?`, ${many(d.toll[year][1])} of them civilians`:''}.</p>`:''}
       <p class="dim">${e.rough?'The place on the map is approximate. ':''}${e.about?'The exact day is uncertain. ':''}<span class="src">Sources: ${[...d.works.map(([by,t,y,u])=>{const s=esc(by)+(y?` ${y}`:'');return u?`<a href="${esc(u)}" title="${esc(t)}">${s}</a>`:`<cite title="${esc(t)}">${s}</cite>`}),...(d.toll||d.ucdp?['<a href="https://ucdp.uu.se/downloads/">UCDP</a>']:[]),`<a href="${wiki(d.article)}">Wikipedia: ${esc(d.article)}</a>`].join('; ')}${d.cited>d.works.length?`, which cites ${many(d.cited)} works in all`:''}</span></p>`}
-      <h3>Part of</h3>${cRow(c)}`},
+      <h3>Part of</h3>${e.of.map(o=>cRow(conflictOf(o))).join('')}`},
   conflict(id){const c=A.conflicts.find(c=>c.id===id),who=c.victims??c.between??[];
     return`<h2 id="shT">${esc(c.name)}</h2><p class="dim">${c.from===c.to?day(c.from):`${day(c.from)} to ${c.to?day(c.to):'now'}`}</p><p><b>${esc(c.sides)}</b></p>${sidesOf(who,fills(c),!!c.victims)}<p>${esc(c.summary)}</p>${whatChanged(c)}${c.detail?`<button class="go2" data-z="${esc(c.detail)}">Zoom in to the detailed map</button>`:''}<p class="dim">${c.confidence==='high'?'Dates checked':c.confidence?'Dates checked, but the exact days are uncertain':'Dates not checked yet'}. ${sources('conflicts',c.id,c.source)}</p>${c.note?`<p class="dim">${esc(c.note)}</p>`:''}${battlesOf(c)}`}
 };
@@ -559,20 +583,53 @@ const VIEW={...DVIEW,
 const PICK={area:i=>province(i).filter(j=>at(j,year)[1]===at(i,year)[1]),country:c=>geoms.filter(g=>g.properties.c===c).map(g=>g.i),faction:s=>{const L=shown();return geoms.filter(g=>at(g.i,year)[1]===s&&g.properties.c!==L?.country).map(g=>g.i)}};
 // The same on a detail map
 const DPICK={town:i=>[i],country:c=>shown()?.country===c?'all':null,faction:s=>{const L=shown();return L?d3.range(L.feats.length).filter(i=>heldBy(i)===s):null}};
-function show(kind,id,keep){
-  const s=$('sheet'),b=$('shBody'),top=b.scrollTop,h=$('shHead'),same=keep&&h.dataset.id===kind+id;open={kind,id};dsel=DPICK[kind]?.(id)??null;sel=dsel==='all'?null:PICK[kind]?.(id)??null;if(!same){h.innerHTML=HEAD[kind]?.(id)??'';h.dataset.id=kind+id}s.classList.toggle('headed',!!HEAD[kind]);b.innerHTML=VIEW[kind](id);slide();s.hidden=false;b.scrollTop=keep?top:0;if(!keep)s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',kind==='year'||kind==='story');ties();later();
+// how: nothing for a new step on the route, true to draw the same panel again, 'turn' for the next event of a timeline, or a step to return to
+function show(kind,id,how){
+  const s=$('sheet'),b=$('shBody'),h=$('shHead'),keep=how===true,back=how?.kind&&how,from=how?null:left===undefined?open&&here():left,held2=keep?folds():back?.folds,top=keep?b.scrollTop:back?back.top:0;
+  if(!how)record(from,kind,id);
+  const of=kind==='event'&&EV?.[id].of,via=of&&[back?.via,how&&open?.via,from?.kind==='conflict'&&from.id,from?.via,EV[id].c].find(c=>of.includes(c));
+  open={kind,id,via};dsel=DPICK[kind]?.(id)??null;sel=dsel==='all'?null:PICK[kind]?.(id)??null;
+  const key=kind==='event'?`event ${via??''}`:kind+id,same=(keep||how==='turn')&&h.dataset.id===key;if(!same){h.innerHTML=HEAD[kind]?.(id)??'';h.dataset.id=key}
+  s.classList.toggle('headed',!!h.innerHTML);s.classList.toggle('timed',kind==='event');b.innerHTML=VIEW[kind](id);held2?.forEach(i=>{const d=b.querySelectorAll('details')[i];if(d){unfold(d);d.open=true}});
+  const prior=pos>1?trail[pos-1]:null;$('back').hidden=!prior;s.classList.toggle('routed',!!prior);if(prior){$('back').lastElementChild.textContent=prior.name;$('back').setAttribute('aria-label',`Back to ${prior.name}`)}
+  const of1=h.querySelector('.of');if(of1)of1.hidden=prior?.kind==='conflict'&&prior.id===via; // the Back button names it already
+  s.hidden=false;if(!same&&$('reel'))draggable($('reel'),x=>{const w=$('reel');turnTo(Math.floor((w.scrollLeft+x+REEL/2)/REEL))});
+  slide();b.scrollTop=top;if(!how||back)s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',kind==='year'||kind==='story');ties();later();
 }
-function list(ms){const L=shown();open=null;sel=dsel=null;const s=$('sheet');$('shHead').innerHTML='';delete $('shHead').dataset.id;s.classList.remove('headed');$('shBody').innerHTML=`<h2 id="shT">${ms.length} ${ms.every(m=>m.kind==='conflict')?'conflicts':'things'} here</h2>${ms.map(m=>markRow(L,m)).join('')}`;$('shBody').scrollTop=0;s.hidden=false;s.focus({preventScroll:true});$('date').setAttribute('aria-expanded',false);ties();later()}
-function hide(){$('sheet').hidden=true;open=sel=dsel=null;$('date').setAttribute('aria-expanded',false);ties();later()}
+const list=ms=>show('list',ms),folds=()=>[...$('shBody').querySelectorAll('details')].flatMap((d,i)=>d.open?[i]:[]);
+function shut(){$('sheet').hidden=true;open=sel=dsel=null;clearTimeout(settle);$('date').setAttribute('aria-expanded',false);ties();later()}
+
+// ---- The route: every panel on the way here, with its year, its place on the map and how far it was scrolled.
+// The browser's own Back follows it too, so on a phone the usual gesture goes back one panel
+const trail=[];let pos=0,left,own=self===top,closing=0,owed=false; // trail[1] is the first panel, trail[pos] the open one. left: the panel that is about to be left
+const here=()=>({...open,year,sub,spot,town,center:proj.invert((goal??T).invert([W/2,H/2])),k:(goal??T).k,top:$('shBody').scrollTop,folds:folds(),name:$('shT').textContent});
+// Called before the map or the year moves for a new panel
+function leave(){if(left!==undefined)return;left=open?here():null;open=null;queueMicrotask(()=>{left=undefined})}
+const mark0=(n=pos)=>{if(own)try{history.replaceState({n},'')}catch{own=false}},push=()=>{if(!own)return;if(closing)owed=true;else try{history.pushState({n:pos},'')}catch{own=false}};
+function record(from,kind,id){if(from){trail[pos]=from;if(from.kind===kind&&from.id===id)return}else pos=0;trail.length=++pos;push()}
+function goTo(n){
+  if(n===pos)return address();const v=trail[n];if(open&&pos)trail[pos]=here();
+  if(!v){pos=0;trail.length=0;if(open)shut();return address()}
+  pos=n;open=null;spot=v.spot;town=v.town;const p=proj(v.center),t=d3.zoomIdentity.translate(W/2,H/2).scale(v.k).translate(-p[0],-p[1]);
+  if(DOWN.has(v.kind))svg.interrupt().call(zoom.transform,t);go(v.year,false,v.sub);if(!DOWN.has(v.kind))moveTo(t,450);
+  if(DOWN.has(v.kind)&&!shown())return goTo(0);show(v.kind,v.id,v);address()}
+const goBack=()=>{if(own&&!closing)history.back();else goTo(pos-1)};
+function closed(){clearTimeout(closing);closing=0;if(owed){owed=false;push()}else mark0(0);address()}
+function hide(){shut();const n=pos;pos=0;trail.length=0;if(own&&n&&!closing){closing=setTimeout(closed,800);history.go(-n)}owed=false}
+addEventListener('popstate',e=>{if(closing)return closed();if(e.state?.n!=null)goTo(e.state.n)});
+mark0(0);$('back').onclick=goBack;
 $('x').onclick=hide;$('date').onclick=()=>open?.kind==='year'||open?.kind==='story'?hide():show(shown()?'story':'year');
-$('shHead').oninput=e=>go(+e.target.value);
-$('shBody').onclick=e=>{const b=e.target.closest('button[data-k],button[data-s],button[data-c],button[data-z],button.row');if(!b)return;if(b.dataset.s)return openFaction(b.dataset.s);if(b.dataset.z)return goDetail(b.dataset.z);if(b.dataset.m==='event')return openEvent(+b.dataset.i);if(b.dataset.m){const L=shown(),i=+b.dataset.i,s=L.snapshots[snap(L)];fly((b.dataset.m==='battle'?s.battles:s.deployments)[i].at,Math.max(T.k,2.5*W/L.W));return show(b.dataset.m,i)}
+$('shHead').oninput=e=>{if(e.target.id!=='along')return go(+e.target.value);sliding=true;turnTo(nearest(+e.target.value))};
+$('shHead').onchange=e=>{if(e.target.id==='along'){sliding=false;along()}};
+$('shHead').addEventListener('scroll',e=>{if(e.target.id!=='reel'||open?.kind!=='event')return;const i=Math.round(e.target.scrollLeft/REEL);if(line2.all[i]&&line2.all[i].id!==open.id)turnTo(i)},true);
+$('shHead').addEventListener('keydown',e=>{const n=e.target.id==='along'&&{ArrowLeft:-1,ArrowDown:-1,ArrowRight:1,ArrowUp:1}[e.key];if(!n)return;e.preventDefault();turnTo(line2.all.findIndex(q=>q.id===open.id)+n)});
+$('shHead').onclick=$('shBody').onclick=e=>{if(e.target.closest('[data-r]'))return turnTo(+e.target.closest('[data-r]').dataset.r);const b=e.target.closest('button[data-k],button[data-s],button[data-c],button[data-z],button.row');if(!b)return;if(b.dataset.s)return openFaction(b.dataset.s);if(b.dataset.z)return goDetail(b.dataset.z);if(b.dataset.m==='event')return openEvent(+b.dataset.i);if(b.dataset.m){leave();const L=shown(),i=+b.dataset.i,s=L.snapshots[snap(L)];fly(s.deployments[i].at,Math.max(T.k,2.5*W/L.W));return show(b.dataset.m,i)}
   if(b.dataset.n){const d=DET[shown().k],i=+b.dataset.n;return go(yr(d.stops[i][0]),false,{id:d.id,i})}
   if(b.dataset.k){choose(b.dataset.k==='town'?'area':b.dataset.k,town!=null&&shown()?{town}:{i:spot});$('shBody').querySelector('[data-k][aria-pressed=true]')?.focus()}else if(b.dataset.c){openConflict(b.dataset.c)}else if(b.dataset.y)go(+b.dataset.y)};
 
 // Opens a conflict from anywhere, moving to a year in which it was under way
-function openConflict(id){const c=A.conflicts.find(c=>c.id===id),a=yr(c.from),b=c.to?yr(c.to):Y1;if(year<a||year>b)go(a);show('conflict',id);fly(c.at)}
-window.atlas={events:()=>SYM.selectAll('g.s').data().filter(o=>o.m.some(m=>m.kind==='event')).length,held:(i,y)=>i<0?null:at(i,y).slice(1,3),detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
+function openConflict(id){leave();const c=A.conflicts.find(c=>c.id===id),a=yr(c.from),b=c.to?yr(c.to):Y1;if(year<a||year>b)go(a);show('conflict',id);fly(c.at)}
+window.atlas={view:()=>{const p=proj.invert(T.invert([W/2,H/2]));return[...p,Math.log(T.k)]},events:()=>SYM.selectAll('g.s').data().filter(o=>o.m.some(m=>m.kind==='event')).length,held:(i,y)=>i<0?null:at(i,y).slice(1,3),detail:()=>{const L=foc();return L?{id:L.id,date:snap(L)<0?null:L.snapshots[snap(L)].date,flowing:!!fade,groups:snap(L)<0?[]:shapes(snap(L),L).groups.map(g=>({state:g.state,towns:g.gs.length,flag:flagOf(g.state,year)??null}))}:null},goDetail,zoomTo:(ll,k)=>svg.call(zoom.transform,d3.zoomIdentity.translate(W/2,H*.4).scale(k).translate(...proj(ll).map(v=>-v))),progress:()=>fade?.pr??null,areas:y=>shapes(y).groups.map(g=>({state:g.state,cells:g.gs,flag:flagOf(g.state,y)??null})),conflicts:A.conflicts,links:linksIn,open:openConflict,openFaction};
 
 // ---- Legend: only what is on the map this year
 let leg=false;

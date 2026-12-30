@@ -6,6 +6,7 @@ import {mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import topojson from 'topojson';
 import {changes} from './changes.mjs';
+import {when} from './when.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'),arg=n=>process.argv.find(a=>a.startsWith(`--${n}=`))?.slice(n.length+3);
 const regions=[];for(const d of(await readdir(path.join(root,'data'))).sort())try{regions.push(JSON.parse(await readFile(path.join(root,'data',d,'region.json'),'utf8')))}catch(e){if(e.code!=='ENOENT'&&e.code!=='ENOTDIR')throw e}
@@ -60,7 +61,7 @@ relations.forEach((r,i)=>{const w=`relations.csv line ${i+2} (${r.side}, ${r.oth
   need(linkable(r.side)&&linkable(r.other)&&r.side!==r.other,`${w}: unknown side, or a community`);need(LINKS.includes(r.relation),`${w}: unknown relation ${r.relation}`);
   need(isYear(r.from)&&(!r.to||isYear(r.to)&&r.to>=r.from),`${w}: bad years`);need(r.source,`${w}: no source`);need(['high','medium','low'].includes(r.confidence),`${w}: bad confidence`)});
 // Detail maps: town by town, for a country and a set of dates. The map loads one when it is zoomed in far enough
-const details=[],WORDS=/^\S+ confidence|^\S+ to \S+ confidence/;
+const details=[],layers=[],WORDS=/^\S+ confidence|^\S+ to \S+ confidence/;
 for(const id of meta.details??[]){
   const dir=path.join(root,'data',id),file=async f=>JSON.parse(await readFile(path.join(dir,f),'utf8')),D=await file('conflict.json'),towns=await file('towns.json'),ground=await file('ground.json');
   const rows=parseCsv(await readFile(path.join(dir,'control.csv'),'utf8'),`${id}/control.csv`),geo=towns.objects.towns.geometries,w=`detail ${id}`,used=new Set(['none']);
@@ -86,7 +87,7 @@ for(const id of meta.details??[]){
   const codes=[...used],{scale:[kx,ky],translate:[tx,ty]}=towns.transform,box=[[1e9,1e9],[-1e9,-1e9]];
   for(const a of towns.arcs){let x=0,y=0;for(const p of a){x+=p[0];y+=p[1];const q=[x*kx+tx,y*ky+ty];for(const i of[0,1]){box[0][i]=Math.min(box[0][i],q[i]);box[1][i]=Math.max(box[1][i],q[i])}}}
   details.push({id,title:D.title,country:D.country,years:D.years,box:box.map(p=>p.map(v=>+v.toFixed(3))),stops:D.snapshots.map(s=>[s.date,s.label])});
-  if(!bad.length)await writeFile(path.join(root,'app/data/details',id+'.json'),JSON.stringify({...D,codes,held:rows.map(r=>D.snapshots.map(s=>codes.indexOf(r[s.date]))),road:[...onRoad],cell,movements:kit.movements,towns,ground}));
+  if(!bad.length)layers.push({id,D,data:{codes,held:rows.map(r=>D.snapshots.map(s=>codes.indexOf(r[s.date]))),road:[...onRoad],cell,movements:kit.movements,towns,ground}});
 }
 if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 
@@ -115,8 +116,18 @@ if(!arg('out'))await writeFile(path.join(out,'sources.json'),JSON.stringify(Obje
 const events=await read('battles.json').catch(()=>[]),fighting=await read('fighting.json').catch(()=>[]),ids=conflicts.map(c=>c.id);
 if(!arg('out')&&(events.length||fighting.length)){
   const list=[],more={},add=(r,type,name,weight)=>{const w=`event ${name}`,sides=r.victims??r.between??[];need(ids.includes(r.conflict),`${w}: unknown conflict ${r.conflict}`);need(type in kit.icons,`${w}: no icon ${type}`);need(isDate(r.from)&&isDate(r.to)&&r.to>=r.from,`${w}: bad dates`);for(const s of sides)need(states[s],`${w}: unknown side ${s}`);
-    list.push([type,name,...r.at,r.from,r.to,ids.indexOf(r.conflict),weight,sides,(r.victims?1:0)|(r.about?2:0)|(r.rough?4:0),(r.also??[]).map(c=>ids.indexOf(c))]);return more[r.conflict]??={}};
-  for(const r of events){const{id,name,type,at,from,to,conflict,fame,between,victims,also,...rest}=r;add(r,type,name,fame)[list.length-1]=rest}
+    list.push([type,name,...r.at,r.from,r.to,ids.indexOf(r.conflict),weight,sides,(r.victims?1:0)|(r.about?2:0)|(r.rough?4:0),(r.also??[]).map(c=>ids.indexOf(c)),...(r.said?[r.said]:[])]);return more[r.conflict]??={}};
+  // The battles of a detail map join the list, or are matched with the one that is already there: the same article, or the same day and place
+  const known=events.length,far=(a,b)=>Math.hypot((a[0]-b[0])*Math.cos(a[1]*Math.PI/180),a[1]-b[1])*111;
+  for(const{id,D}of layers){const all=D.snapshots.flatMap(s=>s.battles.map(b=>({s,b}))),home=conflicts.find(c=>c.detail===id),own=events.slice(0,known);
+    for(const{s,b}of all){const w=when(b.when,s.date),v=`detail ${id} ${s.date}, ${b.name}`;need(w,`${v}: cannot read the date "${b.when}"`);need(home,`detail ${id}: no conflict leads to it`);if(!w||!home)continue;
+      const once=all.filter(q=>q.b.source===b.source).length===1,same=once&&own.find(e=>e.article===b.source)||w.exact&&own.filter(e=>e.from===w.from&&far(e.at,b.at)<30).sort((x,y)=>far(x.at,b.at)-far(y.at,b.at))[0];
+      if(same){same.brief=b.detail;b.ev=events.indexOf(same);continue}
+      const main=conflicts.find(c=>c.source===b.source&&c.from<=w.to&&(c.to||'9999')>=w.from)??home;
+      if(!w.exact&&main.from>w.from&&main.from<=w.to)w.from=main.from; // "June 1982" does not begin before the war does
+      if(!w.exact&&main.to&&main.to<w.to&&main.to>=w.from)w.to=main.to;
+      b.ev=events.push({name:b.name,type:b.type,at:b.at,...w,conflict:main.id,also:main===home?[]:[home.id],fame:6,between:b.between,victims:b.victims,said:b.when,brief:b.sides,text:b.detail,article:b.source,works:[]})-1}}
+  for(const r of events){const{id,name,type,at,from,to,conflict,fame,between,victims,also,said,exact,...rest}=r;add(r,type,name,fame)[list.length-1]=rest}
   for(const r of fighting){const{at,from,to,conflict,between,year,...rest}=r;add(r,'battle',r.where?`Fighting at ${r.where}`:'Fighting',Math.log2(r.best))[list.length-1]={...rest,year}}
   if(bad.length){console.error(bad.join('\n'));process.exit(1)}
   await rm(path.join(out,'battles'),{recursive:true,force:true});await mkdir(path.join(out,'battles'),{recursive:true});
@@ -125,12 +136,13 @@ if(!arg('out')&&(events.length||fighting.length)){
   for(const[k,v]of Object.entries(more).sort((a,b)=>Object.keys(b[1]).length-Object.keys(a[1]).length)){const p=parts.reduce((a,b)=>b.size<a.size?b:a);p.size+=JSON.stringify(v).length;Object.assign(p.o,v);where[k]=parts.indexOf(p)}
   await writeFile(path.join(out,'battles.json'),JSON.stringify({where,list:list.map(r=>r.map(v=>typeof v==='number'?+v.toFixed(3):v))}));
   await Promise.all(parts.map((p,i)=>writeFile(path.join(out,'battles',i+'.json'),JSON.stringify(p.o))));
-  console.log(`${region}: ${events.length} battles, ${fighting.length} more places with fighting`);
+  console.log(`${region}: ${known} battles and ${events.length-known} more from detail maps, ${fighting.length} more places with fighting`);
 }
+if(!arg('out'))for(const{id,D,data}of layers)await writeFile(path.join(root,'app/data/details',id+'.json'),JSON.stringify({...D,...data}));
 // How each conflict ended (outcomes.py)
 const outcomes=await read('outcomes.json').catch(()=>({}));for(const[k,o]of Object.entries(outcomes)){need(ids.includes(k),`outcomes.json: unknown conflict ${k}`);need(!/\u2014/.test(JSON.stringify(o)),`outcomes.json ${k}: em dash`)}if(bad.length){console.error(bad.join('\n'));process.exit(1)}
 // Which land changed hands in which conflict, worked out from everything above
-const moved=changes({features:topojson.feature(topology,topology.objects.cells).features,runs,control,conflicts,events,states,countries,areas:Object.fromEntries(Object.keys(areas).map(a=>[a,cover(a)])),names:meta.names,years:meta.years,asOf:meta.asOf});
+const moved=changes({features:topojson.feature(topology,topology.objects.cells).features,runs,control,conflicts,events:events.filter(e=>!e.said),states,countries,areas:Object.fromEntries(Object.keys(areas).map(a=>[a,cover(a)])),names:meta.names,years:meta.years,asOf:meta.asOf});
 if(arg('loose')!=null)console.log(moved.loose.join('\n'));
 console.log(`${region}: ${moved.kept} of ${moved.total} changes of control belong to a conflict`);
 const file=arg('out')??path.join(out,'atlas.json');
