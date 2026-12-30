@@ -136,6 +136,7 @@ summary::-webkit-details-marker{display:none}summary .ic{color:#85858a;transitio
 #sheet .of{display:flex;align-items:center;gap:4px;max-width:100%;min-height:32px;margin:-6px 0;font:inherit;text-align:left}.of span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of .ic{color:#a9a9a6}
 #reel::-webkit-scrollbar{display:none}#reel.drag{scroll-snap-type:none;cursor:grabbing}
 #reel button{flex:none;width:46px;height:56px;padding:5px 0 0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;transition:opacity .15s}#reel svg{transition:transform .15s}
-#reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on,#reel.idle button{opacity:1}#reel .on svg{transform:scale(1.22)}
+#reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on{opacity:1}#reel .on svg{transform:scale(1.22)}
+#line{justify-content:space-between;padding:0 14px}#line span{font-size:13.5px;font-weight:500;color:#ededeb}#ask~.levels button{-webkit-line-clamp:5}#ask~.levels{margin-top:0;scroll-margin-bottom:16px}
 .along{margin-top:0}.along svg{top:9px;height:26px}.along .base{fill:#ffffff38}.along output{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.along span{flex:none}
 @media(max-width:759px){.timed{height:46%;max-height:none}}
