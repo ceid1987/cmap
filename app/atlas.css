@@ -80,6 +80,7 @@ button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:
 #sheet a{color:inherit;text-underline-offset:2px}
 .row{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;padding:6px 0;border-top:1px solid #ffffff24;text-align:left}
 .row>span{flex:1;line-height:1.3}.row>span span{display:block;font-size:13px;color:var(--dim)}
+.row>span .what{margin-top:3px;color:#c9c9cd}.moves{padding:0;list-style:none}.moves .txt{font-weight:600}
 .row>.ic{color:#85858a}.row .mi{width:30px;height:30px}
 .row i{flex:none;width:16px;height:16px;border-radius:4px;margin:0 7px}
 .levels{display:flex;gap:6px;margin-top:10px}

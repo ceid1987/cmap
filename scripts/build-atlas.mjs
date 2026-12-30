@@ -5,6 +5,7 @@
 import {mkdir,readFile,readdir,rm,writeFile} from 'node:fs/promises';
 import path from 'node:path';
 import topojson from 'topojson';
+import {changes} from './changes.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'),arg=n=>process.argv.find(a=>a.startsWith(`--${n}=`))?.slice(n.length+3);
 const regions=[];for(const d of(await readdir(path.join(root,'data'))).sort())try{regions.push(JSON.parse(await readFile(path.join(root,'data',d,'region.json'),'utf8')))}catch(e){if(e.code!=='ENOENT'&&e.code!=='ENOTDIR')throw e}
@@ -31,6 +32,7 @@ const kit=JSON.parse(await readFile(path.join(root,'app/kit/kit.json'),'utf8')),
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&!isNaN(Date.parse(d)),KINDS=['rule','protectorate','occupied','contested'];
 
 for(const[k,s]of Object.entries(states)){
+  for(const m of s.members??[])need(states[m],`state ${k}: unknown member ${m}`);
   for(const c of s.colours??[])need(flags.palette[c],`state ${k}: unknown colour ${c}`);need(s.colours||s.flags,`state ${k}: no colour and no flag`);
   // A flag that is not downloaded yet must not stop the build: the side shows in a plain colour until then
   for(const f of s.flags??[]){const name=files.find(n=>n.replace(/\.\w+$/,'')===f[0]);if(!name){missing.push(f[0]);f[0]=null}else{f[0]=name;need(flags.flags[name]?.every(c=>flags.palette[c]),`state ${k}: flag ${name} has no colours in flags.json, run pipeline/mena/build_flags.py`)}}
@@ -125,7 +127,13 @@ if(!arg('out')&&(events.length||fighting.length)){
   await Promise.all(parts.map((p,i)=>writeFile(path.join(out,'battles',i+'.json'),JSON.stringify(p.o))));
   console.log(`${region}: ${events.length} battles, ${fighting.length} more places with fighting`);
 }
+// How each conflict ended (outcomes.py)
+const outcomes=await read('outcomes.json').catch(()=>({}));for(const[k,o]of Object.entries(outcomes)){need(ids.includes(k),`outcomes.json: unknown conflict ${k}`);need(!/\u2014/.test(JSON.stringify(o)),`outcomes.json ${k}: em dash`)}if(bad.length){console.error(bad.join('\n'));process.exit(1)}
+// Which land changed hands in which conflict, worked out from everything above
+const moved=changes({features:topojson.feature(topology,topology.objects.cells).features,runs,control,conflicts,events,states,countries,areas:Object.fromEntries(Object.keys(areas).map(a=>[a,cover(a)])),names:meta.names,years:meta.years,asOf:meta.asOf});
+if(arg('loose')!=null)console.log(moved.loose.join('\n'));
+console.log(`${region}: ${moved.kept} of ${moved.total} changes of control belong to a conflict`);
 const file=arg('out')??path.join(out,'atlas.json');
-await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),keepsFlag:Object.fromEntries(Object.entries(countries).filter(([,v])=>v.keepsFlag).map(([k,v])=>[k,v.keepsFlag])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),details,runs,control:control.map(({cells,...r})=>r),conflicts,links}));
+await writeFile(file,JSON.stringify({...meta,palette:flags.palette,flags:flags.flags,states,countries:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.name])),keepsFlag:Object.fromEntries(Object.entries(countries).filter(([,v])=>v.keepsFlag).map(([k,v])=>[k,v.keepsFlag])),own:Object.fromEntries(Object.entries(countries).map(([k,v])=>[k,v.own])),details,runs,control:control.map(({cells,...r})=>r),conflicts,changes:moved.result,outcomes,links}));
 console.log(`${region}: ${cells.length} cells, ${control.length} control records, ${links.length} links, ${conflicts.length} conflicts, ${details.length} detail map${details.length===1?'':'s'}`);
 }

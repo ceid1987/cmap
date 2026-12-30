@@ -33,10 +33,21 @@ test('scrolling the ruler changes the year',async()=>{
   await page.focus('#ruler');await page.keyboard.press('PageUp');await page.waitForFunction(()=>document.querySelector('#when').textContent==='1970');
   assert.equal(await page.getAttribute('#ruler','aria-valuenow'),'1970');await page.waitForTimeout(400);assert.equal(new URL(page.url()).hash,'#1970');await page.close();
 });
-test('the year panel lists changes and conflicts, and a conflict opens',async()=>{
-  const{page}=await open('#1956');await page.click('#date');const t=await page.textContent('#sheet');assert.match(t,/Tunisia: own government, no longer under France/);assert.match(t,/Algerian War/);
-  await page.click('button.row:has-text("Algerian War")');assert.match(await page.textContent('#sheet'),/1 November 1954 to 19 March 1962/);
+test('the year panel lists conflicts with what changed in each, and a conflict opens',async()=>{
+  const{page}=await open('#1967'),row=n=>page.textContent(`button.row:has-text("${n}")`);await page.click('#date');
+  assert.doesNotMatch(await page.textContent('#sheet'),/What changed hands/);assert.match(await row('Six-Day War'),/Sinai: from Egypt to Israel.*Golan Heights: from Syria to Israel.*Outcome: Israeli victory/s);assert.match(await row('War of Attrition'),/No change of control recorded/);
+  await page.evaluate(()=>location.hash='#1962');await page.waitForFunction(()=>/Algeria: own government, no longer under France/.test(document.querySelector('button.row[data-c=algerian-war]')?.textContent));
+  await page.click('button.row:has-text("Algerian War")');const t=await page.textContent('#sheet');assert.match(t,/1 November 1954 to 19 March 1962/);assert.match(t,/What changed.*Algerian victory/s);
   await page.keyboard.press('Escape');assert.ok(await page.isHidden('#sheet'));await page.close();
+});
+test('changes of control find their conflict from the data alone, also in a conflict that is new',async()=>{
+  const{changes}=await import('../scripts/changes.mjs'),box=(x,y,n)=>({properties:{c:x<5?'AAA':'BBB',n},geometry:{type:'Polygon',coordinates:[[[x,y],[x+1,y],[x+1,y+1],[x,y+1],[x,y]]]}}),
+    states={a:{},b:{},rebels:{base:'AAA'}},countries={AAA:{name:'Aland',own:[['a','1900-01-01']]},BBB:{name:'Bland',own:[['b','1900-01-01']]}},rec=(state,from,to,source)=>({state,from,to,source}),
+    control=[rec('b','2001-03-01','','Treaty'),rec('rebels','2003-05-01','','Some article'),rec('b','2010-01-01','','Lease')],
+    runs=[[[2000,'a','own',-1],[2001,'b','occupied',0]],[[2000,'a','own',-1],[2003,'rebels','contested',1]],[[2000,'a','own',-1],[2010,'b','rule',2]],[[2000,'b','own',-1]]],
+    war=(id,between,from,to,at=[1.5,1.5])=>({id,between,from,to,at,source:id}),conflicts=[war('border-war',['a','b'],'2001-01-10','2001-06-01'),war('rising',['rebels','a'],'2002-02-01',null),war('elsewhere',['rebels','b'],'2001-01-01','2004-01-01',[8,1])],
+    r=changes({features:[box(1,1,'West'),box(2,1,'East'),box(3,1,'Port'),box(8,1,'Far')],runs,control,conflicts,events:[],states,countries,years:[2000,2012],asOf:'2012-06-01'});
+  assert.deepEqual(Object.keys(r.result),['border-war','rising']);assert.deepEqual(r.result['border-war'][0].slice(0,7),[2001,'AAA','West','a','own','b','occupied']);assert.equal(r.result.rising[0][2],'East');assert.equal(r.loose.length,1,'a lease in peacetime belongs to no war');
 });
 test('icons use two different colours for two sides, one for victims or many sides, and never a flag',async()=>{
   for(const y of[1920,1956,1973,1983,2014,2026]){
