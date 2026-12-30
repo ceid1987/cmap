@@ -141,6 +141,14 @@ if(!arg('out')&&(events.length||fighting.length)){
 if(!arg('out'))for(const{id,D,data}of layers)await writeFile(path.join(root,'app/data/details',id+'.json'),JSON.stringify({...D,...data}));
 // How each conflict ended (outcomes.py)
 const outcomes=await read('outcomes.json').catch(()=>({}));for(const[k,o]of Object.entries(outcomes)){need(ids.includes(k),`outcomes.json: unknown conflict ${k}`);need(!/\u2014/.test(JSON.stringify(o)),`outcomes.json ${k}: em dash`)}if(bad.length){console.error(bad.join('\n'));process.exit(1)}
+// The sides of a conflict with more than two: those its own summary names, and those that fought in at least one in twelve of its battles.
+// Sides that are a whole people are left out, because they have no panel
+const parties=c=>{const n={},l=[...events.filter(e=>!e.said&&(e.conflict===c.id||e.also?.includes(c.id))),...fighting.filter(e=>e.conflict===c.id),...layers.filter(q=>q.id===c.detail).flatMap(q=>q.D.snapshots.flatMap(s=>s.battles))].filter(e=>e.between);
+  for(const e of l)for(const s of new Set(e.between))n[s]=(n[s]??0)+1;
+  const day=c.from,names=[...Object.entries(countries).map(([k,v])=>[v.name,(v.own.findLast(o=>o[1]<=day)??v.own[0])[0]]),...Object.entries(states).filter(([k])=>!Object.values(countries).some(v=>v.own.some(o=>o[0]===k))).flatMap(([k,v])=>[[v.name,k],...(v.short?[[v.short,k]]:[])])].sort((a,b)=>b[0].length-a[0].length);
+  let text=` ${c.sides} `;const said=[];for(const[name,k]of names){const i=text.search(new RegExp(`(?<![\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}(?!\\w)`));if(i<0)continue;said.push([i,k]);text=text.slice(0,i)+'#'.repeat(name.length)+text.slice(i+name.length)}
+  const all=[...said.sort((a,b)=>a[0]-b[0]).map(q=>q[1]),...Object.keys(n).filter(s=>(n[s]>1||l.length<3)&&n[s]*12>=l.length).sort((a,b)=>n[b]-n[a])];return[...new Set(all)].filter(s=>!states[s].group&&s!=='none')};
+for(const c of conflicts)if(!c.between&&!c.victims){const l=parties(c);if(l.length>1)c.parties=l}
 // Which land changed hands in which conflict, worked out from everything above
 const moved=changes({features:topojson.feature(topology,topology.objects.cells).features,runs,control,conflicts,events:events.filter(e=>!e.said),states,countries,areas:Object.fromEntries(Object.keys(areas).map(a=>[a,cover(a)])),names:meta.names,years:meta.years,asOf:meta.asOf});
 if(arg('loose')!=null)console.log(moved.loose.join('\n'));

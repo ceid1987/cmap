@@ -52,6 +52,8 @@ button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:
 #date{grid-area:d;justify-self:center;max-width:100%;padding:2px 14px;border-radius:10px;text-align:center;transition:background .2s}
 #date b{display:block;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 #date small{display:inline-flex;align-items:center;gap:5px;font-size:14px;line-height:1.35;color:#c4c4c1}
+/* With the list open the text would repeat its heading */
+#date[aria-expanded=true] #what{display:none}#date small{min-height:19px}
 #date .ic{width:14px;height:14px;transition:transform .25s}#date[aria-expanded=true] .ic{transform:rotate(180deg)}
 #date:active{background:#ffffff14}@media(hover:hover){#date:hover{background:#ffffff12}}
 /* The year ruler: one notch per year, scrolled under a fixed needle. Bars show how many conflicts were under way */
@@ -87,7 +89,7 @@ button{font:500 15px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:
 .levels button{flex:1 1 0;padding:5px 9px;border-radius:12px;background:var(--glass);border:1px solid #ffffff3d;box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);font-size:13.5px;line-height:1.25;text-align:left;color:#dededb;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .levels small{display:block;font-size:12px;font-weight:400;color:var(--dim)}
 .levels [aria-pressed=true]{background:var(--glass-on);border-color:#ffffff9e;color:#fff}.levels [aria-pressed=true] small{color:#ededeb}
-.sides{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:14px}
+.sides{display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:6px;font-size:14px}.sides button{min-height:34px}#sheet .sides .flag{width:21px;height:15px;border-radius:2px;background:#77777c center/100% 100%}
 .sides span,.sides button{display:flex;align-items:center;gap:7px;font-size:14px}.sides .ic{width:13px;height:13px;color:#a9a9a6}.sides i{width:14px;height:14px;border-radius:3px}
 .go2{display:flex;align-items:center;justify-content:center;width:100%;margin-top:14px;min-height:44px;border-radius:12px;background:var(--glass);border:1px solid #ffffff3d;box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);background:var(--glass-on);color:#fff!important;font-weight:600;text-decoration:none}
 details{margin-top:16px;border-top:1px solid #ffffff24}summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:600}
@@ -126,14 +128,14 @@ summary::-webkit-details-marker{display:none}summary .ic{color:#85858a;transitio
 /* Back to the panel this one was opened from */
 #back{position:absolute;z-index:1;left:8px;top:6px;display:flex;align-items:center;gap:4px;max-width:calc(100% - 60px);min-height:32px;padding:0 12px 0 6px;border-radius:16px;background:var(--glass);border:1px solid #ffffff3d;box-shadow:var(--shine);-webkit-backdrop-filter:blur(14px) saturate(1.6);backdrop-filter:blur(14px) saturate(1.6);font-size:13.5px;font-weight:600}
 #back[hidden]{display:none}#back .ic{flex:none;width:18px;height:18px}#back span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#back::after{content:"";position:absolute;inset:-6px}
-.routed{padding-top:40px}.routed #shHead{padding-top:8px}.of[hidden]{display:none}
-.routed.timed{padding-top:36px}.routed.timed #shHead{padding-top:0}
+.routed{padding-top:40px}.routed #shHead{padding-top:8px}
 .here{pointer-events:none}.here circle,.here path{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 2px #000)}
-/* The timeline of a conflict, also with each of its events. The panel keeps its height, so that the timeline stays under the finger */
-.of{display:flex;align-items:center;height:26px;margin:-4px 0 4px;max-width:calc(100% - 40px);font-size:14px;font-weight:600;color:#dededb}.of button{display:flex;align-items:center;gap:4px;min-width:0;text-align:left}.of span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of .ic{flex:none;width:14px;height:14px;color:#a9a9a6}.routed .of{max-width:100%}
-#reel{display:flex;margin:4px -12px 0;padding:0 calc(50% - 11px);overflow-x:scroll;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior:contain;cursor:grab;touch-action:pan-x;-webkit-mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000);mask:linear-gradient(90deg,#0000,#000 14% 86%,#0000)}
+/* The events of a conflict take the place of the years in the bar while its panel or one of theirs is open */
+#reel{position:absolute;inset:0;display:flex;padding:0 calc(50% - 23px);overflow-x:scroll;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior:contain;cursor:grab;touch-action:pan-x;outline-offset:-2px}
+#bar:not(.events) #reel,.events #ruler,.events #needle{visibility:hidden}
+#sheet .of{display:flex;align-items:center;gap:4px;max-width:100%;min-height:32px;margin:-6px 0;font:inherit;text-align:left}.of span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.of .ic{color:#a9a9a6}
 #reel::-webkit-scrollbar{display:none}#reel.drag{scroll-snap-type:none;cursor:grabbing}
-#reel button{flex:none;width:46px;height:56px;padding-top:5px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;transition:opacity .15s}#reel svg{transition:transform .15s}
+#reel button{flex:none;width:46px;height:56px;padding:5px 0 0;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;gap:2px;opacity:.6;transition:opacity .15s}#reel svg{transition:transform .15s}
 #reel small{font-size:11px;line-height:14px;color:#c9c9cd;margin-top:auto}#reel .on,#reel.idle button{opacity:1}#reel .on svg{transform:scale(1.22)}
-.along{margin-top:0}.along svg{top:9px;height:26px}.along .base{fill:#ffffff38}.along output{color:#fff}
-@media(max-width:759px){.timed{height:max(46%,315px);max-height:none}}
+.along{margin-top:0}.along svg{top:9px;height:26px}.along .base{fill:#ffffff38}.along output{color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.along span{flex:none}
+@media(max-width:759px){.timed{height:46%;max-height:none}}

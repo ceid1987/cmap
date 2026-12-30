@@ -10,15 +10,18 @@ if not Z.exists(): Z.parent.mkdir(exist_ok=True);Z.write_bytes(urllib.request.ur
 S=json.load(open(D/'states.json'));own=S['countries'];states=S['states'];conf=json.load(open(D/'conflicts.json'))
 F=[(shape(f['geometry']),f['properties']['c']) for f in json.load(open(RAW/'cells-whole.geojson'))['features']];T=STRtree([g for g,_ in F])
 def country(x,y): i=T.query(Point(x,y),predicate='intersects');return F[i[0]][1] if len(i) else None
-# UCDP's names for the sides, as patterns
+# UCDP's names for the sides, as patterns. A rule with a date or a country holds only from then or there, and goes before the others:
+# UCDP keeps calling the holders of the capital the government after they took it, and unrelated groups share short names
 ID=json.load(open(Path(__file__).with_name('ucdp_names.json')));land={v['name'].lower():k for k,v in own.items()}
-def side(n,date):
+def side(n,date,c0):
     if n=='Civilians': return 'civilians'
+    for p,s,when in(q for q in ID if len(q)>2):
+        if re.search(p,n,re.I) and when.get('from','')<=date and c0 in when.get('in',[c0]): return s
     m=re.match(r'Government of ([^,(]+)',n)
     if m:
         c=land.get({'Turkiye':'Turkey','Israel':'Israel'}.get(m[1].strip(),m[1].strip()).lower())
         if c: return [s for s,f in own[c]['own'] if f<=date][-1]
-    return next((s for p,s in ID if re.search(p,n,re.I)),None)
+    return next((q[1] for q in ID if len(q)==2 and re.search(q[0],n,re.I)),None)
 G={};raw=[]
 with zipfile.ZipFile(Z) as z:
     for r in csv.DictReader(io.TextIOWrapper(z.open(next(n for n in z.namelist() if n.endswith('.csv'))),'utf-8')):
@@ -35,7 +38,7 @@ for (gx,gy,yr,dy),g in G.items():
     if g['best']<10: continue
     x,y=g['xy'].most_common(1)[0][0];c=country(x,y)
     if not c: continue
-    a,b=side(g['a'],g['to']),side(g['b'],g['to']);y0=int(yr);best=None
+    a,b=side(g['a'],g['to'],c),side(g['b'],g['to'],c);y0=int(yr);best=None
     for s,n in((a,g['a']),(b,g['b'])):
         if not s: un[n]+=g['best']
     for q in conf:

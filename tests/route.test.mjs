@@ -35,13 +35,13 @@ test('an event shows its place on the timeline of its conflict, and the timeline
   for(const size of[{width:360,height:740},{width:1280,height:800}]){
     const{page,errors}=await open('1942',size);await page.evaluate(()=>atlas.open('north-african-campaign'));
     await page.locator('#shBody button[data-m=event]').last().click();await page.waitForSelector('#reel .on');await page.waitForTimeout(700);
-    const now=()=>page.evaluate(()=>{const r=document.querySelector('#along'),o=document.querySelector('.along output').textContent.split(' of ').map(Number);return{name:document.querySelector('#shT').textContent,i:o[0],n:o[1],day:+r.value,at:(r.value-r.min)/(r.max-r.min),on:[...document.querySelector('#reel').children].findIndex(e=>e.classList.contains('on'))+1,reel:Math.round(document.querySelector('#reel').scrollLeft/46)+1,year:+document.querySelector('#when').textContent,here:document.querySelector('.here').getAttribute('display'),wide:document.documentElement.scrollWidth>innerWidth}});
+    const now=()=>page.evaluate(()=>{const r=document.querySelector('#shBody #along'),o=document.querySelector('.along output').textContent.split(' of ').map(Number);return{name:document.querySelector('#shT').textContent,i:o[0],n:o[1],day:+r.value,at:(r.value-r.min)/(r.max-r.min),on:[...document.querySelector('#reel').children].findIndex(e=>e.classList.contains('on'))+1,reel:Math.round(document.querySelector('#reel').scrollLeft/46)+1,year:+document.querySelector('#when').textContent,here:document.querySelector('.here').getAttribute('display'),wide:document.documentElement.scrollWidth>innerWidth}});
     const a=await now();assert.ok(a.n>20&&a.at>=0&&a.at<=1&&a.on===a.i&&a.reel===a.i&&!a.wide&&a.here!=='none',JSON.stringify(a));
     assert.equal(await page.evaluate(()=>{const r=e=>{const b=document.querySelector(e).getBoundingClientRect();return b.left+b.width/2};return Math.round(r('#reel .on')-r('#reel'))}),0,'the open event is in the middle');
     await page.evaluate(()=>{document.querySelector('#reel').scrollLeft=0});await page.waitForTimeout(1300);
     const b=await now();assert.equal(b.i,1);assert.notEqual(b.name,a.name);assert.ok(b.year<a.year&&b.day<a.day,'the map follows to the year of the event');
-    await page.focus('#along');await page.keyboard.press('ArrowRight');await page.waitForTimeout(500);let c=await now();assert.equal(c.i,2);assert.equal(c.reel,2);
-    await page.keyboard.press('End');await page.waitForTimeout(600);c=await now();assert.ok(c.i>c.n-3&&c.reel===c.i,JSON.stringify(c));
+    await page.focus('#along');await page.keyboard.press('ArrowRight');await page.waitForTimeout(500);let c=await now();assert.equal(c.i,2);assert.equal(c.reel,2);assert.equal(await page.evaluate(()=>document.activeElement.id),'along','the slider keeps the focus');
+    await page.keyboard.press('End');await page.waitForTimeout(600);c=await now();assert.ok(c.i===c.n&&c.reel===c.i,JSON.stringify(c));assert.ok(await page.isDisabled('#next'));
     // The events passed on the way are one step of the route
     await page.click('#back');await page.waitForFunction(()=>document.querySelector('#shT').textContent==='North African campaign');assert.deepEqual(errors,[]);await page.close();
   }
@@ -62,19 +62,51 @@ test('Back returns through every panel, with its year, place, scroll position an
 });
 test('a conflict shows the same timeline, and going along it opens its events',async()=>{
   for(const size of[{width:360,height:740},{width:1280,height:800}]){
-    const{page,errors}=await open('1942',size);const line=()=>page.evaluate(()=>({name:document.querySelector('#shT').textContent,out:document.querySelector('.along output').textContent,top:document.querySelector('#reel').getBoundingClientRect().top,on:document.querySelectorAll('#reel .on').length}));
+    const{page,errors}=await open('1942',size);const line=()=>page.evaluate(()=>({name:document.querySelector('#shT').textContent,out:document.querySelector('.along output').textContent,on:document.querySelectorAll('#reel .on').length}));
     await page.evaluate(()=>atlas.open('north-african-campaign'));await page.waitForSelector('#reel');await page.waitForTimeout(900);
     const a=await line();assert.equal(a.name,'North African campaign','the conflict stays open until the timeline is used');assert.match(a.out,/^\d+ events$/);assert.equal(a.on,0);
-    await page.evaluate(()=>{window.kept=document.querySelector('#reel');kept.scrollLeft+=46*3});await page.waitForTimeout(1300);
-    const b=await line();assert.notEqual(b.name,a.name);assert.match(b.out,/^\d+ of \d+$/);assert.equal(b.on,1);assert.ok(Math.abs(b.top-a.top)<=1,'the timeline does not move under the finger');assert.ok(await page.evaluate(()=>kept===document.querySelector('#reel')));
+    await page.evaluate(()=>{document.querySelector('#reel').scrollLeft+=46*3});await page.waitForTimeout(1300);
+    const b=await line();assert.notEqual(b.name,a.name);assert.match(b.out,/^\d+ of \d+$/);assert.equal(b.on,1);
     await page.click('#back');await page.waitForFunction(()=>document.querySelector('#shT').textContent==='North African campaign');await page.waitForTimeout(600);assert.equal((await line()).on,0);assert.equal(await page.textContent('#when'),'1942');assert.ok(await page.isHidden('#back'));
     assert.deepEqual(errors,[]);await page.close();
   }
 });
 test('every conflict that lasted into another year has a timeline, with or without events',async()=>{
   const{page,errors}=await open('1920'),yr=s=>+s.slice(0,4);await page.evaluate(()=>atlas.open('north-african-campaign'));await page.waitForSelector('#reel');
-  const got=await page.evaluate(()=>atlas.conflicts.map(c=>{atlas.open(c.id);const r=document.querySelector('#along'),y=d=>new Date(d*864e5).getUTCFullYear();return{id:c.id,line:r&&[y(+r.min),y(+r.max)],reel:!!document.querySelector('#reel'),out:document.querySelector('.along output')?.textContent}}));
+  const got=await page.evaluate(()=>atlas.conflicts.map(c=>{atlas.open(c.id);const r=document.querySelector('#along'),y=d=>new Date(d*864e5).getUTCFullYear();return{id:c.id,line:r&&[y(+r.min),y(+r.max)],reel:document.querySelector('#bar').classList.contains('events'),out:document.querySelector('.along output')?.textContent}}));
   for(const g of got){const c=A.conflicts.find(c=>c.id===g.id),a=yr(c.from),b=c.to?yr(c.to):yr(A.asOf);if(a!==b)assert.ok(g.line,g.id);if(g.line)assert.ok(g.line[0]<=a&&g.line[0]>=a-3&&g.line[1]>=b&&g.line[1]<=b+3,`${g.id} ${g.line} ${a} ${b}`)}
   const bare=got.find(g=>g.line&&!g.reel&&/^\d{4}$/.test(g.out)),c=A.conflicts.find(c=>c.id===bare.id);await page.evaluate(i=>atlas.open(i),bare.id);await page.focus('#along');await page.keyboard.press('End');await page.waitForTimeout(200);
   assert.equal(+await page.textContent('#when'),c.to?yr(c.to):yr(A.asOf));assert.deepEqual(errors,[]);await page.close();
+});
+
+test('with a conflict open the bar steps from event to event in order of date, and closing it brings the years back',async()=>{
+  for(const size of[{width:360,height:740},{width:1280,height:800}]){
+    const{page,errors}=await open('1942',size),E=JSON.parse(await readFile(new URL('app/data/mena/battles.json',root))).list,name=()=>page.textContent('#shT'),day=n=>E.filter(e=>e[1]===n).map(e=>e[4]);
+    assert.equal(await page.getAttribute('#next','aria-label'),'Next year');await page.evaluate(()=>atlas.open('north-african-campaign'));await page.waitForSelector('#bar.events');
+    assert.equal(await page.getAttribute('#next','aria-label'),'Next event');assert.match(await page.textContent('#what'),/^\d+ events$/);assert.ok(await page.isHidden('#ruler'));
+    await page.click('#next');let last=await name();assert.notEqual(last,'North African campaign');
+    for(let i=0;i<5;i++){await page.click('#next');const n=await name();assert.notEqual(n,last);assert.ok(day(n).some(b=>day(last).some(a=>a<=b)),`${last} before ${n}`);last=n}
+    await page.waitForTimeout(500);assert.equal(await page.textContent('#when'),'1942');assert.ok(!(await page.textContent('#what')).includes('1942'),'the year stands below the day');
+    await page.click('#prev');assert.notEqual(await name(),last);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    // Dragging the timeline of the panel names the events on the way, and opens one on release
+    await page.click('#back');await page.waitForTimeout(700);await page.locator('#along').scrollIntoViewIfNeeded();const r=await page.locator('#along').boundingBox(),y=r.y+r.height/2;await page.mouse.move(r.x+r.width*.3,y);await page.mouse.down();await page.mouse.move(r.x+r.width*.6,y,{steps:5});
+    assert.equal(await name(),'North African campaign');const over=await page.textContent('.along output');await page.mouse.up();await page.waitForFunction(n=>document.querySelector('#shT').textContent===n,over);
+    await page.waitForTimeout(400);await page.click('#x');await page.waitForTimeout(300);assert.ok(await page.isVisible('#ruler'));const was=+await page.textContent('#when');await page.click('#next');assert.equal(+await page.textContent('#when'),was+1);assert.deepEqual(errors,[]);await page.close();
+  }
+});
+test('the panel of a conflict goes from its name to its description, its sides and its timeline',async()=>{
+  const{page,errors}=await open('1982');await page.evaluate(()=>atlas.open('lebanese-civil-war'));await page.waitForSelector('#along');
+  for(const id of['lebanese-civil-war','syrian-civil-war','north-african-campaign','six-day-war']){await page.evaluate(i=>atlas.open(i),id);const c=A.conflicts.find(c=>c.id===id);
+    const at=await page.evaluate(t=>{const b=document.querySelector('#shBody'),n=[...b.querySelectorAll('*')],i=f=>n.findIndex(f);return[i(e=>e.id==='shT'),i(e=>e.textContent===t),i(e=>e.className==='sides'),i(e=>e.id==='along'),i(e=>e.className==='row')]},c.summary);
+    assert.ok(at.every((v,i)=>v>=0&&(!i||v>at[i-1])),`${id} ${at}`);const want=c.victims??c.between??c.parties;assert.equal(await page.locator('.sides button').count(),want.length)}
+  assert.deepEqual(errors,[]);await page.close();
+});
+test('the open list of conflicts leaves only the arrow above the year',async()=>{
+  const{page}=await open('1982');const top=()=>page.evaluate(()=>document.querySelector('#when').getBoundingClientRect().top),a=await top();assert.ok(await page.isVisible('#what'));
+  await page.click('#date');assert.ok(await page.isHidden('#what'));assert.ok(await page.isVisible('#date .ic'));assert.equal(await top(),a,'the year stays in place');await page.click('#date');assert.ok(await page.isVisible('#what'));await page.close();
+});
+test('wars with many sides name them, and names shared by unrelated groups are kept apart',async()=>{
+  for(const c of A.conflicts)if(c.parties)assert.ok(c.parties.length>1&&c.parties.every(s=>A.states[s]&&!A.states[s].group),c.id);
+  const E=JSON.parse(await readFile(new URL('app/data/mena/battles.json',root))).list,at=id=>{const i=A.conflicts.findIndex(c=>c.id===id);return E.filter(e=>e[6]===i)};
+  assert.ok(!at('syrian-civil-war').some(e=>e[8].includes('splm-n')||e[8].includes('fatah')));assert.ok(!at('second-sudanese-civil-war').some(e=>e[8].includes('sdf')));assert.ok(at('yemeni-civil-war').filter(e=>e[8].join()==='houthi,yemen').length>300);
 });
