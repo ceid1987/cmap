@@ -21,3 +21,17 @@ body:has(.note:not([hidden])) #watch{top:calc(86px + var(--st))}
 @media(prefers-reduced-motion:no-preference){.note{animation:install-in .4s cubic-bezier(.2,.75,.25,1)}@keyframes install-in{from{opacity:0;translate:0 -16px}}}
 .refresh{width:100%;margin-top:4px;border:1px solid #3c3c40;border-radius:12px;font-weight:600}
 .refresh:disabled{color:var(--dim)}
+@media(max-width:430px){.note img{display:none}.note{padding-left:14px}.note .go{padding:0 12px}}
+/* The steps for iPhone and iPad */
+.note.tap{cursor:pointer}
+#how{position:fixed;inset:0;margin:auto;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto;padding:20px;background:#141416;color:inherit;border:1px solid #3c3c40;border-radius:20px;box-shadow:0 12px 40px #000c;font-size:15px;line-height:1.35}
+#how::backdrop{background:#000a}
+#how h2{font-size:18px;font-weight:600;margin:0 0 14px}
+#how ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+#how li{display:flex;gap:12px;align-items:flex-start}
+#how li .ic{flex:none;box-sizing:border-box;width:36px;height:36px;padding:8px;border-radius:10px;background:#2a2a2e}
+#how li b{font-weight:600}
+#how li p{margin:2px 0 0;color:var(--dim);font-size:13px}
+#how .row2{display:flex;gap:10px;margin-top:20px}
+#how .row2 button{flex:1;min-width:0;min-height:44px;padding:0 10px;border-radius:12px;background:#2a2a2e;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#how .row2 .go{background:#ececea;color:#111}

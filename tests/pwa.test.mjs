@@ -42,8 +42,16 @@ test('Not now is remembered',async()=>{
   const{context,page}=await open();await offer(page);await page.click('#inX');assert.ok(await page.isHidden('#install'));
   await page.reload();await offer(page);assert.ok(await page.isHidden('#install'));await context.close();
 });
-test('iPhone gets Share menu instructions, and none once installed',async()=>{
-  const a=await open({userAgent:IPHONE});assert.match(await a.page.textContent('#install'),/Add to Home Screen/);assert.ok(await a.page.isHidden('#inGo'));await a.context.close();
+test('iPhone: tapping the prompt opens the steps for that browser, and there is none once installed',async()=>{
+  const now=IPHONE.replace('Version/18.0','Version/26.1'),inApp=IPHONE.replace(/ Version.*/,' Mobile/15E148');
+  for(const[userAgent,tap,first,count]of[[IPHONE,'#inGo','Tap the Share button',3],[now,'#inP','Tap the three dots',3],[inApp,'#inT','Open this page in Safari',4]]){
+    const{context,page}=await open({userAgent,hasTouch:true,isMobile:true,viewport:{width:320,height:568}});assert.ok((await page.locator('#install').boundingBox()).height<110);await page.tap(tap);assert.ok(await page.isVisible('#how'));
+    const li=await page.locator('#how li').allTextContents();assert.equal(li.length,count);assert.ok(li[0].startsWith(first),li[0]);assert.match(li.at(-2),/Add to Home Screen/);
+    const r=await page.locator('#how').boundingBox();assert.ok(r.x>=0&&r.y>=0&&r.x+r.width<=320&&r.y+r.height<=568,JSON.stringify(r));
+    await page.tap('#howGo');assert.ok(await page.isHidden('#how'));assert.ok(await page.isVisible('#install'));
+    await page.tap('#inP');await page.touchscreen.tap(160,4);assert.ok(await page.isHidden('#how'));
+    await page.tap('#inX');assert.ok(await page.isHidden('#install'));assert.ok(await page.isHidden('#how'));await context.close();
+  }
   const context=await browser.newContext({userAgent:IPHONE,serviceWorkers:'block'}),page=await context.newPage();
   await page.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));await page.goto(base);await page.waitForSelector('html[data-ready]');assert.ok(await page.isHidden('#install'));await context.close();
 });
